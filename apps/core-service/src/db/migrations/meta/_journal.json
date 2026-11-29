@@ -64,6 +64,13 @@
       "when": 1795808335272,
       "tag": "0008_exercise_popularity",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1795903247214,
+      "tag": "0009_onboarding",
+      "breakpoints": true
     }
   ]
 }

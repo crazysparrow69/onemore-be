@@ -2,6 +2,7 @@ import { sql } from 'drizzle-orm';
 import {
   check,
   text,
+  timestamp,
   uniqueIndex,
   uuid,
   type AnyPgColumn,
@@ -32,6 +33,7 @@ export const users = coreSchema.table(
     avatarId: uuid('avatar_id')
       .unique()
       .references((): AnyPgColumn => mediaAssets.id, { onDelete: 'set null' }),
+    onboardedAt: timestamp('onboarded_at', { withTimezone: true }),
     ...timestamps,
   },
   (table) => [

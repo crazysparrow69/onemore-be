@@ -68,6 +68,15 @@ export class UsersRepository {
     }
   }
 
+  async markOnboarded(id: string): Promise<UserRecord | null> {
+    const [row] = await this.db
+      .update(users)
+      .set({ onboardedAt: sql`coalesce(${users.onboardedAt}, now())` })
+      .where(eq(users.id, id))
+      .returning({ id: users.id });
+    return row ? await this.findById(row.id) : null;
+  }
+
   async update(id: string, patch: UserPatch): Promise<UserRecord | null> {
     try {
       const [row] = await this.db

@@ -39,6 +39,7 @@ describe('openapi.json', () => {
       '/api/exercises',
       '/api/exercises/{id}',
       '/api/me',
+      '/api/me/onboarding',
       '/api/media/uploads',
       '/api/media/uploads/{id}/complete',
       '/api/templates',

@@ -63,13 +63,13 @@ describe('core schema, role and migrations (real Postgres)', () => {
       runMigrations(coreUrl, migrationsFolder),
     ]);
 
-    expect(await appliedMigrations()).toBe(9);
+    expect(await appliedMigrations()).toBe(10);
   });
 
   it('is idempotent: running again changes nothing', async () => {
     await runMigrations(coreUrl, migrationsFolder);
 
-    expect(await appliedMigrations()).toBe(9);
+    expect(await appliedMigrations()).toBe(10);
   });
 
   it('drops the unused core.accounts table', async () => {
@@ -95,6 +95,7 @@ describe('core schema, role and migrations (real Postgres)', () => {
       { column_name: 'language', is_nullable: 'NO', column_default: null },
       { column_name: 'name', is_nullable: 'YES', column_default: null },
       { column_name: 'nickname', is_nullable: 'YES', column_default: null },
+      { column_name: 'onboarded_at', is_nullable: 'YES', column_default: null },
       {
         column_name: 'role',
         is_nullable: 'NO',

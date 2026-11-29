@@ -36,7 +36,7 @@ Do NOT add a dependency that is not in this table or the plan. If one seems nece
 
 ## 2. Services and scope
 
-- `core-service` (schema `core`, exists): users, exercises, templates, schedule, sessions (workouts, sets), `internal`. HTTP routes use the global prefix `api`, except `GET /health` and `GET /health/ready`. Today it serves those health routes plus `GET /api/me` and `PUT /api/me`.
+- `core-service` (schema `core`, exists): users, exercises, templates, schedule, sessions (workouts, sets), `internal`. HTTP routes use the global prefix `api`, except `GET /health` and `GET /health/ready`. Users routes: `GET`, `PUT`, `PATCH /api/me` and `POST /api/me/onboarding` (sets `users.onboarded_at` once; the web sets it last, after the profile, body and goal are saved).
 - `nutrition-service` (schema `nutrition`): body, goals, weight, targets (Mifflin-St Jeor), food-log, food-suggestions, `internal`.
 - `ai-service`: **v0.2, do not create or reference it in MVP code.**
 - MVP = v0.1 = auth, exercises, workouts + calendar, nutrition diary. NOT in MVP: AI, charts, product database, barcode, social, mobile, GDPR export, Pub/Sub. Do not build or scaffold these. Cloudinary is only for user photos (avatar, own exercise photo): `modules/media`.

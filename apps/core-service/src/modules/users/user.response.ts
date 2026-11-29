@@ -17,6 +17,10 @@ export const userResponseSchema = z
     avatar: z.string().nullable().meta({
       description: 'Media key of the avatar; null when the user has none',
     }),
+    onboardedAt: z.string().nullable().meta({
+      format: 'date-time',
+      description: 'When the user finished onboarding; null until then',
+    }),
     createdAt: z.string().meta({ format: 'date-time' }),
   })
   .meta({ id: 'UserResponse' });
@@ -36,6 +40,7 @@ export function toUserResponse(row: UserRecord, auth: AuthUser): UserResponse {
     units: row.units,
     timeZone: row.timeZone,
     avatar: row.avatarKey,
+    onboardedAt: row.onboardedAt?.toISOString() ?? null,
     createdAt: row.createdAt.toISOString(),
   };
 }

@@ -52,6 +52,14 @@ export class UsersService {
     return toUserResponse(row, auth);
   }
 
+  async completeOnboarding(auth: AuthUser): Promise<UserResponse> {
+    const row = await this.users.markOnboarded(auth.id);
+    if (!row) {
+      throw appError('USER_NOT_FOUND');
+    }
+    return toUserResponse(row, auth);
+  }
+
   async patchCurrentUser(
     auth: AuthUser,
     input: PatchCurrentUser,

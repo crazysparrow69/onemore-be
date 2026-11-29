@@ -314,6 +314,55 @@ describe('users (real Postgres)', () => {
     expect(response.status).toBe(401);
   });
 
+  it('marks onboarding once, keeps the first time and needs a profile and a token', async () => {
+    const token = await jwt.sign({
+      sub: 'user-onboarding',
+      email: 'onboarding@example.com',
+      name: 'Olga',
+    });
+    const server = app.getHttpServer();
+
+    const early = await request(server)
+      .post('/api/me/onboarding')
+      .set('Authorization', `Bearer ${token}`);
+    expect(early.status).toBe(404);
+    expect(bodyOf(early).code).toBe('USER_NOT_FOUND');
+
+    const created = await request(server)
+      .put('/api/me')
+      .set('Authorization', `Bearer ${token}`)
+      .send({ language: 'uk', timeZone: 'Europe/Kyiv' });
+    expect(bodyOf(created).onboardedAt).toBeNull();
+
+    const first = await request(server)
+      .post('/api/me/onboarding')
+      .set('Authorization', `Bearer ${token}`);
+    expect(first.status).toBe(200);
+    const onboardedAt = bodyOf(first).onboardedAt;
+    expect(typeof onboardedAt).toBe('string');
+
+    const again = await request(server)
+      .post('/api/me/onboarding')
+      .set('Authorization', `Bearer ${token}`);
+    expect(bodyOf(again).onboardedAt).toBe(onboardedAt);
+
+    await request(server)
+      .put('/api/me')
+      .set('Authorization', `Bearer ${token}`)
+      .send({ language: 'en', timeZone: 'Europe/Kyiv' });
+    await request(server)
+      .patch('/api/me')
+      .set('Authorization', `Bearer ${token}`)
+      .send({ units: 'lb' });
+    const after = await request(server)
+      .get('/api/me')
+      .set('Authorization', `Bearer ${token}`);
+    expect(bodyOf(after).onboardedAt).toBe(onboardedAt);
+
+    const anonymous = await request(server).post('/api/me/onboarding');
+    expect(anonymous.status).toBe(401);
+  });
+
   it('rejects /api/me without a token', async () => {
     const response = await request(app.getHttpServer()).get('/api/me');
     expect(response.status).toBe(401);

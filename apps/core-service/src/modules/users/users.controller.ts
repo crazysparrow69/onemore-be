@@ -1,4 +1,13 @@
-import { Body, Controller, Get, Patch, Put } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Get,
+  HttpCode,
+  HttpStatus,
+  Patch,
+  Post,
+  Put,
+} from '@nestjs/common';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { ZodResponse } from 'nestjs-zod';
 import { ApiErrorResponses } from '../../common/api-error-responses.decorator';
@@ -52,5 +61,18 @@ export class UsersController {
     @Body() body: PatchCurrentUserDto,
   ): Promise<UserResponse> {
     return this.users.patchCurrentUser(user, body);
+  }
+
+  @Post('me/onboarding')
+  @HttpCode(HttpStatus.OK)
+  @ZodResponse({
+    status: 200,
+    description:
+      'The signed-in user with onboarding marked as finished. Repeating it keeps the first time',
+    type: UserResponseDto,
+  })
+  @ApiErrorResponses(401, 404)
+  completeOnboarding(@CurrentUser() user: AuthUser): Promise<UserResponse> {
+    return this.users.completeOnboarding(user);
   }
 }
