@@ -86,6 +86,11 @@ describe('media (real Postgres, fake Cloudinary)', () => {
     process.env.CLOUDINARY_API_KEY = '123456789012345';
     process.env.CLOUDINARY_API_SECRET = 'test-secret';
     process.env.CLOUDINARY_FOLDER = 'onemore-test';
+    process.env.NUTRITION_SERVICE_URL = 'https://nutrition.example.test';
+    process.env.SERVICE_AUTH = 'none';
+    process.env.NEON_API_KEY = 'int';
+    process.env.NEON_PROJECT_ID = 'int-project';
+    process.env.NEON_AUTH_BRANCH_ID = 'br-int';
 
     storage = new FakeMediaStorage();
     jwt = await createTestJwt();

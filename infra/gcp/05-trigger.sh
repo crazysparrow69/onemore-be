@@ -2,7 +2,8 @@
 # Cloud Build trigger for one service: push to main -> the pipeline of that service
 # (infra/cloudbuild/service.yaml for core-service, infra/cloudbuild/<service>.yaml for the others).
 # Needs the GitHub repository connected to Cloud Build first (manual, in the console).
-# core-service only. Env: CLOUDINARY_CLOUD_NAME and CLOUDINARY_API_KEY (not secret, but not committed either).
+# core-service only. Env: CLOUDINARY_CLOUD_NAME and CLOUDINARY_API_KEY (not secret, but not committed either),
+# NEON_PROJECT_ID and NEON_AUTH_BRANCH_ID (Neon Console, production branch).
 # Usage: 05-trigger.sh <service> <runtime-sa-name> <connection-repo-resource>
 #   e.g. 05-trigger.sh core-service sa-core \
 #        projects/onemore-prod/locations/europe-west1/connections/github/repositories/crazysparrow69-onemore-be
@@ -19,7 +20,10 @@ BUILD_CONFIG="infra/cloudbuild/${SERVICE}.yaml"
 if [ "${SERVICE}" = "core-service" ]; then
   CLOUD_NAME="${CLOUDINARY_CLOUD_NAME:?CLOUDINARY_CLOUD_NAME}"
   API_KEY="${CLOUDINARY_API_KEY:?CLOUDINARY_API_KEY}"
+  NEON_PROJECT="${NEON_PROJECT_ID:?NEON_PROJECT_ID}"
+  NEON_BRANCH="${NEON_AUTH_BRANCH_ID:?NEON_AUTH_BRANCH_ID}"
   SUBSTITUTIONS="${SUBSTITUTIONS},_CLOUDINARY_CLOUD_NAME=${CLOUD_NAME},_CLOUDINARY_API_KEY=${API_KEY}"
+  SUBSTITUTIONS="${SUBSTITUTIONS},_NEON_PROJECT_ID=${NEON_PROJECT},_NEON_AUTH_BRANCH_ID=${NEON_BRANCH}"
   BUILD_CONFIG="infra/cloudbuild/service.yaml"
 fi
 

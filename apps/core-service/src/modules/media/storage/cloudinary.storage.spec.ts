@@ -120,3 +120,77 @@ describe('CloudinaryStorage.remove', () => {
     ).rejects.toThrow(/did not delete/);
   });
 });
+
+describe('CloudinaryStorage.removeByPrefix', () => {
+  const destroy = vi.fn();
+
+  it('deletes every image under the prefix with its own credentials', async () => {
+    const deleteByPrefix = vi.fn().mockResolvedValue({ partial: false });
+
+    await new CloudinaryStorage(
+      options,
+      { destroy },
+      {
+        delete_resources_by_prefix: deleteByPrefix,
+      },
+    ).removeByPrefix('dev/u/user-1/');
+
+    expect(deleteByPrefix).toHaveBeenCalledTimes(1);
+    expect(deleteByPrefix).toHaveBeenCalledWith('dev/u/user-1/', {
+      resource_type: 'image',
+      invalidate: true,
+      cloud_name: 'demo-cloud',
+      api_key: '123456789012345',
+      api_secret: 'test-secret',
+    });
+  });
+
+  it('repeats the call while Cloudinary reports a partial result', async () => {
+    const deleteByPrefix = vi
+      .fn()
+      .mockResolvedValueOnce({ partial: true })
+      .mockResolvedValueOnce({ partial: true })
+      .mockResolvedValueOnce({ partial: false });
+
+    await new CloudinaryStorage(
+      options,
+      { destroy },
+      {
+        delete_resources_by_prefix: deleteByPrefix,
+      },
+    ).removeByPrefix('dev/u/user-1/');
+
+    expect(deleteByPrefix).toHaveBeenCalledTimes(3);
+  });
+
+  it('gives up when the result stays partial', async () => {
+    const deleteByPrefix = vi.fn().mockResolvedValue({ partial: true });
+
+    await expect(
+      new CloudinaryStorage(
+        options,
+        { destroy },
+        {
+          delete_resources_by_prefix: deleteByPrefix,
+        },
+      ).removeByPrefix('dev/u/user-1/'),
+    ).rejects.toThrow(/did not finish/);
+    expect(deleteByPrefix).toHaveBeenCalledTimes(20);
+  });
+
+  it('passes on a Cloudinary failure', async () => {
+    const deleteByPrefix = vi.fn().mockRejectedValue({
+      error: { message: 'Rate limited', http_code: 420 },
+    });
+
+    await expect(
+      new CloudinaryStorage(
+        options,
+        { destroy },
+        {
+          delete_resources_by_prefix: deleteByPrefix,
+        },
+      ).removeByPrefix('dev/u/user-1/'),
+    ).rejects.toMatchObject({ error: { http_code: 420 } });
+  });
+});

@@ -35,7 +35,7 @@ export class AuthMailService {
       return;
     }
     const email = user.email.toLowerCase();
-    const locale = await this.localeOf(user.id, email);
+    const locale = await this.localeFor(user.id, email);
     const message = renderOtpEmail({
       kind,
       locale,
@@ -60,11 +60,11 @@ export class AuthMailService {
     }
   }
 
-  private async localeOf(userId: string, email: string): Promise<Locale> {
+  async localeFor(userId: string, email: string): Promise<Locale> {
     const user = await this.users.findById(userId);
     if (user) {
       return toLocale(user.language);
     }
-    return (await this.hints.find(email)) ?? FALLBACK_LOCALE;
+    return (await this.hints.find(email.toLowerCase())) ?? FALLBACK_LOCALE;
   }
 }

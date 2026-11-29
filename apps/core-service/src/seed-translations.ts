@@ -1,5 +1,5 @@
 import { resolve } from 'node:path';
-import { envSchema } from './config/env';
+import { baseEnvSchema } from './config/env';
 import { loadSeed } from './seeds/exercises/load-seed';
 import { runTranslationSeed } from './seeds/translations/import-translations';
 import {
@@ -7,7 +7,7 @@ import {
   readTranslationFiles,
 } from './seeds/translations/load-translations';
 
-const seedEnvSchema = envSchema.pick({ DATABASE_URL: true });
+const seedEnvSchema = baseEnvSchema.pick({ DATABASE_URL: true });
 
 function log(
   severity: 'INFO' | 'ERROR',

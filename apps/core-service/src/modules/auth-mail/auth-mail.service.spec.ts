@@ -126,4 +126,30 @@ describe('AuthMailService', () => {
     await service.rememberLocale('a@example.com', 'uk');
     expect(upsertHint).toHaveBeenCalledWith('a@example.com', 'uk');
   });
+
+  describe('localeFor', () => {
+    it('prefers the saved language of the user', async () => {
+      findUser.mockResolvedValue({ language: 'uk' } as UserRecord);
+
+      await expect(service.localeFor('user-1', 'a@example.com')).resolves.toBe(
+        'uk',
+      );
+      expect(findHint).not.toHaveBeenCalled();
+    });
+
+    it('looks the hint up by the lowercased address', async () => {
+      findHint.mockResolvedValue('uk');
+
+      await expect(service.localeFor('user-1', 'A@Example.com')).resolves.toBe(
+        'uk',
+      );
+      expect(findHint).toHaveBeenCalledWith('a@example.com');
+    });
+
+    it('falls back to English', async () => {
+      await expect(service.localeFor('user-1', 'a@example.com')).resolves.toBe(
+        'en',
+      );
+    });
+  });
 });

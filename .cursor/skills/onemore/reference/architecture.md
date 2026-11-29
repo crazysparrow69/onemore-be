@@ -25,8 +25,8 @@ Body + goal live here (not in a "profile") because new targets are written in th
 
 ## Auth
 - **User request:** `Authorization: Bearer <Neon JWT>`; `JwtVerifierService` verifies EdDSA via JWKS (`jose`, `createRemoteJWKSet`, keys cached in memory). `iss` and `aud` are the origin of `NEON_AUTH_URL`. `userId = sub`. JWT lives 15 min and has no custom claims, so the app role lives in `core.users` (Neon’s own `role` claim is not our role). A user token with the wrong `aud` is 401, not 403.
-- **Service to service (v0.2):** caller gets a Google ID token via `getIdTokenClient` (`aud` = receiver URL). Receiver `ServiceAuthGuard` (`google-auth-library` `verifyIdToken`) checks signature, `aud`, and that caller email is on the allow-list. User JWT is NOT used for these calls; `userId` is passed as a parameter.
-- Locally `SERVICE_AUTH=none` (HTTP client sends no ID token). User JWT in dev is real Neon Auth; tests sign their own tokens via `packages/testing`.
+- **Service to service (core -> nutrition, account deletion):** caller (`modules/service-auth`, `ServiceTokenProvider`) gets a Google ID token via `getIdTokenClient` (`aud` = receiver URL). Receiver `ServiceAuthGuard` (`google-auth-library` `verifyIdToken`) checks signature, `aud`, and that caller email is on the allow-list. User JWT is NOT used for these calls; `userId` is passed as a parameter.
+- Locally `SERVICE_AUTH=none` (HTTP client sends no ID token; refused when `NODE_ENV=production`). Receiver env: `SERVICE_AUTH_AUDIENCE` (own public URL, equals the caller's `NUTRITION_SERVICE_URL`), `SERVICE_AUTH_CALLERS` (service account emails). Missing token is 401, bad token or caller outside the list is 403. User JWT in dev is real Neon Auth; tests sign their own tokens via `packages/testing`.
 
 ## Contracts flow
 `packages/contracts` (Zod: `public/`, `internal/`, `events/`, versioned) -> each service generates and commits `openapi.json` -> `oasdiff breaking` vs `main` in CI -> `packages/api-client` (openapi-typescript + openapi-fetch) for internal calls only.

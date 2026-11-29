@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ENV_KEYS, validateEnv } from './env';
+import { baseEnvSchema, ENV_KEYS, validateEnv } from './env';
 
 const valid = {
   NODE_ENV: 'production',
@@ -8,6 +8,9 @@ const valid = {
   APP_VERSION: 'abc123',
   DATABASE_URL: 'postgresql://nutrition_svc:secret@localhost:5432/onemore',
   NEON_AUTH_URL: 'https://auth.example.test/neondb/auth',
+  SERVICE_AUTH: 'google',
+  SERVICE_AUTH_AUDIENCE: 'https://nutrition.example.test',
+  SERVICE_AUTH_CALLERS: 'sa-core@project.iam.gserviceaccount.com',
 };
 
 describe('validateEnv', () => {
@@ -19,6 +22,9 @@ describe('validateEnv', () => {
       APP_VERSION: 'abc123',
       DATABASE_URL: 'postgresql://nutrition_svc:secret@localhost:5432/onemore',
       NEON_AUTH_URL: 'https://auth.example.test/neondb/auth',
+      SERVICE_AUTH: 'google',
+      SERVICE_AUTH_AUDIENCE: 'https://nutrition.example.test',
+      SERVICE_AUTH_CALLERS: ['sa-core@project.iam.gserviceaccount.com'],
     });
   });
 
@@ -92,4 +98,60 @@ describe('validateEnv', () => {
       );
     },
   );
+
+  it('accepts several callers and trims them', () => {
+    const env = validateEnv({
+      ...valid,
+      SERVICE_AUTH_CALLERS: ' a@x.test , b@y.test ',
+    });
+    expect(env.SERVICE_AUTH_CALLERS).toEqual(['a@x.test', 'b@y.test']);
+  });
+
+  it.each(['', ' , ', 'not-an-email', 'a@x.test;b@y.test'])(
+    'throws on invalid SERVICE_AUTH_CALLERS (%j)',
+    (value) => {
+      expect(() =>
+        validateEnv({ ...valid, SERVICE_AUTH_CALLERS: value }),
+      ).toThrow(/SERVICE_AUTH_CALLERS:/);
+    },
+  );
+
+  it.each(['', 'not a url', 'https://nutrition.example.test/'])(
+    'throws on an invalid SERVICE_AUTH_AUDIENCE (%j)',
+    (value) => {
+      expect(() =>
+        validateEnv({ ...valid, SERVICE_AUTH_AUDIENCE: value }),
+      ).toThrow(/SERVICE_AUTH_AUDIENCE:/);
+    },
+  );
+
+  it('throws on an unknown SERVICE_AUTH mode', () => {
+    expect(() => validateEnv({ ...valid, SERVICE_AUTH: 'basic' })).toThrow(
+      /SERVICE_AUTH:/,
+    );
+  });
+
+  it('refuses SERVICE_AUTH=none in production', () => {
+    expect(() => validateEnv({ ...valid, SERVICE_AUTH: 'none' })).toThrow(
+      /SERVICE_AUTH: must be google in production/,
+    );
+  });
+
+  it('allows SERVICE_AUTH=none outside production', () => {
+    expect(
+      validateEnv({ ...valid, NODE_ENV: 'development', SERVICE_AUTH: 'none' })
+        .SERVICE_AUTH,
+    ).toBe('none');
+  });
+});
+
+describe('baseEnvSchema', () => {
+  it('can be narrowed for the one-shot scripts that read only DATABASE_URL', () => {
+    const narrowed = baseEnvSchema.pick({ DATABASE_URL: true });
+
+    expect(
+      narrowed.safeParse({ DATABASE_URL: 'postgresql://u:p@localhost:5432/db' })
+        .success,
+    ).toBe(true);
+  });
 });

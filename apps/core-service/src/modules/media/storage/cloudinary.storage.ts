@@ -1,6 +1,6 @@
 import { timingSafeEqual } from 'node:crypto';
 import { v2 as cloudinary } from 'cloudinary';
-import { UPLOAD_FORMATS } from '../media.constants';
+import { MAX_PREFIX_REMOVAL_ROUNDS, UPLOAD_FORMATS } from '../media.constants';
 import type {
   CreateUploadInput,
   MediaStorage,
@@ -23,12 +23,20 @@ export type CloudinaryUploader = {
   ): Promise<{ result?: unknown }>;
 };
 
+export type CloudinaryAdmin = {
+  delete_resources_by_prefix(
+    prefix: string,
+    options: Record<string, unknown>,
+  ): Promise<{ partial?: unknown }>;
+};
+
 export class CloudinaryStorage implements MediaStorage {
   private readonly now: () => number;
 
   constructor(
     private readonly options: CloudinaryOptions,
     private readonly uploader: CloudinaryUploader = cloudinary.uploader,
+    private readonly admin: CloudinaryAdmin = cloudinary.api,
   ) {
     this.now = options.now ?? Date.now;
   }
@@ -62,19 +70,36 @@ export class CloudinaryStorage implements MediaStorage {
   }
 
   async remove(key: string): Promise<void> {
-    const response = await this.uploader.destroy(key, {
-      resource_type: 'image',
-      invalidate: true,
-      cloud_name: this.options.cloudName,
-      api_key: this.options.apiKey,
-      api_secret: this.options.apiSecret,
-    });
+    const response = await this.uploader.destroy(key, this.removalOptions());
     if (
       typeof response.result !== 'string' ||
       !REMOVED_RESULTS.includes(response.result)
     ) {
       throw new Error('Cloudinary did not delete the file');
     }
+  }
+
+  async removeByPrefix(prefix: string): Promise<void> {
+    for (let round = 0; round < MAX_PREFIX_REMOVAL_ROUNDS; round += 1) {
+      const response = await this.admin.delete_resources_by_prefix(
+        prefix,
+        this.removalOptions(),
+      );
+      if (response.partial !== true) {
+        return;
+      }
+    }
+    throw new Error('Cloudinary did not finish deleting the files');
+  }
+
+  private removalOptions(): Record<string, unknown> {
+    return {
+      resource_type: 'image',
+      invalidate: true,
+      cloud_name: this.options.cloudName,
+      api_key: this.options.apiKey,
+      api_secret: this.options.apiSecret,
+    };
   }
 
   private sign(params: Record<string, string | number>): string {

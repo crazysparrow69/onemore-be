@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { SERVICE_AUTH_MODES } from '../modules/service-auth/service-auth.constants';
 
 const required = { error: 'is required' } as const;
 
@@ -43,7 +44,42 @@ const httpsUrl = z
     { message: 'must be an https URL' },
   );
 
-export const envSchema = z.object({
+const serviceUrl = z
+  .string(required)
+  .min(1, 'must not be empty')
+  .refine(
+    (value) => {
+      try {
+        const url = new URL(value);
+        return (
+          (url.protocol === 'https:' || url.protocol === 'http:') &&
+          url.hostname.length > 0
+        );
+      } catch {
+        return false;
+      }
+    },
+    { message: 'must be an http(s) URL' },
+  )
+  .refine((value) => !value.endsWith('/'), {
+    message: 'must not end with /',
+  });
+
+const EMAIL = /^[^\s@,]+@[^\s@,]+\.[^\s@,]+$/;
+
+const callerEmails = z
+  .string(required)
+  .transform((value) =>
+    value
+      .split(',')
+      .map((item) => item.trim())
+      .filter((item) => item.length > 0),
+  )
+  .refine((list) => list.length > 0 && list.every((item) => EMAIL.test(item)), {
+    message: 'must be a comma-separated list of email addresses',
+  });
+
+export const baseEnvSchema = z.object({
   NODE_ENV: z.enum(['development', 'test', 'production'], required),
   PORT: port,
   LOG_LEVEL: z.enum(
@@ -53,9 +89,20 @@ export const envSchema = z.object({
   APP_VERSION: z.string(required).min(1, 'must not be empty'),
   DATABASE_URL: postgresUrl,
   NEON_AUTH_URL: httpsUrl,
+  SERVICE_AUTH: z.enum(SERVICE_AUTH_MODES, required),
+  SERVICE_AUTH_AUDIENCE: serviceUrl,
+  SERVICE_AUTH_CALLERS: callerEmails,
 });
 
-export const ENV_KEYS = Object.keys(envSchema.shape);
+export const envSchema = baseEnvSchema.refine(
+  (env) => env.NODE_ENV !== 'production' || env.SERVICE_AUTH !== 'none',
+  {
+    path: ['SERVICE_AUTH'],
+    message: 'must be google in production',
+  },
+);
+
+export const ENV_KEYS = Object.keys(baseEnvSchema.shape);
 
 export type Env = z.infer<typeof envSchema>;
 

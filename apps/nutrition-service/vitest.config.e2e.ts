@@ -14,6 +14,9 @@ export default defineConfig({
       // The pool connects lazily: /health never reaches this address.
       DATABASE_URL: 'postgresql://e2e:e2e@127.0.0.1:1/e2e',
       NEON_AUTH_URL: 'https://auth.example.test/neondb/auth',
+      SERVICE_AUTH: 'none',
+      SERVICE_AUTH_AUDIENCE: 'https://e2e.example.test',
+      SERVICE_AUTH_CALLERS: 'caller@e2e.example.test',
     },
   },
   plugins: [

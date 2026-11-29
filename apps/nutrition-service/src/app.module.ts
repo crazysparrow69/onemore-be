@@ -8,6 +8,7 @@ import { validateEnv, type Env } from './config/env';
 import { DatabaseModule } from './db/database.module';
 import { HealthModule } from './health/health.module';
 import { createPinoHttpOptions } from './logger/pino-options';
+import { AccountDataModule } from './modules/account-data/account-data.module';
 import { AuthModule } from './modules/auth/auth.module';
 import { BodyModule } from './modules/body/body.module';
 import { FoodLogModule } from './modules/food-log/food-log.module';
@@ -40,6 +41,7 @@ import { WeightModule } from './modules/weight/weight.module';
     TargetsModule,
     FoodLogModule,
     FoodSuggestionsModule,
+    AccountDataModule,
     AuthModule,
   ],
   providers: [

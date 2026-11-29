@@ -36,8 +36,8 @@ Do NOT add a dependency that is not in this table or the plan. If one seems nece
 
 ## 2. Services and scope
 
-- `core-service` (schema `core`, exists): users, exercises, templates, schedule, sessions (workouts, sets), `internal`. HTTP routes use the global prefix `api`, except `GET /health` and `GET /health/ready`. Users routes: `GET`, `PUT`, `PATCH /api/me` and `POST /api/me/onboarding` (sets `users.onboarded_at` once; the web sets it last, after the profile, body and goal are saved). Emails with codes (`modules/auth-mail`, `modules/mail`): Neon Auth calls `POST /api/auth/webhooks/neon` for `send.otp`, core verifies the signature and sends the email through Resend in the user's language (`users.language`, else the address hint from `PUT /api/auth/mail-language`, else `en`); env `RESEND_API_KEY`, `MAIL_DOMAIN`, `MAIL_FROM_NAME`.
-- `nutrition-service` (schema `nutrition`): body, goals, weight, targets (Mifflin-St Jeor), food-log, food-suggestions, `internal`.
+- `core-service` (schema `core`, exists): users, exercises, templates, schedule, sessions (workouts, sets), `internal`. HTTP routes use the global prefix `api`, except `GET /health` and `GET /health/ready`. Users routes: `GET`, `PUT`, `PATCH /api/me` and `POST /api/me/onboarding` (sets `users.onboarded_at` once; the web sets it last, after the profile, body and goal are saved). Emails with codes (`modules/auth-mail`, `modules/mail`): Neon Auth calls `POST /api/auth/webhooks/neon` for `send.otp`, core verifies the signature and sends the email through Resend in the user's language (`users.language`, else the address hint from `PUT /api/auth/mail-language`, else `en`); env `RESEND_API_KEY`, `MAIL_DOMAIN`, `MAIL_FROM_NAME`. Account deletion (`modules/account-deletion`): `POST /api/me/deletion/code` emails a 6-digit code (hash in `core.account_deletion_codes`, 15 min, 5 attempts, 60 s pause), `POST /api/me/deletion` with the code deletes everything in idempotent steps: nutrition data (core calls `DELETE /internal/users/:id` of nutrition-service), Cloudinary files by prefix, core rows in one transaction, and the Neon Auth user last (Neon Management API, port `AUTH_ADMIN`; env `NEON_API_KEY`, `NEON_PROJECT_ID`, `NEON_AUTH_BRANCH_ID`, `NUTRITION_SERVICE_URL`, `SERVICE_AUTH`). Repeating the request with the same code finishes a failed deletion.
+- `nutrition-service` (schema `nutrition`): body, goals, weight, targets (Mifflin-St Jeor), food-log, food-suggestions, `account-data` (`DELETE /internal/users/:userId`, outside the `/api` prefix, `ServiceAuthGuard`; env `SERVICE_AUTH`, `SERVICE_AUTH_AUDIENCE`, `SERVICE_AUTH_CALLERS`).
 - `ai-service`: **v0.2, do not create or reference it in MVP code.**
 - MVP = v0.1 = auth, exercises, workouts + calendar, nutrition diary. NOT in MVP: AI, charts, product database, barcode, social, mobile, GDPR export, Pub/Sub. Do not build or scaffold these. Cloudinary is only for user photos (avatar, own exercise photo): `modules/media`.
 
@@ -48,13 +48,13 @@ Details: [reference/architecture.md](reference/architecture.md). Scope, roadmap,
 **Security / data**
 1. Every repository query filters by owner `userId`; reads go through `AccessPolicy.canRead(viewer, owner, resource)`. `userId` comes only from the verified JWT, never from body, query, or params.
 2. All services are public, so every route needs `UserJwtGuard` unless it is marked `@Public()` (health, `PUT /api/auth/mail-language`, and `POST /api/auth/webhooks/neon`, which checks the Neon signature itself); `/internal/*` needs `ServiceAuthGuard`. A user JWT that is missing, malformed, expired, signed by the wrong key, or has the wrong issuer or `aud` is 401: a bad audience means the token is not ours, not that the user lacks a role. 403 is only for an authenticated user whose `users.role` is missing or not allowed. Service-to-service ID tokens still reject a wrong `aud` with 403. Guard tests cover each of these.
-3. Never log tokens, passwords, connection strings, or diary/food contents (pino `redact`). The Cloudinary API secret lives only in `.env` (git-ignored) locally and in Secret Manager (`cloudinary-api-secret`) in prod; cloud name and API key are not committed either, they come from the Cloud Build trigger substitutions.
+3. Never log tokens, passwords, connection strings, or diary/food contents (pino `redact`). The Cloudinary API secret and the Neon API key live only in `.env` (git-ignored) locally and in Secret Manager (`cloudinary-api-secret`, `neon-api-key`) in prod; cloud name and API key are not committed either, they come from the Cloud Build trigger substitutions.
 4. No secrets at image build time (no ARG/ENV). Secrets only from Secret Manager at runtime; locally `.env` (git-ignored) + committed `.env.example`.
 
 **Boundaries**
 5. A service never reads another service's tables. No cross-schema FK or JOIN. `user_id` is a plain indexed column without FK to `neon_auth`.
 6. `apps/*` never import each other. No shared DB package. `domain` depends on nothing.
-7. In MVP, core and nutrition do not call each other.
+7. In MVP nutrition never calls core, and core calls nutrition only to delete the data of a user (`modules/account-deletion/gateways`), with a Google ID token.
 8. Address tables explicitly via `pgSchema(...)`; never rely on `search_path` (the pooler does not keep it).
 
 **Database / migrations**

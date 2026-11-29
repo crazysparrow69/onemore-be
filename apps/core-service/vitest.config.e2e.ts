@@ -21,6 +21,11 @@ export default defineConfig({
       RESEND_API_KEY: 'e2e',
       MAIL_DOMAIN: 'e2e.example.com',
       MAIL_FROM_NAME: 'e2e',
+      NUTRITION_SERVICE_URL: 'https://nutrition.example.test',
+      SERVICE_AUTH: 'none',
+      NEON_API_KEY: 'e2e',
+      NEON_PROJECT_ID: 'e2e-project',
+      NEON_AUTH_BRANCH_ID: 'br-e2e',
     },
   },
   plugins: [

@@ -20,4 +20,5 @@ export type MediaStorage = {
   createUpload(input: CreateUploadInput): UploadTicket;
   verifyUpload(input: VerifyUploadInput): boolean;
   remove(key: string): Promise<void>;
+  removeByPrefix(prefix: string): Promise<void>;
 };

@@ -5,6 +5,7 @@ export function configureApp(app: INestApplication): void {
     exclude: [
       { path: 'health', method: RequestMethod.GET },
       { path: 'health/ready', method: RequestMethod.GET },
+      { path: 'internal/{*path}', method: RequestMethod.ALL },
     ],
   });
 }

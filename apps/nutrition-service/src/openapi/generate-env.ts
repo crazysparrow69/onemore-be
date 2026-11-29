@@ -4,3 +4,6 @@ process.env.LOG_LEVEL = 'error';
 process.env.APP_VERSION = 'openapi';
 process.env.DATABASE_URL = 'postgresql://openapi:openapi@127.0.0.1:1/openapi';
 process.env.NEON_AUTH_URL = 'https://auth.example.test/neondb/auth';
+process.env.SERVICE_AUTH = 'none';
+process.env.SERVICE_AUTH_AUDIENCE = 'https://openapi.example.test';
+process.env.SERVICE_AUTH_CALLERS = 'caller@openapi.example.test';

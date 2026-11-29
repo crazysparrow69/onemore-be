@@ -7,6 +7,7 @@ import type {
 
 export class FakeMediaStorage implements MediaStorage {
   readonly removed: string[] = [];
+  readonly removedPrefixes: string[] = [];
   failRemoval = false;
 
   createUpload(input: CreateUploadInput): UploadTicket {
@@ -28,6 +29,14 @@ export class FakeMediaStorage implements MediaStorage {
       return Promise.reject(new Error('storage is down'));
     }
     this.removed.push(key);
+    return Promise.resolve();
+  }
+
+  removeByPrefix(prefix: string): Promise<void> {
+    if (this.failRemoval) {
+      return Promise.reject(new Error('storage is down'));
+    }
+    this.removedPrefixes.push(prefix);
     return Promise.resolve();
   }
 

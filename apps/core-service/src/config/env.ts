@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { SERVICE_AUTH_MODES } from '../modules/service-auth/service-auth.constants';
 
 const required = { error: 'is required' } as const;
 
@@ -43,6 +44,31 @@ const httpsUrl = z
     { message: 'must be an https URL' },
   );
 
+const serviceUrl = z
+  .string(required)
+  .min(1, 'must not be empty')
+  .refine(
+    (value) => {
+      try {
+        const url = new URL(value);
+        return (
+          (url.protocol === 'https:' || url.protocol === 'http:') &&
+          url.hostname.length > 0
+        );
+      } catch {
+        return false;
+      }
+    },
+    { message: 'must be an http(s) URL' },
+  )
+  .refine((value) => !value.endsWith('/'), {
+    message: 'must not end with /',
+  });
+
+const neonId = z
+  .string(required)
+  .regex(/^[a-z0-9-]+$/i, 'must contain only letters, digits and -');
+
 const cloudName = z
   .string(required)
   .regex(/^[a-z0-9_-]+$/i, 'must contain only letters, digits, _ and -');
@@ -53,7 +79,7 @@ const mediaFolder = z
   .string(required)
   .regex(/^[a-z0-9_-]+$/, 'must contain only a-z, 0-9, _ and -');
 
-export const envSchema = z.object({
+export const baseEnvSchema = z.object({
   NODE_ENV: z.enum(['development', 'test', 'production'], required),
   PORT: port,
   LOG_LEVEL: z.enum(
@@ -77,9 +103,22 @@ export const envSchema = z.object({
   MAIL_FROM_NAME: z
     .string(required)
     .regex(/^[^<>\r\n",]{1,60}$/, 'must be a plain sender name'),
+  NUTRITION_SERVICE_URL: serviceUrl,
+  SERVICE_AUTH: z.enum(SERVICE_AUTH_MODES, required),
+  NEON_API_KEY: z.string(required).min(1, 'must not be empty'),
+  NEON_PROJECT_ID: neonId,
+  NEON_AUTH_BRANCH_ID: neonId,
 });
 
-export const ENV_KEYS = Object.keys(envSchema.shape);
+export const envSchema = baseEnvSchema.refine(
+  (env) => env.NODE_ENV !== 'production' || env.SERVICE_AUTH !== 'none',
+  {
+    path: ['SERVICE_AUTH'],
+    message: 'must be google in production',
+  },
+);
+
+export const ENV_KEYS = Object.keys(baseEnvSchema.shape);
 
 export type Env = z.infer<typeof envSchema>;
 

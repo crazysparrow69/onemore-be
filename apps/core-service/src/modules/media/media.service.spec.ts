@@ -38,6 +38,7 @@ function setup() {
       .mockReturnValue({ url: 'https://u.test', fields: { a: 'b' } }),
     verifyUpload: vi.fn().mockReturnValue(true),
     remove: vi.fn().mockResolvedValue(undefined),
+    removeByPrefix: vi.fn().mockResolvedValue(undefined),
   } satisfies MediaStorage;
   const config = { get: vi.fn().mockReturnValue('dev') };
   const service = new MediaService(
@@ -223,5 +224,24 @@ describe('MediaService.collectGarbage', () => {
       removed: 1,
       failed: 1,
     });
+  });
+});
+
+describe('MediaService.removeAllOf', () => {
+  it('removes every file under the folder of the user', async () => {
+    const { storage, service } = setup();
+
+    await service.removeAllOf('user-1');
+
+    expect(storage.removeByPrefix).toHaveBeenCalledWith('dev/u/user-1/');
+  });
+
+  it('passes on a storage failure', async () => {
+    const { storage, service } = setup();
+    storage.removeByPrefix.mockRejectedValue(new Error('storage is down'));
+
+    await expect(service.removeAllOf('user-1')).rejects.toThrow(
+      'storage is down',
+    );
   });
 });

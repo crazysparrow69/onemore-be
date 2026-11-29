@@ -10,9 +10,14 @@ import request from 'supertest';
 import { configureApp } from '../../src/app.setup';
 import { runMigrations } from '../../src/db/migrator';
 import { JWKS } from '../../src/modules/auth/auth.constants';
+import { ID_TOKEN_VERIFIER } from '../../src/modules/service-auth/service-auth.constants';
+import { FakeIdTokenVerifier } from './fake-id-token-verifier';
 import { createTestJwt, TEST_AUTH_URL, type TestJwt } from './jwt-fixture';
 
 const repoRoot = join(process.cwd(), '..', '..');
+
+export const SERVICE_AUDIENCE = 'https://nutrition.example.test';
+export const SERVICE_CALLER = 'sa-core@onemore.example.test';
 
 export const NUTRITION_URL = (container: StartedPostgreSqlContainer): string =>
   `postgresql://nutrition_svc:nutrition_svc_local@${container.getHost()}:${container.getPort()}/onemore`;
@@ -73,12 +78,17 @@ export async function startApp(): Promise<TestApp> {
   process.env.APP_VERSION = 'test';
   process.env.DATABASE_URL = url;
   process.env.NEON_AUTH_URL = TEST_AUTH_URL;
+  process.env.SERVICE_AUTH = 'google';
+  process.env.SERVICE_AUTH_AUDIENCE = SERVICE_AUDIENCE;
+  process.env.SERVICE_AUTH_CALLERS = SERVICE_CALLER;
 
   const jwt = await createTestJwt();
   const { AppModule } = await import('../../src/app.module.js');
   const moduleRef = await Test.createTestingModule({ imports: [AppModule] })
     .overrideProvider(JWKS)
     .useValue(jwt.jwks)
+    .overrideProvider(ID_TOKEN_VERIFIER)
+    .useValue(new FakeIdTokenVerifier())
     .compile();
   const app = moduleRef.createNestApplication<NestExpressApplication>();
   configureApp(app);

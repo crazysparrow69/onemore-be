@@ -1,7 +1,7 @@
-import { envSchema } from './config/env';
+import { baseEnvSchema } from './config/env';
 import { recountPopularity } from './popularity/recount-popularity';
 
-const recountEnvSchema = envSchema.pick({ DATABASE_URL: true });
+const recountEnvSchema = baseEnvSchema.pick({ DATABASE_URL: true });
 
 function log(
   severity: 'INFO' | 'ERROR',

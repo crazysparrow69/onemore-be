@@ -30,4 +30,6 @@ export const NOT_FOUND = 404;
 
 export const REMOVED_RESULTS = ['ok', 'not found'];
 
+export const MAX_PREFIX_REMOVAL_ROUNDS = 20;
+
 export const HOUR_MS = 60 * 60 * 1000;

@@ -1,8 +1,8 @@
 import { join } from 'node:path';
-import { envSchema } from './config/env';
+import { baseEnvSchema } from './config/env';
 import { runMigrations } from './db/migrator';
 
-const migrateEnvSchema = envSchema.pick({ DATABASE_URL: true });
+const migrateEnvSchema = baseEnvSchema.pick({ DATABASE_URL: true });
 
 function log(severity: 'INFO' | 'ERROR', message: string): void {
   console.log(

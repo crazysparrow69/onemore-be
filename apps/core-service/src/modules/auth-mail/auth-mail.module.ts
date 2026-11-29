@@ -18,5 +18,6 @@ import { NeonWebhookVerifier } from './neon-webhook.verifier';
     MailLocalesRepository,
     NeonWebhookVerifier,
   ],
+  exports: [AuthMailService],
 })
 export class AuthMailModule {}

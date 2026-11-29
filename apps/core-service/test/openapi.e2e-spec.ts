@@ -40,6 +40,8 @@ describe('openapi.json', () => {
       '/api/exercises',
       '/api/exercises/{id}',
       '/api/me',
+      '/api/me/deletion',
+      '/api/me/deletion/code',
       '/api/me/onboarding',
       '/api/media/uploads',
       '/api/media/uploads/{id}/complete',
@@ -233,5 +235,26 @@ describe('openapi.json', () => {
       '401',
       '404',
     ]);
+  });
+
+  it('documents the account deletion flow without leaking the internal routes', () => {
+    const send = document.paths['/api/me/deletion/code']?.post;
+    const confirm = document.paths['/api/me/deletion']?.post;
+    expect(Object.keys(send?.responses ?? {}).sort()).toEqual([
+      '204',
+      '401',
+      '429',
+      '502',
+    ]);
+    expect(Object.keys(confirm?.responses ?? {}).sort()).toEqual([
+      '204',
+      '400',
+      '401',
+      '429',
+      '502',
+    ]);
+    expect(
+      Object.keys(document.paths).filter((path) => path.includes('internal')),
+    ).toEqual([]);
   });
 });

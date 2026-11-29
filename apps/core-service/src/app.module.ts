@@ -8,6 +8,7 @@ import { validateEnv, type Env } from './config/env';
 import { DatabaseModule } from './db/database.module';
 import { HealthModule } from './health/health.module';
 import { createPinoHttpOptions } from './logger/pino-options';
+import { AccountDeletionModule } from './modules/account-deletion/account-deletion.module';
 import { AuthMailModule } from './modules/auth-mail/auth-mail.module';
 import { AuthModule } from './modules/auth/auth.module';
 import { MediaModule } from './modules/media/media.module';
@@ -41,6 +42,7 @@ import { WorkoutsModule } from './modules/workouts/workouts.module';
     MediaModule,
     AuthModule,
     AuthMailModule,
+    AccountDeletionModule,
   ],
   providers: [
     { provide: APP_PIPE, useClass: ZodValidationPipe },

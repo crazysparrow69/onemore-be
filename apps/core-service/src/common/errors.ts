@@ -14,6 +14,23 @@ const CATALOG = {
     HttpStatus.BAD_GATEWAY,
     'The email could not be delivered',
   ],
+  DELETION_CODE_INVALID: [HttpStatus.BAD_REQUEST, 'The code is wrong'],
+  DELETION_CODE_EXPIRED: [
+    HttpStatus.BAD_REQUEST,
+    'The code has expired, request a new one',
+  ],
+  DELETION_CODE_ATTEMPTS_EXCEEDED: [
+    HttpStatus.TOO_MANY_REQUESTS,
+    'Too many wrong codes, request a new one',
+  ],
+  DELETION_CODE_TOO_SOON: [
+    HttpStatus.TOO_MANY_REQUESTS,
+    'Wait a little before requesting another code',
+  ],
+  ACCOUNT_DELETION_FAILED: [
+    HttpStatus.BAD_GATEWAY,
+    'The account could not be deleted, try again',
+  ],
   USER_NOT_FOUND: [HttpStatus.NOT_FOUND, 'User not found'],
   PROFILE_REQUIRED: [
     HttpStatus.CONFLICT,

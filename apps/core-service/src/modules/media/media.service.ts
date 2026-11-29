@@ -7,7 +7,7 @@ import { pgErrorOf } from '../../db/pg-error';
 import type { MediaPurpose } from '../../db/schema/media';
 import type { AuthUser } from '../auth/auth.types';
 import type { CompleteUpload } from './media-input.schema';
-import { storageKeyOf } from './media-key';
+import { storageKeyOf, storagePrefixOf } from './media-key';
 import type { MediaAsset, MediaUpload } from './media.response';
 import { MAX_OPEN_UPLOADS, UPLOAD_LIMITS } from './media.constants';
 import { MediaMapper } from './media.mapper';
@@ -131,6 +131,15 @@ export class MediaService {
       return;
     }
     await this.destroy(row);
+  }
+
+  async removeAllOf(userId: string): Promise<void> {
+    await this.storage.removeByPrefix(
+      storagePrefixOf({
+        folder: this.config.get('CLOUDINARY_FOLDER', { infer: true }),
+        userId,
+      }),
+    );
   }
 
   async collectGarbage(

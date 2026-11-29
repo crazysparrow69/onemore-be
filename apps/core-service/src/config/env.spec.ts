@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ENV_KEYS, validateEnv } from './env';
+import { baseEnvSchema, ENV_KEYS, validateEnv } from './env';
 
 const valid = {
   NODE_ENV: 'production',
@@ -15,6 +15,11 @@ const valid = {
   RESEND_API_KEY: 're_test_key',
   MAIL_DOMAIN: 'mail.example.test',
   MAIL_FROM_NAME: 'onemore',
+  NUTRITION_SERVICE_URL: 'https://nutrition.example.test',
+  SERVICE_AUTH: 'google',
+  NEON_API_KEY: 'napi_test_key',
+  NEON_PROJECT_ID: 'proud-sun-123456',
+  NEON_AUTH_BRANCH_ID: 'br-cool-water-123456',
 };
 
 describe('validateEnv', () => {
@@ -33,6 +38,11 @@ describe('validateEnv', () => {
       RESEND_API_KEY: 're_test_key',
       MAIL_DOMAIN: 'mail.example.test',
       MAIL_FROM_NAME: 'onemore',
+      NUTRITION_SERVICE_URL: 'https://nutrition.example.test',
+      SERVICE_AUTH: 'google',
+      NEON_API_KEY: 'napi_test_key',
+      NEON_PROJECT_ID: 'proud-sun-123456',
+      NEON_AUTH_BRANCH_ID: 'br-cool-water-123456',
     });
   });
 
@@ -126,5 +136,71 @@ describe('validateEnv', () => {
     } catch (error) {
       expect((error as Error).message).not.toContain('secret-value');
     }
+  });
+
+  it.each([
+    '',
+    'not a url',
+    'ftp://nutrition.example.test',
+    'https://nutrition.example.test/',
+  ])('throws on an invalid NUTRITION_SERVICE_URL (%j)', (value) => {
+    expect(() =>
+      validateEnv({ ...valid, NUTRITION_SERVICE_URL: value }),
+    ).toThrow(/NUTRITION_SERVICE_URL:/);
+  });
+
+  it('accepts a local http NUTRITION_SERVICE_URL', () => {
+    expect(
+      validateEnv({
+        ...valid,
+        NODE_ENV: 'development',
+        NUTRITION_SERVICE_URL: 'http://localhost:5003',
+      }).NUTRITION_SERVICE_URL,
+    ).toBe('http://localhost:5003');
+  });
+
+  it('throws on an unknown SERVICE_AUTH mode', () => {
+    expect(() => validateEnv({ ...valid, SERVICE_AUTH: 'basic' })).toThrow(
+      /SERVICE_AUTH:/,
+    );
+  });
+
+  it('refuses SERVICE_AUTH=none in production', () => {
+    expect(() => validateEnv({ ...valid, SERVICE_AUTH: 'none' })).toThrow(
+      /SERVICE_AUTH: must be google in production/,
+    );
+  });
+
+  it('allows SERVICE_AUTH=none outside production', () => {
+    expect(
+      validateEnv({ ...valid, NODE_ENV: 'development', SERVICE_AUTH: 'none' })
+        .SERVICE_AUTH,
+    ).toBe('none');
+  });
+
+  it.each(['NEON_PROJECT_ID', 'NEON_AUTH_BRANCH_ID'])(
+    'throws on an invalid %s',
+    (key) => {
+      expect(() => validateEnv({ ...valid, [key]: 'a/b' })).toThrow(
+        new RegExp(`${key}:`),
+      );
+    },
+  );
+
+  it('throws on an empty NEON_API_KEY', () => {
+    expect(() => validateEnv({ ...valid, NEON_API_KEY: '' })).toThrow(
+      /NEON_API_KEY: must not be empty/,
+    );
+  });
+});
+
+describe('baseEnvSchema', () => {
+  it('can be narrowed for the one-shot scripts that read only DATABASE_URL', () => {
+    const narrowed = baseEnvSchema.pick({ DATABASE_URL: true });
+
+    expect(
+      narrowed.safeParse({ DATABASE_URL: 'postgresql://u:p@localhost:5432/db' })
+        .success,
+    ).toBe(true);
   });
 });

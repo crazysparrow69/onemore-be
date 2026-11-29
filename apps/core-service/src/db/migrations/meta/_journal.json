@@ -78,6 +78,13 @@
       "when": 1795956821817,
       "tag": "0010_mail_locales",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1795964156009,
+      "tag": "0011_account_deletion_codes",
+      "breakpoints": true
     }
   ]
 }

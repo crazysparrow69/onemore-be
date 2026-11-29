@@ -63,13 +63,13 @@ describe('core schema, role and migrations (real Postgres)', () => {
       runMigrations(coreUrl, migrationsFolder),
     ]);
 
-    expect(await appliedMigrations()).toBe(11);
+    expect(await appliedMigrations()).toBe(12);
   });
 
   it('is idempotent: running again changes nothing', async () => {
     await runMigrations(coreUrl, migrationsFolder);
 
-    expect(await appliedMigrations()).toBe(11);
+    expect(await appliedMigrations()).toBe(12);
   });
 
   it('drops the unused core.accounts table', async () => {
@@ -100,6 +100,38 @@ describe('core schema, role and migrations (real Postgres)', () => {
       ),
     ).rejects.toThrow(/mail_locales_language_check/);
     await core.query(`delete from core.mail_locales`);
+  });
+
+  it('creates core.account_deletion_codes without a link to users and with sane limits', async () => {
+    const columns = await core.query(
+      `select column_name, is_nullable from information_schema.columns
+       where table_schema = 'core' and table_name = 'account_deletion_codes'
+       order by column_name`,
+    );
+    expect(columns.rows).toEqual([
+      { column_name: 'attempts', is_nullable: 'NO' },
+      { column_name: 'code_hash', is_nullable: 'NO' },
+      { column_name: 'expires_at', is_nullable: 'NO' },
+      { column_name: 'sent_at', is_nullable: 'NO' },
+      { column_name: 'user_id', is_nullable: 'NO' },
+    ]);
+    await core.query(
+      `insert into core.account_deletion_codes (user_id, code_hash, expires_at)
+       values ('nobody', 'hash', now() + interval '15 minutes')`,
+    );
+    await expect(
+      core.query(
+        `insert into core.account_deletion_codes (user_id, code_hash, attempts, expires_at)
+         values ('negative', 'hash', -1, now() + interval '15 minutes')`,
+      ),
+    ).rejects.toThrow(/account_deletion_codes_attempts_check/);
+    await expect(
+      core.query(
+        `insert into core.account_deletion_codes (user_id, code_hash, expires_at)
+         values ('backwards', 'hash', now() - interval '1 minute')`,
+      ),
+    ).rejects.toThrow(/account_deletion_codes_expiry_check/);
+    await core.query(`delete from core.account_deletion_codes`);
   });
 
   it('creates core.users with the expected columns', async () => {

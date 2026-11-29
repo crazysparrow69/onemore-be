@@ -1,7 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { renderOtpEmail, type OtpEmailKind } from './otp-email';
 
-const KINDS: OtpEmailKind[] = ['verify-email', 'reset-password'];
+const KINDS: OtpEmailKind[] = [
+  'verify-email',
+  'reset-password',
+  'delete-account',
+];
 
 describe('renderOtpEmail', () => {
   it.each(KINDS)('puts the code into every part of the %s email', (kind) => {
@@ -44,6 +48,25 @@ describe('renderOtpEmail', () => {
     });
     expect(reset.subject).toContain('password reset');
     expect(reset.text).toContain('your password stays the same');
+  });
+
+  it('warns that the account deletion is permanent', () => {
+    const uk = renderOtpEmail({
+      kind: 'delete-account',
+      locale: 'uk',
+      code: '555555',
+      expiresInMinutes: 15,
+    });
+    const en = renderOtpEmail({
+      kind: 'delete-account',
+      locale: 'en',
+      code: '555555',
+      expiresInMinutes: 15,
+    });
+    expect(uk.subject).toContain('видалення акаунту');
+    expect(uk.text).toContain('назавжди');
+    expect(en.subject).toContain('account deletion');
+    expect(en.text).toContain('permanently');
   });
 
   it.each([

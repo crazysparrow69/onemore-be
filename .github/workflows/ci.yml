@@ -136,8 +136,16 @@ jobs:
               RESEND_API_KEY=smoke
               MAIL_DOMAIN=smoke.example.com
               MAIL_FROM_NAME=smoke
+              NUTRITION_SERVICE_URL=https://nutrition.smoke.example.com
+              SERVICE_AUTH=google
+              NEON_API_KEY=smoke
+              NEON_PROJECT_ID=smoke
+              NEON_AUTH_BRANCH_ID=br-smoke
           - service: nutrition-service
-            smoke_env: ''
+            smoke_env: |
+              SERVICE_AUTH=google
+              SERVICE_AUTH_AUDIENCE=https://nutrition.smoke.example.com
+              SERVICE_AUTH_CALLERS=smoke@example.com
     env:
       IMAGE: onemore/${{ matrix.service }}:ci
       CONTAINER: smoke-${{ matrix.service }}

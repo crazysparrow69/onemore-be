@@ -1,8 +1,8 @@
-import { envSchema } from './config/env';
+import { baseEnvSchema } from './config/env';
 import { runExerciseSeed } from './seeds/exercises/import-exercises';
 import { loadSeed } from './seeds/exercises/load-seed';
 
-const seedEnvSchema = envSchema.pick({ DATABASE_URL: true });
+const seedEnvSchema = baseEnvSchema.pick({ DATABASE_URL: true });
 
 function log(
   severity: 'INFO' | 'ERROR',

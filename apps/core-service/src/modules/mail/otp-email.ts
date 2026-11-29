@@ -1,6 +1,10 @@
 import type { Locale } from '../../db/schema/locales';
 
-export const OTP_EMAIL_KINDS = ['verify-email', 'reset-password'] as const;
+export const OTP_EMAIL_KINDS = [
+  'verify-email',
+  'reset-password',
+  'delete-account',
+] as const;
 export type OtpEmailKind = (typeof OTP_EMAIL_KINDS)[number];
 
 export type OtpEmailInput = {
@@ -42,6 +46,15 @@ const COPY: Record<Locale, Record<OtpEmailKind, Copy>> = {
       ignore:
         'Якщо Ви не просили скинути пароль, проігноруйте цей лист: пароль не зміниться.',
     },
+    'delete-account': {
+      subject: (code) => `${code} — код для видалення акаунту onemore`,
+      heading: 'Видалення акаунту',
+      intro:
+        'Введіть цей код у застосунку onemore, щоб назавжди видалити акаунт і всі Ваші дані:',
+      validity: (minutes) => `Код діє ${minutes} ${ukMinutes(minutes)}.`,
+      ignore:
+        'Якщо Ви не просили видалити акаунт, проігноруйте цей лист і змініть пароль: без цього коду акаунт не буде видалено.',
+    },
   },
   en: {
     'verify-email': {
@@ -60,6 +73,16 @@ const COPY: Record<Locale, Record<OtpEmailKind, Copy>> = {
         `The code is valid for ${minutes} ${minutes === 1 ? 'minute' : 'minutes'}.`,
       ignore:
         'If you did not ask to reset your password, ignore this email: your password stays the same.',
+    },
+    'delete-account': {
+      subject: (code) => `${code} is your onemore account deletion code`,
+      heading: 'Delete your account',
+      intro:
+        'Enter this code in the onemore app to permanently delete your account and all your data:',
+      validity: (minutes) =>
+        `The code is valid for ${minutes} ${minutes === 1 ? 'minute' : 'minutes'}.`,
+      ignore:
+        'If you did not ask to delete your account, ignore this email and change your password: the account cannot be deleted without this code.',
     },
   },
 };
