@@ -1,4 +1,10 @@
 import type { ExerciseType } from '../../db/schema/exercises';
+import {
+  MAX_WEIGHT_KG,
+  MAX_REPS,
+  MAX_DURATION_S,
+  MAX_DISTANCE_M,
+} from './exercises.constants';
 
 export const SET_FIELDS = [
   'weightKg',
@@ -17,11 +23,6 @@ export type FieldRule = {
   min: number;
   max: number;
 };
-
-export const MAX_WEIGHT_KG = 1000;
-export const MAX_REPS = 1000;
-export const MAX_DURATION_S = 24 * 60 * 60;
-export const MAX_DISTANCE_M = 1_000_000;
 
 const weight = (requirement: FieldRequirement, min = 0): FieldRule => ({
   id: 'weightKg',

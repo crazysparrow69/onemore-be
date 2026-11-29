@@ -1,11 +1,12 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { eq, getTableColumns, sql } from 'drizzle-orm';
 import { appError } from '../../common/errors';
-import { DB } from '../../db/database.constants';
+import { DB, PG_UNIQUE_VIOLATION } from '../../db/database.constants';
 import type { Database } from '../../db/database.module';
-import { PG_UNIQUE_VIOLATION, pgErrorOf } from '../../db/pg-error';
+import { pgErrorOf } from '../../db/pg-error';
 import { mediaAssets } from '../../db/schema/media';
 import { users, type Units } from '../../db/schema/users';
+import { EMAIL_UNIQUE, NICKNAME_UNIQUE } from './users.constants';
 
 export type UserRecord = typeof users.$inferSelect & {
   avatarKey: string | null;
@@ -26,9 +27,6 @@ export type UserPatch = Partial<
     'name' | 'nickname' | 'language' | 'units' | 'timeZone' | 'avatarId'
   >
 >;
-
-const EMAIL_UNIQUE = 'users_email_unique';
-const NICKNAME_UNIQUE = 'users_nickname_unique';
 
 @Injectable()
 export class UsersRepository {

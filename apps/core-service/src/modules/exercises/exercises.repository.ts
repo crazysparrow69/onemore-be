@@ -2,10 +2,10 @@ import { Inject, Injectable } from '@nestjs/common';
 import { and, eq, isNull, sql, type SQL } from 'drizzle-orm';
 import { z } from 'zod';
 import { camelizeKeys } from '../../common/camelize';
-import { DB } from '../../db/database.constants';
+import { DB, PG_FOREIGN_KEY_VIOLATION } from '../../db/database.constants';
 import type { Database } from '../../db/database.module';
 import { lockXact } from '../../db/locks';
-import { PG_FOREIGN_KEY_VIOLATION, pgErrorOf } from '../../db/pg-error';
+import { pgErrorOf } from '../../db/pg-error';
 import {
   EQUIPMENT,
   EXERCISE_CATEGORIES,
@@ -35,8 +35,7 @@ import {
   typesVisibleTo,
   visibleTo,
 } from './exercise-sql';
-
-const UNDETERMINED_COLLATION = 'und-x-icu';
+import { UNDETERMINED_COLLATION } from './exercises.constants';
 
 const baseRow = {
   id: z.uuid(),

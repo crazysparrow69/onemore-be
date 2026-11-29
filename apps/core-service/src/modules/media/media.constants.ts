@@ -1,4 +1,4 @@
-import type { MediaPurpose } from '../../db/schema/media';
+import type { MediaPurpose, MediaStatus } from '../../db/schema/media';
 
 export const MAX_OPEN_UPLOADS = 10;
 
@@ -21,3 +21,13 @@ export const NAMED_TRANSFORMATIONS = {
 } as const satisfies Record<string, string>;
 
 export type NamedTransformation = keyof typeof NAMED_TRANSFORMATIONS;
+
+export const OPEN_STATUSES: MediaStatus[] = ['pending', 'ready'];
+
+export const UNSAFE_CHARACTERS = /[^A-Za-z0-9_-]/g;
+
+export const NOT_FOUND = 404;
+
+export const REMOVED_RESULTS = ['ok', 'not found'];
+
+export const HOUR_MS = 60 * 60 * 1000;

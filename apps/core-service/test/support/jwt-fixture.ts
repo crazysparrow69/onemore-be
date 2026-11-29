@@ -1,6 +1,7 @@
 import {
   createLocalJWKSet,
   exportJWK,
+  FlattenedSign,
   generateKeyPair,
   SignJWT,
   type CryptoKey,
@@ -24,6 +25,7 @@ export type TestJwt = {
   jwks: JWTVerifyGetKey;
   sign: (input: SignInput) => Promise<string>;
   signWithOtherKey: (input: Omit<SignInput, 'key'>) => Promise<string>;
+  signWebhook: (rawBody: string, timestamp: string) => Promise<string>;
 };
 
 export async function createTestJwt(): Promise<TestJwt> {
@@ -56,9 +58,23 @@ export async function createTestJwt(): Promise<TestJwt> {
     return jwt.sign(input.key ?? privateKey);
   }
 
+  async function signWebhook(
+    rawBody: string,
+    timestamp: string,
+  ): Promise<string> {
+    const payload = Buffer.from(
+      `${timestamp}.${Buffer.from(rawBody).toString('base64url')}`,
+    );
+    const { protected: header, signature } = await new FlattenedSign(payload)
+      .setProtectedHeader({ alg: 'EdDSA', typ: 'JWS', kid: 'test' })
+      .sign(privateKey);
+    return `${header}..${signature}`;
+  }
+
   return {
     jwks,
     sign,
+    signWebhook,
     signWithOtherKey: (input) => sign({ ...input, key: otherKey }),
   };
 }

@@ -8,9 +8,9 @@ import {
   EXERCISE_TYPES,
   PRIMARY_MUSCLES,
 } from '../../db/schema/exercises';
-import { LOCALES } from '../../db/schema/locales';
+import { LOCALES, type Locale } from '../../db/schema/locales';
 import { DICTIONARIES, MUSCLE_GROUPS } from './dictionaries';
-import { buildDictionaries } from './exercise-dictionaries.response';
+import { ExercisesMapper } from './exercises.mapper';
 
 const LABELLED = [
   ['muscles', PRIMARY_MUSCLES],
@@ -60,9 +60,11 @@ describe('muscle groups', () => {
   });
 });
 
-describe('buildDictionaries', () => {
+describe('ExercisesMapper.toDictionaries', () => {
+  const mapper = new ExercisesMapper();
+  const toDictionaries = (locale: Locale) => mapper.toDictionaries(locale);
   it('labels groups and options in the requested language', () => {
-    const uk = buildDictionaries('uk');
+    const uk = toDictionaries('uk');
 
     expect(uk.locale).toBe('uk');
     expect(uk.muscleGroups[0]).toMatchObject({
@@ -75,14 +77,14 @@ describe('buildDictionaries', () => {
       primaryOnly: false,
     });
     expect(uk.equipment).toContainEqual({ id: 'dumbbell', label: 'Гантелі' });
-    expect(buildDictionaries('en').equipment).toContainEqual({
+    expect(toDictionaries('en').equipment).toContainEqual({
       id: 'dumbbell',
       label: 'Dumbbell',
     });
   });
 
   it('marks the pseudo groups as primary-only and gives every type an example', () => {
-    const en = buildDictionaries('en');
+    const en = toDictionaries('en');
     const muscles = en.muscleGroups.flatMap((group) => group.muscles);
 
     expect(
@@ -94,7 +96,7 @@ describe('buildDictionaries', () => {
   });
 
   it('lists every option the filters and the card need', () => {
-    const en = buildDictionaries('en');
+    const en = toDictionaries('en');
 
     expect(en.equipment.map((item) => item.id)).toEqual([...EQUIPMENT]);
     expect(en.types).toHaveLength(EXERCISE_TYPES.length);

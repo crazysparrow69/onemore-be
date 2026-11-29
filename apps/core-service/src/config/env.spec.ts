@@ -12,6 +12,9 @@ const valid = {
   CLOUDINARY_API_KEY: '123456789012345',
   CLOUDINARY_API_SECRET: 'secret-value',
   CLOUDINARY_FOLDER: 'onemore-test',
+  RESEND_API_KEY: 're_test_key',
+  MAIL_DOMAIN: 'mail.example.test',
+  MAIL_FROM_NAME: 'onemore',
 };
 
 describe('validateEnv', () => {
@@ -27,6 +30,9 @@ describe('validateEnv', () => {
       CLOUDINARY_API_KEY: '123456789012345',
       CLOUDINARY_API_SECRET: 'secret-value',
       CLOUDINARY_FOLDER: 'onemore-test',
+      RESEND_API_KEY: 're_test_key',
+      MAIL_DOMAIN: 'mail.example.test',
+      MAIL_FROM_NAME: 'onemore',
     });
   });
 
@@ -105,6 +111,9 @@ describe('validateEnv', () => {
     ['CLOUDINARY_API_KEY', 'abc'],
     ['CLOUDINARY_API_SECRET', ''],
     ['CLOUDINARY_FOLDER', 'Bad/Folder'],
+    ['RESEND_API_KEY', ''],
+    ['MAIL_DOMAIN', 'not a domain'],
+    ['MAIL_FROM_NAME', 'a <b>'],
   ])('throws on an invalid %s (%j)', (key, value) => {
     expect(() => validateEnv({ ...valid, [key]: value })).toThrow(
       new RegExp(`${key}:`),

@@ -1,7 +1,6 @@
 import { randomBytes } from 'node:crypto';
 import { formatUuid } from './uuid-format';
-
-const TIMESTAMP_BYTES = 6;
+import { TIMESTAMP_BYTES } from './common.constants';
 
 export function uuidV7(now: number = Date.now()): string {
   const bytes = randomBytes(16);

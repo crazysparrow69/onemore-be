@@ -1,9 +1,10 @@
 import { ConfigService } from '@nestjs/config';
 import { describe, expect, it, vi } from 'vitest';
-import { PG_FOREIGN_KEY_VIOLATION } from '../../db/pg-error';
 import type { MediaRecord, MediaRepository } from './media.repository';
+import { MediaMapper } from './media.mapper';
 import { MediaService } from './media.service';
 import type { MediaStorage } from './storage/media-storage';
+import { PG_FOREIGN_KEY_VIOLATION } from '../../db/database.constants';
 
 const auth = { id: 'user-1', email: 'a@example.test', name: null };
 
@@ -43,6 +44,7 @@ function setup() {
     repository as unknown as MediaRepository,
     storage,
     config as unknown as ConfigService<never, true>,
+    new MediaMapper(),
   );
   return { repository, storage, service };
 }

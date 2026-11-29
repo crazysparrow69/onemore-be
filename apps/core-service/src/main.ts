@@ -8,7 +8,10 @@ import type { Env } from './config/env';
 import { buildOpenApiDocument } from './openapi/build-document';
 
 async function bootstrap(): Promise<void> {
-  const app = await NestFactory.create(AppModule, { bufferLogs: true });
+  const app = await NestFactory.create(AppModule, {
+    bufferLogs: true,
+    rawBody: true,
+  });
   app.useLogger(app.get(Logger));
   configureApp(app);
   app.enableShutdownHooks();

@@ -5,10 +5,11 @@ import { ExercisesService } from '../exercises/exercises.service';
 import { prepareExercises } from '../exercises/prepare-exercises';
 import { targetViolationsOf } from '../exercises/set-rules';
 import { UsersService } from '../users/users.service';
-import { MAX_TEMPLATES, type TemplateInput } from './template-input.schema';
-import { toTemplates } from './template.mapper';
+import { type TemplateInput } from './template-input.schema';
+import { TemplateMapper } from './template.mapper';
 import type { Template, TemplateListResponse } from './template.response';
 import { TemplatesRepository, type TemplateRow } from './templates.repository';
+import { MAX_TEMPLATES } from './templates.constants';
 
 @Injectable()
 export class TemplatesService {
@@ -16,6 +17,7 @@ export class TemplatesService {
     private readonly templates: TemplatesRepository,
     private readonly users: UsersService,
     private readonly exercises: ExercisesService,
+    private readonly mapper: TemplateMapper,
   ) {}
 
   async save(
@@ -93,6 +95,6 @@ export class TemplatesService {
       await this.users.localeOf(userId),
     );
     const sets = await this.templates.setsOf(exercises.map((item) => item.id));
-    return toTemplates(rows, exercises, sets);
+    return this.mapper.toTemplates(rows, exercises, sets);
   }
 }

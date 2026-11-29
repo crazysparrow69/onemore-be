@@ -3,10 +3,9 @@ import {
   normalizeText,
   searchWords,
   tokenize,
-  TRANSLATE_FROM,
-  TRANSLATE_TO,
   wordVariants,
 } from './exercise-text';
+import { TRANSLATE_FROM, TRANSLATE_TO } from './exercises.constants';
 
 describe('normalizeText', () => {
   it('lowercases Latin and Cyrillic letters', () => {

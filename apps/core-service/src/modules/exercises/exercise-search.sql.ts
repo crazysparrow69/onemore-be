@@ -1,9 +1,9 @@
 import { sql, type SQL } from 'drizzle-orm';
 import type { Equipment, PrimaryMuscle } from '../../db/schema/exercises';
 import type { Locale } from '../../db/schema/locales';
-import { TRANSLATE_FROM, TRANSLATE_TO } from './exercise-text';
 import type { SearchPlan, SearchWord } from './exercise-search';
 import { textArray } from './exercise-sql';
+import { TRANSLATE_FROM, TRANSLATE_TO } from './exercises.constants';
 
 export type ExerciseSearch = {
   userId: string;

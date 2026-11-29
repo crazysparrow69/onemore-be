@@ -7,6 +7,7 @@ import type {
   UploadTicket,
   VerifyUploadInput,
 } from './media-storage';
+import { REMOVED_RESULTS } from '../media.constants';
 
 export type CloudinaryOptions = {
   cloudName: string;
@@ -21,8 +22,6 @@ export type CloudinaryUploader = {
     options: Record<string, unknown>,
   ): Promise<{ result?: unknown }>;
 };
-
-const REMOVED_RESULTS = ['ok', 'not found'];
 
 export class CloudinaryStorage implements MediaStorage {
   private readonly now: () => number;

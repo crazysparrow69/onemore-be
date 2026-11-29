@@ -6,28 +6,21 @@ import { toLocale } from '../../db/schema/locales';
 import type { AuthUser } from '../auth/auth.types';
 import { MediaService } from '../media/media.service';
 import { UsersService } from '../users/users.service';
-import {
-  buildDictionaries,
-  type ExerciseDictionaries,
-} from './exercise-dictionaries.response';
-import {
-  MAX_CUSTOM_EXERCISES,
-  type ExerciseInput,
-} from './exercise-input.schema';
+import type { ExerciseDictionaries } from './exercise-dictionaries.response';
+import { type ExerciseInput } from './exercise-input.schema';
 import { buildSearchPlan } from './exercise-search';
 import type {
   ExerciseDetails,
-  ExerciseListItem,
   ExerciseListResponse,
 } from './exercise.response';
 import {
   ExercisesRepository,
-  type ExerciseDetailsRow,
   type ExerciseOwnership,
-  type ExerciseListRow,
   type UpdateOutcome,
 } from './exercises.repository';
+import { ExercisesMapper } from './exercises.mapper';
 import type { ListExercisesQuery } from './list-exercises.schema';
+import { MAX_CUSTOM_EXERCISES } from './exercises.constants';
 
 @Injectable()
 export class ExercisesService {
@@ -35,6 +28,7 @@ export class ExercisesService {
     private readonly exercises: ExercisesRepository,
     private readonly users: UsersService,
     private readonly media: MediaService,
+    private readonly mapper: ExercisesMapper,
   ) {}
 
   async list(
@@ -51,7 +45,11 @@ export class ExercisesService {
       limit: query.limit,
       offset: query.offset,
     });
-    return toPage(rows.map(toListItem), rows[0]?.total ?? 0, query.offset);
+    return toPage(
+      rows.map((row) => this.mapper.toListItem(row)),
+      rows[0]?.total ?? 0,
+      query.offset,
+    );
   }
 
   async get(auth: AuthUser, id: string): Promise<ExerciseDetails> {
@@ -60,7 +58,7 @@ export class ExercisesService {
     if (!row) {
       throw appError('EXERCISE_NOT_FOUND');
     }
-    return toDetails(row);
+    return this.mapper.toDetails(row);
   }
 
   async create(auth: AuthUser, input: ExerciseInput): Promise<ExerciseDetails> {
@@ -133,7 +131,7 @@ export class ExercisesService {
   }
 
   async dictionaries(auth: AuthUser): Promise<ExerciseDictionaries> {
-    return buildDictionaries(await this.users.localeOf(auth.id));
+    return this.mapper.toDictionaries(await this.users.localeOf(auth.id));
   }
 
   typesOf(userId: string, ids: readonly string[]) {
@@ -162,33 +160,4 @@ export class ExercisesService {
     }
     return ownership;
   }
-}
-
-function toListItem(
-  row: ExerciseListRow | ExerciseDetailsRow,
-): ExerciseListItem {
-  return {
-    id: row.id,
-    name: row.name,
-    type: row.type,
-    primaryMuscles: row.primaryMuscles,
-    secondaryMuscles: row.secondaryMuscles,
-    equipment: row.equipment,
-    image: row.imageKeys[0] ?? null,
-    custom: row.custom,
-  };
-}
-
-function toDetails(row: ExerciseDetailsRow): ExerciseDetails {
-  return {
-    ...toListItem(row),
-    imageKeys: row.imageKeys,
-    category: row.category,
-    force: row.force,
-    mechanic: row.mechanic,
-    level: row.level,
-    instructions: row.instructions,
-    photoId: row.photoId,
-    typeLocked: row.typeLocked,
-  };
 }

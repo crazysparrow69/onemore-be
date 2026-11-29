@@ -12,12 +12,12 @@ import { bodyOf } from '../support/body';
 import { configureApp } from '../../src/app.setup';
 import { runMigrations } from '../../src/db/migrator';
 import { JWKS } from '../../src/modules/auth/auth.constants';
-import { MAX_CUSTOM_EXERCISES } from '../../src/modules/exercises/exercise-input.schema';
 import {
   createTestJwt,
   TEST_AUTH_URL,
   type TestJwt,
 } from '../support/jwt-fixture';
+import { MAX_CUSTOM_EXERCISES } from '../../src/modules/exercises/exercises.constants';
 
 const repoRoot = join(process.cwd(), '..', '..');
 
@@ -77,6 +77,9 @@ describe('own exercises (real Postgres)', () => {
     process.env.APP_VERSION = 'test';
     process.env.DATABASE_URL = coreUrl;
     process.env.NEON_AUTH_URL = TEST_AUTH_URL;
+    process.env.RESEND_API_KEY = 'int';
+    process.env.MAIL_DOMAIN = 'int.example.com';
+    process.env.MAIL_FROM_NAME = 'int';
     process.env.CLOUDINARY_CLOUD_NAME = 'test-cloud';
     process.env.CLOUDINARY_API_KEY = '123456789012345';
     process.env.CLOUDINARY_API_SECRET = 'test-secret';

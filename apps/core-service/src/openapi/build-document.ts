@@ -1,8 +1,7 @@
 import type { INestApplication } from '@nestjs/common';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { cleanupOpenApiDoc } from 'nestjs-zod';
-
-const API_VERSION = '1';
+import { API_VERSION } from './openapi.constants';
 
 export function buildOpenApiDocument(app: INestApplication) {
   const config = new DocumentBuilder()

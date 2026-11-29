@@ -1476,6 +1476,40 @@
           "templates"
         ]
       }
+    },
+    "/api/auth/mail-language": {
+      "put": {
+        "operationId": "MailLocaleController_rememberLanguage",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MailLocaleInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "The language of the next emails to this address is stored"
+          },
+          "400": {
+            "description": "Validation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "auth-mail"
+        ]
+      }
     }
   },
   "info": {
@@ -3616,6 +3650,29 @@
         },
         "required": [
           "items"
+        ],
+        "additionalProperties": false
+      },
+      "MailLocaleInput": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "maxLength": 320,
+            "format": "email",
+            "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "en",
+              "uk"
+            ]
+          }
+        },
+        "required": [
+          "email",
+          "language"
         ],
         "additionalProperties": false
       }

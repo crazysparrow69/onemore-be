@@ -1,9 +1,6 @@
-export const PG_UNIQUE_VIOLATION = '23505';
-export const PG_FOREIGN_KEY_VIOLATION = '23503';
+import { SQLSTATE } from './database.constants';
 
 export type PgError = { code: string; constraint: string | undefined };
-
-const SQLSTATE = /^[0-9A-Z]{5}$/;
 
 export function pgErrorOf(error: unknown): PgError | undefined {
   let current = error;

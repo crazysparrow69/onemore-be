@@ -35,6 +35,7 @@ describe('openapi.json', () => {
 
   it('describes the public routes with the global /api prefix', () => {
     expect(Object.keys(document.paths).sort()).toEqual([
+      '/api/auth/mail-language',
       '/api/exercise-dictionaries',
       '/api/exercises',
       '/api/exercises/{id}',

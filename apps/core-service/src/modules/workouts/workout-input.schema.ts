@@ -6,16 +6,15 @@ import {
   createIdParamsDto,
   ianaTimeZone,
   instant,
-  MAX_NAME_LENGTH,
   optionalNotes,
   paginationShape,
 } from '../../common/validation';
+import { restSeconds, setValueShape } from '../exercises/set-input';
+import { MAX_NAME_LENGTH } from '../../common/common.constants';
 import {
   MAX_EXERCISES_PER_PLAN,
   MAX_SETS_PER_EXERCISE,
-  restSeconds,
-  setValueShape,
-} from '../exercises/set-input';
+} from '../exercises/exercises.constants';
 
 const name = cleanText({ max: MAX_NAME_LENGTH }).default('');
 

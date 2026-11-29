@@ -6,6 +6,14 @@ const CATALOG = {
   FORBIDDEN: [HttpStatus.FORBIDDEN, 'Forbidden'],
   CONFLICT: [HttpStatus.CONFLICT, 'Conflict'],
   INTERNAL_ERROR: [HttpStatus.INTERNAL_SERVER_ERROR, 'Internal server error'],
+  INVALID_WEBHOOK_EVENT: [
+    HttpStatus.BAD_REQUEST,
+    'The webhook event is malformed',
+  ],
+  MAIL_DELIVERY_FAILED: [
+    HttpStatus.BAD_GATEWAY,
+    'The email could not be delivered',
+  ],
   USER_NOT_FOUND: [HttpStatus.NOT_FOUND, 'User not found'],
   PROFILE_REQUIRED: [
     HttpStatus.CONFLICT,

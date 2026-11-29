@@ -3,8 +3,7 @@ import { describeError } from './modules/media/storage/describe-error';
 import { AppModule } from './app.module';
 import { ABANDONED_UPLOAD_HOURS } from './modules/media/media.constants';
 import { MediaService } from './modules/media/media.service';
-
-const HOUR_MS = 60 * 60 * 1000;
+import { HOUR_MS } from './modules/media/media.constants';
 
 function log(
   severity: 'INFO' | 'ERROR',

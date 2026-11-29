@@ -8,12 +8,7 @@ import { violationsOf } from '../exercises/set-rules';
 import { toLocale } from '../../db/schema/locales';
 import { UsersService } from '../users/users.service';
 import type { WorkoutInput } from './workout-input.schema';
-import {
-  assembleWorkouts,
-  toPreviousSets,
-  toWorkoutDetails,
-  toWorkoutListItem,
-} from './workout.mapper';
+import { WorkoutMapper } from './workout.mapper';
 import { defaultNameOf, localDateOf, periodViolation } from './workout-rules';
 import type {
   PreviousSetsResponse,
@@ -28,6 +23,7 @@ export class WorkoutsService {
     private readonly workouts: WorkoutsRepository,
     private readonly users: UsersService,
     private readonly exercises: ExercisesService,
+    private readonly mapper: WorkoutMapper,
   ) {}
 
   async save(
@@ -94,7 +90,7 @@ export class WorkoutsService {
     if (!workout) {
       throw appError('WORKOUT_NOT_FOUND');
     }
-    return toWorkoutDetails(workout);
+    return this.mapper.toDetails(workout);
   }
 
   async list(
@@ -108,7 +104,11 @@ export class WorkoutsService {
       limit,
     );
     const workouts = await this.assemble(auth.id, rows);
-    return toPage(workouts.map(toWorkoutListItem), total, offset);
+    return toPage(
+      workouts.map((workout) => this.mapper.toListItem(workout)),
+      total,
+      offset,
+    );
   }
 
   async previousSets(
@@ -119,7 +119,7 @@ export class WorkoutsService {
     const sets = await this.workouts.setsOf(
       latest.map((item) => item.sessionExerciseId),
     );
-    return toPreviousSets(latest, sets);
+    return this.mapper.toPreviousSets(latest, sets);
   }
 
   async remove(auth: AuthUser, id: string): Promise<void> {
@@ -135,6 +135,6 @@ export class WorkoutsService {
       locale,
     );
     const sets = await this.workouts.setsOf(exercises.map((item) => item.id));
-    return assembleWorkouts(sessions, exercises, sets);
+    return this.mapper.assemble(sessions, exercises, sets);
   }
 }

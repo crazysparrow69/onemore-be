@@ -3,8 +3,7 @@ import { z } from 'zod';
 import { LOCALES } from '../../db/schema/locales';
 import { UNITS } from '../../db/schema/users';
 import { emptyToNull, ianaTimeZone } from '../../common/validation';
-
-export const NICKNAME_PATTERN = /^[a-z0-9_]{3,20}$/;
+import { NICKNAME_PATTERN } from './users.constants';
 
 const name = z.string().trim().max(100).nullable().transform(emptyToNull);
 

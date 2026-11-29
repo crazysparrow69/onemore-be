@@ -1,6 +1,6 @@
 import { createZodDto } from 'nestjs-zod';
 import { z } from 'zod';
-import { cleanText, MAX_NAME_LENGTH } from '../../common/validation';
+import { cleanText } from '../../common/validation';
 import {
   EQUIPMENT,
   EXERCISE_TYPES,
@@ -8,11 +8,12 @@ import {
   PRIMARY_MUSCLES,
   PRIMARY_ONLY_GROUPS,
 } from '../../db/schema/exercises';
-
-export const MAX_CUSTOM_EXERCISES = 500;
-export const MAX_PRIMARY_MUSCLES = 3;
-export const MAX_INSTRUCTION_STEPS = 20;
-export const MAX_STEP_LENGTH = 500;
+import {
+  MAX_PRIMARY_MUSCLES,
+  MAX_INSTRUCTION_STEPS,
+  MAX_STEP_LENGTH,
+} from './exercises.constants';
+import { MAX_NAME_LENGTH } from '../../common/common.constants';
 
 const name = cleanText({ min: 2, max: MAX_NAME_LENGTH });
 

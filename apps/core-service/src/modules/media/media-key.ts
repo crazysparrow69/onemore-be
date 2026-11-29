@@ -1,6 +1,5 @@
 import type { MediaPurpose } from '../../db/schema/media';
-
-const UNSAFE_CHARACTERS = /[^A-Za-z0-9_-]/g;
+import { UNSAFE_CHARACTERS } from './media.constants';
 
 export function storageKeyOf(input: {
   folder: string;

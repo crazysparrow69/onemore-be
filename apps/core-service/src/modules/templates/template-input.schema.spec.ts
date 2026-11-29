@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
+import { templateInputSchema } from './template-input.schema';
 import {
   MAX_EXERCISES_PER_PLAN,
   MAX_SETS_PER_EXERCISE,
-} from '../exercises/set-input';
-import { templateInputSchema } from './template-input.schema';
+} from '../exercises/exercises.constants';
 
 const exerciseId = '0198b2c0-0000-7000-8000-000000000001';
 

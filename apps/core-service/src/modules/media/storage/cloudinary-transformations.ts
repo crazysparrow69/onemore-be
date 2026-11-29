@@ -1,6 +1,7 @@
 import { v2 as cloudinary } from 'cloudinary';
 import type { CloudinaryOptions } from './cloudinary.storage';
 import { unwrapCloudinaryError } from './describe-error';
+import { NOT_FOUND } from '../media.constants';
 
 export type TransformationSync = {
   created: string[];
@@ -23,8 +24,6 @@ type AdminApi = {
     options: Record<string, unknown>,
   ): Promise<unknown>;
 };
-
-const NOT_FOUND = 404;
 
 function isNotFound(error: unknown): boolean {
   const cause = unwrapCloudinaryError(error);

@@ -67,6 +67,16 @@ export const envSchema = z.object({
   CLOUDINARY_API_KEY: apiKey,
   CLOUDINARY_API_SECRET: z.string(required).min(1, 'must not be empty'),
   CLOUDINARY_FOLDER: mediaFolder,
+  RESEND_API_KEY: z.string(required).min(1, 'must not be empty'),
+  MAIL_DOMAIN: z
+    .string(required)
+    .regex(
+      /^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$/,
+      'must be a domain name',
+    ),
+  MAIL_FROM_NAME: z
+    .string(required)
+    .regex(/^[^<>\r\n",]{1,60}$/, 'must be a plain sender name'),
 });
 
 export const ENV_KEYS = Object.keys(envSchema.shape);

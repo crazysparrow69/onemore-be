@@ -2,9 +2,12 @@ import { LOCALES, type Locale } from '../../db/schema/locales';
 import type { ExerciseType } from '../../db/schema/exercises';
 import type { SetKind } from '../../db/schema/workouts';
 import type { WorkoutTotals } from './workout.response';
-
-export const MAX_DURATION_MS = 24 * 60 * 60 * 1000;
-export const FUTURE_TOLERANCE_MS = 5 * 60 * 1000;
+import {
+  MAX_DURATION_MS,
+  FUTURE_TOLERANCE_MS,
+  DEFAULT_NAMES,
+  type DayPart,
+} from './workouts.constants';
 
 export function periodViolation(
   startedAt: Date,
@@ -45,25 +48,6 @@ export function localHourOf(instant: Date, timeZone: string): number {
     .find((item) => item.type === 'hour')?.value;
   return Number(hour ?? 0);
 }
-
-type DayPart = 'morning' | 'afternoon' | 'evening' | 'night';
-
-const DEFAULT_NAMES: Readonly<
-  Record<Locale, Readonly<Record<DayPart, string>>>
-> = {
-  en: {
-    morning: 'Morning workout',
-    afternoon: 'Afternoon workout',
-    evening: 'Evening workout',
-    night: 'Night workout',
-  },
-  uk: {
-    morning: 'Ранкове тренування',
-    afternoon: 'Денне тренування',
-    evening: 'Вечірнє тренування',
-    night: 'Нічне тренування',
-  },
-};
 
 function dayPartOf(hour: number): DayPart {
   if (hour >= 5 && hour < 12) {

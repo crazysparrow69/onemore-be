@@ -3,17 +3,14 @@ import { z } from 'zod';
 import {
   cleanText,
   createIdParamsDto,
-  MAX_NAME_LENGTH,
   optionalNotes,
 } from '../../common/validation';
+import { restSeconds, setValueShape } from '../exercises/set-input';
+import { MAX_NAME_LENGTH } from '../../common/common.constants';
 import {
   MAX_EXERCISES_PER_PLAN,
   MAX_SETS_PER_EXERCISE,
-  restSeconds,
-  setValueShape,
-} from '../exercises/set-input';
-
-export const MAX_TEMPLATES = 100;
+} from '../exercises/exercises.constants';
 
 const name = cleanText({ min: 1, max: MAX_NAME_LENGTH });
 

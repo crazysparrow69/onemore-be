@@ -133,6 +133,9 @@ jobs:
               CLOUDINARY_API_KEY=1
               CLOUDINARY_API_SECRET=smoke
               CLOUDINARY_FOLDER=smoke
+              RESEND_API_KEY=smoke
+              MAIL_DOMAIN=smoke.example.com
+              MAIL_FROM_NAME=smoke
           - service: nutrition-service
             smoke_env: ''
     env:

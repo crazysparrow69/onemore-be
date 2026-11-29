@@ -11,15 +11,7 @@ import { ZodValidationException } from 'nestjs-zod';
 import { z } from 'zod';
 import { pgErrorOf } from '../db/pg-error';
 import { type ErrorBody } from './app.exception';
-
-const CODE_BY_STATUS: Partial<Record<number, string>> = {
-  [HttpStatus.BAD_REQUEST]: 'BAD_REQUEST',
-  [HttpStatus.UNAUTHORIZED]: 'UNAUTHORIZED',
-  [HttpStatus.FORBIDDEN]: 'FORBIDDEN',
-  [HttpStatus.NOT_FOUND]: 'NOT_FOUND',
-  [HttpStatus.CONFLICT]: 'CONFLICT',
-  [HttpStatus.SERVICE_UNAVAILABLE]: 'SERVICE_UNAVAILABLE',
-};
+import { CODE_BY_STATUS } from './common.constants';
 
 @Catch()
 export class AllExceptionsFilter implements ExceptionFilter {

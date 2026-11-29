@@ -5,7 +5,8 @@ import type { AuthUser } from '../auth/auth.types';
 import { MediaService } from '../media/media.service';
 import type { PatchCurrentUser } from './patch-current-user.schema';
 import type { UpdateCurrentUser } from './update-current-user.schema';
-import { toUserResponse, type UserResponse } from './user.response';
+import type { UserResponse } from './user.response';
+import { UsersMapper } from './users.mapper';
 import { UsersRepository, type UserRecord } from './users.repository';
 
 @Injectable()
@@ -13,6 +14,7 @@ export class UsersService {
   constructor(
     private readonly users: UsersRepository,
     private readonly media: MediaService,
+    private readonly mapper: UsersMapper,
   ) {}
 
   findById(id: string): Promise<UserRecord | null> {
@@ -36,7 +38,7 @@ export class UsersService {
     if (!row) {
       throw appError('USER_NOT_FOUND');
     }
-    return toUserResponse(row, auth);
+    return this.mapper.toResponse(row, auth);
   }
 
   async updateCurrentUser(
@@ -49,7 +51,7 @@ export class UsersService {
       name: auth.name,
       ...input,
     });
-    return toUserResponse(row, auth);
+    return this.mapper.toResponse(row, auth);
   }
 
   async completeOnboarding(auth: AuthUser): Promise<UserResponse> {
@@ -57,7 +59,7 @@ export class UsersService {
     if (!row) {
       throw appError('USER_NOT_FOUND');
     }
-    return toUserResponse(row, auth);
+    return this.mapper.toResponse(row, auth);
   }
 
   async patchCurrentUser(
@@ -91,7 +93,7 @@ export class UsersService {
     if (avatarChanged && current.avatarId) {
       await this.media.release(auth.id, current.avatarId);
     }
-    return toUserResponse(row, auth);
+    return this.mapper.toResponse(row, auth);
   }
 
   private async undoClaim(

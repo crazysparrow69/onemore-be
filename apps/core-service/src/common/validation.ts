@@ -1,10 +1,6 @@
 import { createZodDto } from 'nestjs-zod';
 import { z } from 'zod';
-
-export const MAX_NAME_LENGTH = 80;
-export const MAX_NOTES_LENGTH = 1000;
-
-const CONTROL_CHARACTER = /(?![\t\n\r\f\v])\p{Cc}/u;
+import { MAX_NOTES_LENGTH, CONTROL_CHARACTER } from './common.constants';
 
 export function cleanText({ min, max }: { min?: number; max: number }) {
   const trimmed = z.string().trim();

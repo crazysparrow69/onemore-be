@@ -63,13 +63,13 @@ describe('core schema, role and migrations (real Postgres)', () => {
       runMigrations(coreUrl, migrationsFolder),
     ]);
 
-    expect(await appliedMigrations()).toBe(10);
+    expect(await appliedMigrations()).toBe(11);
   });
 
   it('is idempotent: running again changes nothing', async () => {
     await runMigrations(coreUrl, migrationsFolder);
 
-    expect(await appliedMigrations()).toBe(10);
+    expect(await appliedMigrations()).toBe(11);
   });
 
   it('drops the unused core.accounts table', async () => {
@@ -78,6 +78,28 @@ describe('core schema, role and migrations (real Postgres)', () => {
        where table_schema = 'core' and table_name = 'accounts'`,
     );
     expect(result.rows).toEqual([{ n: 0 }]);
+  });
+
+  it('creates core.mail_locales that accepts only supported languages', async () => {
+    const columns = await core.query(
+      `select column_name, is_nullable from information_schema.columns
+       where table_schema = 'core' and table_name = 'mail_locales'
+       order by column_name`,
+    );
+    expect(columns.rows).toEqual([
+      { column_name: 'email', is_nullable: 'NO' },
+      { column_name: 'language', is_nullable: 'NO' },
+      { column_name: 'updated_at', is_nullable: 'NO' },
+    ]);
+    await core.query(
+      `insert into core.mail_locales (email, language) values ('a@example.com', 'uk')`,
+    );
+    await expect(
+      core.query(
+        `insert into core.mail_locales (email, language) values ('b@example.com', 'ru')`,
+      ),
+    ).rejects.toThrow(/mail_locales_language_check/);
+    await core.query(`delete from core.mail_locales`);
   });
 
   it('creates core.users with the expected columns', async () => {

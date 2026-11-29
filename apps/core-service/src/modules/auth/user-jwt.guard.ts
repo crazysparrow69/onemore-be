@@ -8,8 +8,7 @@ import { appError } from '../../common/errors';
 import { IS_PUBLIC_KEY } from './auth.constants';
 import type { AuthRequest } from './auth.types';
 import { JwtVerifierService } from './jwt-verifier.service';
-
-const BEARER_PREFIX = 'Bearer ';
+import { BEARER_PREFIX } from './auth.constants';
 
 @Injectable()
 export class UserJwtGuard implements CanActivate {

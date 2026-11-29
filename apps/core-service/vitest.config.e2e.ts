@@ -18,6 +18,9 @@ export default defineConfig({
       CLOUDINARY_API_KEY: '1',
       CLOUDINARY_API_SECRET: 'e2e',
       CLOUDINARY_FOLDER: 'e2e',
+      RESEND_API_KEY: 'e2e',
+      MAIL_DOMAIN: 'e2e.example.com',
+      MAIL_FROM_NAME: 'e2e',
     },
   },
   plugins: [

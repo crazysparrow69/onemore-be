@@ -8,3 +8,6 @@ process.env.CLOUDINARY_CLOUD_NAME = 'openapi';
 process.env.CLOUDINARY_API_KEY = '1';
 process.env.CLOUDINARY_API_SECRET = 'openapi';
 process.env.CLOUDINARY_FOLDER = 'openapi';
+process.env.RESEND_API_KEY = 'openapi';
+process.env.MAIL_DOMAIN = 'openapi.example.com';
+process.env.MAIL_FROM_NAME = 'openapi';

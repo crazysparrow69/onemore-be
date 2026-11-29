@@ -25,5 +25,6 @@ import { UserJwtGuard } from './user-jwt.guard';
     { provide: APP_GUARD, useExisting: UserJwtGuard },
     { provide: APP_GUARD, useExisting: RolesGuard },
   ],
+  exports: [JWKS],
 })
 export class AuthModule {}

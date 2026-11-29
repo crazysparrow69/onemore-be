@@ -12,11 +12,11 @@ import type { Env } from '../config/env';
 import { DatabaseHealthService } from './database-health.service';
 import { DB, PG_POOL } from './database.constants';
 import * as schema from './schema';
+import { POOL_MAX } from './database.constants';
 
 export type Database = NodePgDatabase<typeof schema>;
 
 // One small pool per Cloud Run instance (the Neon pooler multiplexes the rest).
-const POOL_MAX = 5;
 
 @Global()
 @Module({

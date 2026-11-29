@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { PG_UNIQUE_VIOLATION, pgErrorOf } from './pg-error';
+import { pgErrorOf } from './pg-error';
+import { PG_UNIQUE_VIOLATION } from './database.constants';
 
 describe('pgErrorOf', () => {
   it('reads the code and constraint of a driver error', () => {

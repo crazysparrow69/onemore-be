@@ -1,14 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import {
+  previousSetsQuerySchema,
+  workoutInputSchema,
+} from './workout-input.schema';
+import {
   MAX_EXERCISES_PER_PLAN,
   MAX_REST_SECONDS,
   MAX_SETS_PER_EXERCISE,
   MIN_REST_SECONDS,
-} from '../exercises/set-input';
-import {
-  previousSetsQuerySchema,
-  workoutInputSchema,
-} from './workout-input.schema';
+} from '../exercises/exercises.constants';
 
 const exerciseId = '0198b2c0-0000-7000-8000-000000000001';
 const done = '2026-11-26T07:14:00Z';

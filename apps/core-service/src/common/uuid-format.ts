@@ -1,5 +1,4 @@
-const VERSION_BYTE = 6;
-const VARIANT_BYTE = 8;
+import { VERSION_BYTE, VARIANT_BYTE } from './common.constants';
 
 export function formatUuid(bytes: Buffer, version: number): string {
   bytes.writeUInt8(

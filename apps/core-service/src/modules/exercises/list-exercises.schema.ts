@@ -7,9 +7,7 @@ import {
   paginationShape,
 } from '../../common/validation';
 import { EQUIPMENT, PRIMARY_MUSCLES } from '../../db/schema/exercises';
-
-export const DEFAULT_LIMIT = 50;
-export const MAX_LIMIT = 100;
+import { DEFAULT_LIMIT, MAX_LIMIT } from './exercises.constants';
 
 export const listExercisesQuerySchema = z
   .object({

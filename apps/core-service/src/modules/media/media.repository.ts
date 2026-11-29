@@ -8,6 +8,7 @@ import {
   type MediaPurpose,
   type MediaStatus,
 } from '../../db/schema/media';
+import { OPEN_STATUSES } from './media.constants';
 
 export type MediaRecord = typeof mediaAssets.$inferSelect;
 
@@ -18,8 +19,6 @@ export type NewMedia = {
   storageKey: string;
   limit: number;
 };
-
-const OPEN_STATUSES: MediaStatus[] = ['pending', 'ready'];
 
 @Injectable()
 export class MediaRepository {

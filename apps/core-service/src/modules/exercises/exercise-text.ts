@@ -1,10 +1,11 @@
-const UPPER_LETTERS = 'АБВГҐДЕЄЖЗИІЇЙКЛМНОПРСТУФХЦЧШЩЬЮЯЫЭЁ';
-const LOWER_LETTERS = 'абвгґдеєжзиіїйклмнопрстуфхцчшщьюяыэе';
-const APOSTROPHES = 'ʼ’‘`';
-const SEPARATORS = '-_()[]{},./\\:;!?"+&*';
-
-export const TRANSLATE_FROM = `${UPPER_LETTERS}ё${APOSTROPHES}${SEPARATORS}`;
-export const TRANSLATE_TO = `${LOWER_LETTERS}е${"'".repeat(APOSTROPHES.length)}${' '.repeat(SEPARATORS.length)}`;
+import {
+  TRANSLATE_FROM,
+  TRANSLATE_TO,
+  MIN_STEM_LENGTH,
+  MAX_CUT,
+  MIN_LENGTH_FOR_STEMMING,
+  MAX_WORDS,
+} from './exercises.constants';
 
 const CHARACTER_MAP = new Map(
   Array.from(TRANSLATE_FROM).map((char, index) => [
@@ -12,11 +13,6 @@ const CHARACTER_MAP = new Map(
     Array.from(TRANSLATE_TO)[index] ?? char,
   ]),
 );
-
-const MIN_STEM_LENGTH = 4;
-const MAX_CUT = 3;
-const MIN_LENGTH_FOR_STEMMING = 5;
-const MAX_WORDS = 8;
 
 export function normalizeText(value: string): string {
   return Array.from(value.toLowerCase())

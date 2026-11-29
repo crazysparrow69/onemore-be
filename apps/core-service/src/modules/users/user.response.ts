@@ -1,8 +1,6 @@
 import { createZodDto } from 'nestjs-zod';
 import { z } from 'zod';
 import { UNITS, USER_ROLES } from '../../db/schema/users';
-import type { AuthUser } from '../auth/auth.types';
-import type { UserRecord } from './users.repository';
 
 export const userResponseSchema = z
   .object({
@@ -28,19 +26,3 @@ export const userResponseSchema = z
 export class UserResponseDto extends createZodDto(userResponseSchema) {}
 
 export type UserResponse = z.infer<typeof userResponseSchema>;
-
-export function toUserResponse(row: UserRecord, auth: AuthUser): UserResponse {
-  return {
-    id: row.id,
-    email: auth.email,
-    name: row.name ?? auth.name,
-    nickname: row.nickname,
-    role: row.role,
-    language: row.language,
-    units: row.units,
-    timeZone: row.timeZone,
-    avatar: row.avatarKey,
-    onboardedAt: row.onboardedAt?.toISOString() ?? null,
-    createdAt: row.createdAt.toISOString(),
-  };
-}

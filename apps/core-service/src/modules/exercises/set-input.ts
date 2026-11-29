@@ -4,13 +4,10 @@ import {
   MAX_DISTANCE_M,
   MAX_DURATION_S,
   MAX_REPS,
+  MAX_REST_SECONDS,
   MAX_WEIGHT_KG,
-} from './set-rules';
-
-export const MAX_EXERCISES_PER_PLAN = 50;
-export const MAX_SETS_PER_EXERCISE = 50;
-export const MIN_REST_SECONDS = 5;
-export const MAX_REST_SECONDS = 600;
+  MIN_REST_SECONDS,
+} from './exercises.constants';
 
 function round(value: number, digits: number): number {
   const factor = 10 ** digits;

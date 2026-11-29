@@ -3,16 +3,18 @@ import { ConfigService } from '@nestjs/config';
 import { appError } from '../../common/errors';
 import { uuidV7 } from '../../common/uuid-v7';
 import type { Env } from '../../config/env';
-import { PG_FOREIGN_KEY_VIOLATION, pgErrorOf } from '../../db/pg-error';
+import { pgErrorOf } from '../../db/pg-error';
 import type { MediaPurpose } from '../../db/schema/media';
 import type { AuthUser } from '../auth/auth.types';
 import type { CompleteUpload } from './media-input.schema';
 import { storageKeyOf } from './media-key';
 import type { MediaAsset, MediaUpload } from './media.response';
 import { MAX_OPEN_UPLOADS, UPLOAD_LIMITS } from './media.constants';
+import { MediaMapper } from './media.mapper';
 import { MediaRepository, type MediaRecord } from './media.repository';
 import { describeError } from './storage/describe-error';
 import { MEDIA_STORAGE, type MediaStorage } from './storage/media-storage';
+import { PG_FOREIGN_KEY_VIOLATION } from '../../db/database.constants';
 
 @Injectable()
 export class MediaService {
@@ -22,6 +24,7 @@ export class MediaService {
     private readonly media: MediaRepository,
     @Inject(MEDIA_STORAGE) private readonly storage: MediaStorage,
     private readonly config: ConfigService<Env, true>,
+    private readonly mapper: MediaMapper,
   ) {}
 
   async createUpload(
@@ -70,7 +73,7 @@ export class MediaService {
       throw appError('MEDIA_NOT_FOUND');
     }
     if (row.status !== 'pending') {
-      return toAsset(row);
+      return this.mapper.toAsset(row);
     }
     const valid = this.storage.verifyUpload({
       key: row.storageKey,
@@ -82,13 +85,13 @@ export class MediaService {
     }
     const ready = await this.media.markReady(id, auth.id, input.version);
     if (ready) {
-      return toAsset(ready);
+      return this.mapper.toAsset(ready);
     }
     const current = await this.media.findOwned(id, auth.id);
     if (!current || current.status === 'trash') {
       throw appError('MEDIA_NOT_FOUND');
     }
-    return toAsset(current);
+    return this.mapper.toAsset(current);
   }
 
   async claim(
@@ -155,8 +158,4 @@ export class MediaService {
       return false;
     }
   }
-}
-
-function toAsset(row: MediaRecord): MediaAsset {
-  return { id: row.id, purpose: row.purpose, key: row.storageKey };
 }

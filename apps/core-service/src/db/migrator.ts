@@ -1,9 +1,9 @@
 import { drizzle } from 'drizzle-orm/node-postgres';
 import { migrate } from 'drizzle-orm/node-postgres/migrator';
 import { Pool } from 'pg';
+import { MIGRATION_LOCK_KEY } from './database.constants';
 
 // One advisory lock key per service, so two deploys never migrate at the same time.
-const MIGRATION_LOCK_KEY = 7_251_001;
 
 /**
  * Migrations need a session (SET, advisory lock), which the Neon transaction pooler does

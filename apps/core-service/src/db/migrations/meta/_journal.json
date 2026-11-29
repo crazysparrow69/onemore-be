@@ -71,6 +71,13 @@
       "when": 1795903247214,
       "tag": "0009_onboarding",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1795956821817,
+      "tag": "0010_mail_locales",
+      "breakpoints": true
     }
   ]
 }
