@@ -8,13 +8,14 @@ import {
   instant,
   optionalNotes,
   paginationShape,
-} from '../../common/validation';
-import { restSeconds, setValueShape } from '../exercises/set-input';
-import { MAX_NAME_LENGTH } from '../../common/common.constants';
+  MAX_NAME_LENGTH,
+} from '../../common';
 import {
+  restSeconds,
+  setValueShape,
   MAX_EXERCISES_PER_PLAN,
   MAX_SETS_PER_EXERCISE,
-} from '../exercises/exercises.constants';
+} from '../exercises';
 
 const name = cleanText({ max: MAX_NAME_LENGTH }).default('');
 

@@ -1,7 +1,9 @@
-import { baseEnvSchema } from './config/env';
-import { describeError } from './modules/media/storage/describe-error';
-import { NAMED_TRANSFORMATIONS } from './modules/media/media.constants';
-import { syncNamedTransformations } from './modules/media/storage/cloudinary-transformations';
+import { baseEnvSchema } from './config';
+import {
+  describeError,
+  NAMED_TRANSFORMATIONS,
+  syncNamedTransformations,
+} from './modules/media';
 
 const setupEnvSchema = baseEnvSchema.pick({
   CLOUDINARY_CLOUD_NAME: true,

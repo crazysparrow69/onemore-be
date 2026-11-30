@@ -6,7 +6,7 @@ import {
   SEXES,
   TARGET_SOURCES,
 } from '../../db/schema';
-import { dateResponse } from '../../common/response';
+import { dateResponse } from '../../common';
 import type { SnapshotRow } from './targets.repository';
 
 const targetInputs = z

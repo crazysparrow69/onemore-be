@@ -1,5 +1,5 @@
 import { GATEWAY_TIMEOUT_MS } from '../account-deletion.constants';
-import type { ServiceTokenProvider } from '../../service-auth/service-token-provider';
+import type { ServiceTokenProvider } from '../../service-auth';
 import type { NutritionData } from './nutrition-data';
 
 export type HttpNutritionDataOptions = {

@@ -1,6 +1,6 @@
 import { join } from 'node:path';
-import { baseEnvSchema } from './config/env';
-import { runMigrations } from './db/migrator';
+import { baseEnvSchema } from './config';
+import { runMigrations } from './db';
 
 const migrateEnvSchema = baseEnvSchema.pick({ DATABASE_URL: true });
 

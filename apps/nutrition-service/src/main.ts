@@ -4,7 +4,7 @@ import { SwaggerModule } from '@nestjs/swagger';
 import { Logger } from 'nestjs-pino';
 import { configureApp } from './app.setup';
 import { AppModule } from './app.module';
-import type { Env } from './config/env';
+import type { Env } from './config';
 import { buildOpenApiDocument } from './openapi/build-document';
 
 async function bootstrap(): Promise<void> {

@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { formatUuid } from '../../common/uuid-format';
+import { formatUuid } from '../../common';
 
 const UUID_PATTERN =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;

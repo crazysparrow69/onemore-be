@@ -1,10 +1,12 @@
 import { Injectable } from '@nestjs/common';
-import { appError } from '../../common/errors';
-import type { AuthUser } from '../auth/auth.types';
-import { ExercisesService } from '../exercises/exercises.service';
-import { prepareExercises } from '../exercises/prepare-exercises';
-import { targetViolationsOf } from '../exercises/set-rules';
-import { UsersService } from '../users/users.service';
+import { appError } from '../../common';
+import type { AuthUser } from '../auth';
+import {
+  ExercisesService,
+  prepareExercises,
+  targetViolationsOf,
+} from '../exercises';
+import { UsersService } from '../users';
 import { type TemplateInput } from './template-input.schema';
 import { TemplateMapper } from './template.mapper';
 import type { Template, TemplateListResponse } from './template.response';

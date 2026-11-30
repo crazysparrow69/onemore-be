@@ -1,6 +1,6 @@
 import { createZodDto } from 'nestjs-zod';
 import { z } from 'zod';
-import { LOCALES } from '../../db/schema/locales';
+import { LOCALES } from '../../db/schema';
 import { FIELD_REQUIREMENTS, SET_FIELDS } from './set-rules';
 
 const option = z.object({ id: z.string(), label: z.string() });

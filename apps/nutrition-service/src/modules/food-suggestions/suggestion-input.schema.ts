@@ -1,6 +1,6 @@
 import { createZodDto } from 'nestjs-zod';
 import { z } from 'zod';
-import { createIdParamsDto } from '../../common/validation';
+import { createIdParamsDto } from '../../common';
 
 export const searchSuggestionsQuerySchema = z
   .object({

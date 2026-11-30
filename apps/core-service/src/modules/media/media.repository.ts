@@ -1,13 +1,11 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { and, eq, inArray, lt, sql } from 'drizzle-orm';
-import { DB } from '../../db/database.constants';
-import type { Database } from '../../db/database.module';
-import { lockXact } from '../../db/locks';
+import { DB, type Database, lockXact } from '../../db';
 import {
   mediaAssets,
   type MediaPurpose,
   type MediaStatus,
-} from '../../db/schema/media';
+} from '../../db/schema';
 import { OPEN_STATUSES } from './media.constants';
 
 export type MediaRecord = typeof mediaAssets.$inferSelect;

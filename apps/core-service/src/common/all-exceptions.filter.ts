@@ -9,7 +9,7 @@ import {
 import type { Response } from 'express';
 import { ZodValidationException } from 'nestjs-zod';
 import { z } from 'zod';
-import { pgErrorOf } from '../db/pg-error';
+import { pgErrorOf } from '../db';
 import { type ErrorBody } from './app.exception';
 import { CODE_BY_STATUS } from './common.constants';
 

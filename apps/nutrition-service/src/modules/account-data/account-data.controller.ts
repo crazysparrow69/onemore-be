@@ -7,8 +7,8 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import { ApiExcludeController } from '@nestjs/swagger';
-import { Public } from '../auth/auth.decorators';
-import { ServiceAuthGuard } from '../service-auth/service-auth.guard';
+import { Public } from '../auth';
+import { ServiceAuthGuard } from '../service-auth';
 import { UserIdParamsDto } from './account-data.schema';
 import { AccountDataService } from './account-data.service';
 

@@ -1,8 +1,8 @@
 import { createZodDto } from 'nestjs-zod';
 import { z } from 'zod';
-import { dateResponse, instantResponse } from '../../common/response';
+import { dateResponse, instantResponse } from '../../common';
 import { AMOUNT_UNITS, ENTRY_SOURCES, MEALS } from '../../db/schema';
-import { dailyTargetSchema } from '../targets/target.response';
+import { dailyTargetSchema } from '../targets';
 import type { EntryRow } from './food-log.repository';
 
 export const foodEntryResponseSchema = z

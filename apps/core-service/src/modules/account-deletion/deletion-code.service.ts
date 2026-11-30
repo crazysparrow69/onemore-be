@@ -1,10 +1,8 @@
 import { Inject, Injectable, Logger } from '@nestjs/common';
-import { appError } from '../../common/errors';
-import { uuidV7 } from '../../common/uuid-v7';
-import { AuthMailService } from '../auth-mail/auth-mail.service';
-import type { AuthUser } from '../auth/auth.types';
-import { MAILER, type Mailer } from '../mail/mailer';
-import { renderOtpEmail } from '../mail/otp-email';
+import { appError, uuidV7 } from '../../common';
+import { AuthMailService } from '../auth-mail';
+import type { AuthUser } from '../auth';
+import { MAILER, type Mailer, renderOtpEmail } from '../mail';
 import {
   CODE_TTL_MINUTES,
   MAX_CODE_ATTEMPTS,

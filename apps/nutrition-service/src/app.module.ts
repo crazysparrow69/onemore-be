@@ -3,19 +3,19 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 import { APP_FILTER, APP_INTERCEPTOR, APP_PIPE } from '@nestjs/core';
 import { LoggerModule } from 'nestjs-pino';
 import { ZodSerializerInterceptor, ZodValidationPipe } from 'nestjs-zod';
-import { AllExceptionsFilter } from './common/all-exceptions.filter';
-import { validateEnv, type Env } from './config/env';
-import { DatabaseModule } from './db/database.module';
+import { AllExceptionsFilter } from './common';
+import { validateEnv, type Env } from './config';
+import { DatabaseModule } from './db';
 import { HealthModule } from './health/health.module';
-import { createPinoHttpOptions } from './logger/pino-options';
-import { AccountDataModule } from './modules/account-data/account-data.module';
-import { AuthModule } from './modules/auth/auth.module';
-import { BodyModule } from './modules/body/body.module';
-import { FoodLogModule } from './modules/food-log/food-log.module';
-import { FoodSuggestionsModule } from './modules/food-suggestions/food-suggestions.module';
-import { GoalsModule } from './modules/goals/goals.module';
-import { TargetsModule } from './modules/targets/targets.module';
-import { WeightModule } from './modules/weight/weight.module';
+import { createPinoHttpOptions } from './logger';
+import { AccountDataModule } from './modules/account-data';
+import { AuthModule } from './modules/auth';
+import { BodyModule } from './modules/body';
+import { FoodLogModule } from './modules/food-log';
+import { FoodSuggestionsModule } from './modules/food-suggestions';
+import { GoalsModule } from './modules/goals';
+import { TargetsModule } from './modules/targets';
+import { WeightModule } from './modules/weight';
 
 @Module({
   imports: [

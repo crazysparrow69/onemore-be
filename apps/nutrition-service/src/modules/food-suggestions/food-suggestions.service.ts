@@ -1,7 +1,6 @@
 import { Injectable } from '@nestjs/common';
-import { appError } from '../../common/errors';
-import type { Executor } from '../../db/executor';
-import { UnitOfWork } from '../../db/unit-of-work';
+import { appError } from '../../common';
+import { type Executor, UnitOfWork } from '../../db';
 import { FoodSuggestionsRepository } from './food-suggestions.repository';
 import { toNameKey } from './name-key';
 import {

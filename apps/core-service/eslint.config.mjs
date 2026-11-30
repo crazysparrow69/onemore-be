@@ -2,7 +2,58 @@
 import eslint from '@eslint/js';
 import eslintPluginPrettierRecommended from 'eslint-plugin-prettier/recommended';
 import globals from 'globals';
+import path from 'node:path';
 import tseslint from 'typescript-eslint';
+
+const SLICE =
+  /^(db\/schema|common|config|db|logger|popularity|modules\/[^/]+)(?=\/|$)/;
+const DIRECT_IMPORTS = new Set(['modules/auth/auth.module']);
+const SOURCE_ROOT = path.join(import.meta.dirname, 'src');
+
+function sliceOf(file) {
+  const relative = path.relative(SOURCE_ROOT, file).split(path.sep).join('/');
+  return { relative, slice: SLICE.exec(relative)?.[1] };
+}
+
+const publicApi = {
+  meta: {
+    type: 'problem',
+    schema: [],
+    messages: {
+      deep: 'Import from the public API of "{{slice}}" (its index.ts).',
+    },
+  },
+  create(context) {
+    function check(node) {
+      const source = node.source?.value;
+      if (typeof source !== 'string' || !source.startsWith('.')) {
+        return;
+      }
+      const target = sliceOf(
+        path.resolve(path.dirname(context.filename), source),
+      );
+      if (
+        !target.slice ||
+        target.slice === sliceOf(context.filename).slice ||
+        target.relative === target.slice ||
+        target.relative === `${target.slice}/index` ||
+        DIRECT_IMPORTS.has(target.relative)
+      ) {
+        return;
+      }
+      context.report({
+        node: node.source,
+        messageId: 'deep',
+        data: { slice: target.slice },
+      });
+    }
+    return {
+      ImportDeclaration: check,
+      ExportNamedDeclaration: check,
+      ExportAllDeclaration: check,
+    };
+  },
+};
 
 export default tseslint.config(
   {
@@ -41,6 +92,12 @@ export default tseslint.config(
         },
       ],
     },
+  },
+  {
+    files: ['src/**/*.ts'],
+    ignores: ['**/*.spec.ts'],
+    plugins: { local: { rules: { 'public-api': publicApi } } },
+    rules: { 'local/public-api': 'error' },
   },
   {
     files: ['**/*.spec.ts', '**/*-spec.ts', 'test/**/*.ts'],

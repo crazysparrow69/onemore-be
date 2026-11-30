@@ -1,4 +1,4 @@
-import type { MediaPurpose, MediaStatus } from '../../db/schema/media';
+import type { MediaPurpose, MediaStatus } from '../../db/schema';
 
 export const MAX_OPEN_UPLOADS = 10;
 

@@ -1,9 +1,7 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { eq } from 'drizzle-orm';
-import { DB } from '../../db/database.constants';
-import type { Database } from '../../db/database.module';
-import { toLocale, type Locale } from '../../db/schema/locales';
-import { mailLocales } from '../../db/schema/mail-locales';
+import { DB, type Database } from '../../db';
+import { toLocale, type Locale, mailLocales } from '../../db/schema';
 
 @Injectable()
 export class MailLocalesRepository {

@@ -1,4 +1,4 @@
-import type { DailyTarget } from '../targets/target.response';
+import type { DailyTarget } from '../targets';
 
 export type Totals = {
   caloriesKcal: number;

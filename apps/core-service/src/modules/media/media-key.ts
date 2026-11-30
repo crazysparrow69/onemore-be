@@ -1,4 +1,4 @@
-import type { MediaPurpose } from '../../db/schema/media';
+import type { MediaPurpose } from '../../db/schema';
 import { UNSAFE_CHARACTERS } from './media.constants';
 
 export function storagePrefixOf(input: {

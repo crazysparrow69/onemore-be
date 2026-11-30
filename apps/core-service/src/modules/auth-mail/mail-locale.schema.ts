@@ -1,6 +1,6 @@
 import { createZodDto } from 'nestjs-zod';
 import { z } from 'zod';
-import { LOCALES } from '../../db/schema/locales';
+import { LOCALES } from '../../db/schema';
 
 export const mailLocaleSchema = z
   .strictObject({

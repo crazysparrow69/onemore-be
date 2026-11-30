@@ -1,12 +1,8 @@
 import { createZodDto } from 'nestjs-zod';
 import { z } from 'zod';
-import { ageOn } from '../../common/dates';
-import { localDate } from '../../common/validation';
+import { ageOn, localDate } from '../../common';
 import { ACTIVITY_LEVELS, SEXES } from '../../db/schema';
-import {
-  FAT_SHARE_PERCENT_RANGE,
-  PROTEIN_G_PER_KG_RANGE,
-} from '../targets/target-formula';
+import { FAT_SHARE_PERCENT_RANGE, PROTEIN_G_PER_KG_RANGE } from '../targets';
 
 export const MIN_AGE = 13;
 export const MAX_AGE = 120;

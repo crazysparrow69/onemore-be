@@ -1,7 +1,7 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { compactVerify, type JWTVerifyGetKey } from 'jose';
-import { appError } from '../../common/errors';
-import { JWKS } from '../auth/auth.constants';
+import { appError } from '../../common';
+import { JWKS } from '../auth';
 import {
   WEBHOOK_MAX_AGE_MS,
   WEBHOOK_TIMESTAMP_FORMAT,

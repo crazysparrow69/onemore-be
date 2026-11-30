@@ -1,6 +1,6 @@
 import type { DestinationStream } from 'pino';
 import type { Options } from 'pino-http';
-import type { Env } from '../config/env';
+import type { Env } from '../config';
 import { logLevelOf, requestProps } from './request-log';
 
 type LoggerEnv = Pick<Env, 'NODE_ENV' | 'LOG_LEVEL' | 'APP_VERSION'>;

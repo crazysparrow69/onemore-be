@@ -3,7 +3,7 @@ import {
   type ExecutionContext,
   SetMetadata,
 } from '@nestjs/common';
-import { appError } from '../../common/errors';
+import { appError } from '../../common';
 import { IS_PUBLIC_KEY } from './auth.constants';
 import type { AuthRequest, AuthUser } from './auth.types';
 

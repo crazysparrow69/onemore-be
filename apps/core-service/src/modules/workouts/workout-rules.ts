@@ -1,6 +1,9 @@
-import { LOCALES, type Locale } from '../../db/schema/locales';
-import type { ExerciseType } from '../../db/schema/exercises';
-import type { SetKind } from '../../db/schema/workouts';
+import {
+  LOCALES,
+  type Locale,
+  type ExerciseType,
+  type SetKind,
+} from '../../db/schema';
 import type { WorkoutTotals } from './workout.response';
 import {
   MAX_DURATION_MS,

@@ -1,8 +1,7 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { and, eq, lt, sql } from 'drizzle-orm';
-import { DB } from '../../db/database.constants';
-import type { Database } from '../../db/database.module';
-import { accountDeletionCodes } from '../../db/schema/account-deletion-codes';
+import { DB, type Database } from '../../db';
+import { accountDeletionCodes } from '../../db/schema';
 
 export type CodeState = { attempts: number; expired: boolean };
 

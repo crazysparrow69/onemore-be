@@ -1,7 +1,7 @@
 import { Body, Controller, HttpCode, HttpStatus, Put } from '@nestjs/common';
 import { ApiResponse, ApiTags } from '@nestjs/swagger';
-import { ApiErrorResponses } from '../../common/api-error-responses.decorator';
-import { Public } from '../auth/auth.decorators';
+import { ApiErrorResponses } from '../../common';
+import { Public } from '../auth';
 import { AuthMailService } from './auth-mail.service';
 import { MailLocaleDto } from './mail-locale.schema';
 

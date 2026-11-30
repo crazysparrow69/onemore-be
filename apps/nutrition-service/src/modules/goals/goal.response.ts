@@ -1,6 +1,6 @@
 import { createZodDto } from 'nestjs-zod';
 import { z } from 'zod';
-import { dateResponse } from '../../common/response';
+import { dateResponse } from '../../common';
 import { GOAL_TYPES } from '../../db/schema';
 import type { GoalRow } from './goals.repository';
 

@@ -1,7 +1,11 @@
 import { and, eq, inArray, isNull, or, sql, type SQL } from 'drizzle-orm';
-import type { Database } from '../../db/database.module';
-import { exercises, type ExerciseType } from '../../db/schema/exercises';
-import { FALLBACK_LOCALE, type Locale } from '../../db/schema/locales';
+import type { Database } from '../../db';
+import {
+  exercises,
+  type ExerciseType,
+  FALLBACK_LOCALE,
+  type Locale,
+} from '../../db/schema';
 
 type Reader = Pick<Database, 'select'>;
 

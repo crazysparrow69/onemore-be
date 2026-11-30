@@ -43,3 +43,4 @@ export { MEDIA_PURPOSES, MEDIA_STATUSES, mediaAssets } from './media';
 export type { MediaPurpose, MediaStatus } from './media';
 export { mailLocales } from './mail-locales';
 export { accountDeletionCodes } from './account-deletion-codes';
+export { FALLBACK_LOCALE, toLocale } from './locales';

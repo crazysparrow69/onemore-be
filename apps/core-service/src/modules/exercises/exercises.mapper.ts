@@ -1,9 +1,9 @@
 import { Injectable } from '@nestjs/common';
-import type { Locale } from '../../db/schema/locales';
 import {
+  type Locale,
   PRIMARY_ONLY_GROUPS,
   type ExerciseType,
-} from '../../db/schema/exercises';
+} from '../../db/schema';
 import { DICTIONARIES, MUSCLE_GROUPS } from './dictionaries';
 import type { ExerciseDictionaries } from './exercise-dictionaries.response';
 import type { ExerciseDetails, ExerciseListItem } from './exercise.response';

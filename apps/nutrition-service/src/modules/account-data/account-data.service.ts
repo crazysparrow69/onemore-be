@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { UnitOfWork } from '../../db/unit-of-work';
+import { UnitOfWork } from '../../db';
 import { AccountDataRepository } from './account-data.repository';
 
 @Injectable()

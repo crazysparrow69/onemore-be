@@ -9,8 +9,8 @@ import {
 } from '@nestjs/common';
 import { ApiExcludeController } from '@nestjs/swagger';
 import type { Request } from 'express';
-import { appError } from '../../common/errors';
-import { Public } from '../auth/auth.decorators';
+import { appError } from '../../common';
+import { Public } from '../auth';
 import { SEND_OTP_EVENT } from './auth-mail.constants';
 import { AuthMailService } from './auth-mail.service';
 import {

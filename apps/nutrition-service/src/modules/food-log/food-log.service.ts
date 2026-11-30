@@ -1,11 +1,8 @@
 import { Injectable } from '@nestjs/common';
-import { requireRecordableDate } from '../../common/date-guards';
-import { appError } from '../../common/errors';
-import { lockXact } from '../../db/locks';
-import { PG_UNIQUE_VIOLATION, pgErrorOf } from '../../db/pg-error';
-import { UnitOfWork } from '../../db/unit-of-work';
-import { FoodSuggestionsService } from '../food-suggestions/food-suggestions.service';
-import { TargetsService } from '../targets/targets.service';
+import { requireRecordableDate, appError } from '../../common';
+import { lockXact, PG_UNIQUE_VIOLATION, pgErrorOf, UnitOfWork } from '../../db';
+import { FoodSuggestionsService } from '../food-suggestions';
+import { TargetsService } from '../targets';
 import { remainingOf, sumTotals } from './day-totals';
 import {
   MAX_ENTRIES_PER_DAY,

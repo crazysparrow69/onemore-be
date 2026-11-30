@@ -1,11 +1,11 @@
 import { createZodDto } from 'nestjs-zod';
 import { z } from 'zod';
-import { daysBetween } from '../../common/dates';
 import {
+  daysBetween,
   cleanText,
   createIdParamsDto,
   localDate,
-} from '../../common/validation';
+} from '../../common';
 import { AMOUNT_UNITS, ENTRY_SOURCES, MEALS } from '../../db/schema';
 
 export const MAX_ENTRIES_PER_DAY = 100;

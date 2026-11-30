@@ -1,6 +1,6 @@
 import { createZodDto } from 'nestjs-zod';
 import { z } from 'zod';
-import { dateResponse, instantResponse } from '../../common/response';
+import { dateResponse, instantResponse } from '../../common';
 import type { WeightRow } from './weight.repository';
 
 export const weightResponseSchema = z

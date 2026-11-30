@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { SET_KINDS } from '../../db/schema/workouts';
+import { SET_KINDS } from '../../db/schema';
 import {
   MAX_DISTANCE_M,
   MAX_DURATION_S,

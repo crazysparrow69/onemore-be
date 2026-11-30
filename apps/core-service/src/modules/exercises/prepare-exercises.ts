@@ -1,7 +1,5 @@
-import { appError, type ErrorCode } from '../../common/errors';
-import { uuidV7 } from '../../common/uuid-v7';
-import type { ExerciseType } from '../../db/schema/exercises';
-import type { SetKind } from '../../db/schema/workouts';
+import { appError, type ErrorCode, uuidV7 } from '../../common';
+import type { ExerciseType, SetKind } from '../../db/schema';
 import type { SetValues, SetViolation } from './set-rules';
 
 export type SetColumns = {

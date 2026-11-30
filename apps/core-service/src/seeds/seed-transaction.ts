@@ -1,6 +1,6 @@
 import { drizzle, type NodePgDatabase } from 'drizzle-orm/node-postgres';
 import { Pool } from 'pg';
-import { toDirectUrl } from '../db/migrator';
+import { toDirectUrl } from '../db';
 
 export async function withSeedTransaction<T>(
   connectionString: string,

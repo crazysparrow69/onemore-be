@@ -1,13 +1,13 @@
 import { Inject, Injectable, Logger } from '@nestjs/common';
-import { appError } from '../../common/errors';
+import { appError } from '../../common';
+import { FALLBACK_LOCALE, toLocale, type Locale } from '../../db/schema';
 import {
-  FALLBACK_LOCALE,
-  toLocale,
-  type Locale,
-} from '../../db/schema/locales';
-import { MAILER, MailDeliveryError, type Mailer } from '../mail/mailer';
-import { renderOtpEmail } from '../mail/otp-email';
-import { UsersService } from '../users/users.service';
+  MAILER,
+  MailDeliveryError,
+  type Mailer,
+  renderOtpEmail,
+} from '../mail';
+import { UsersService } from '../users';
 import { AuthMailMapper } from './auth-mail.mapper';
 import { MailLocalesRepository } from './mail-locales.repository';
 import type { SendOtpEvent } from './neon-webhook.schema';

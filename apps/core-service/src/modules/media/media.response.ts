@@ -1,6 +1,6 @@
 import { createZodDto } from 'nestjs-zod';
 import { z } from 'zod';
-import { MEDIA_PURPOSES } from '../../db/schema/media';
+import { MEDIA_PURPOSES } from '../../db/schema';
 
 export const mediaUploadSchema = z
   .object({

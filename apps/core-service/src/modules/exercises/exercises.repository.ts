@@ -1,11 +1,14 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { and, eq, isNull, sql, type SQL } from 'drizzle-orm';
 import { z } from 'zod';
-import { camelizeKeys } from '../../common/camelize';
-import { DB, PG_FOREIGN_KEY_VIOLATION } from '../../db/database.constants';
-import type { Database } from '../../db/database.module';
-import { lockXact } from '../../db/locks';
-import { pgErrorOf } from '../../db/pg-error';
+import { camelizeKeys } from '../../common';
+import {
+  DB,
+  PG_FOREIGN_KEY_VIOLATION,
+  type Database,
+  lockXact,
+  pgErrorOf,
+} from '../../db';
 import {
   EQUIPMENT,
   EXERCISE_CATEGORIES,
@@ -17,8 +20,8 @@ import {
   exerciseTranslations,
   MUSCLES,
   PRIMARY_MUSCLES,
-} from '../../db/schema/exercises';
-import type { Locale } from '../../db/schema/locales';
+  type Locale,
+} from '../../db/schema';
 import type { ExerciseInput } from './exercise-input.schema';
 import {
   filtersOf,

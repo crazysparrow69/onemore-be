@@ -2,7 +2,7 @@ import { Module } from '@nestjs/common';
 import { APP_GUARD } from '@nestjs/core';
 import { ConfigService } from '@nestjs/config';
 import type { JWTVerifyGetKey } from 'jose';
-import type { Env } from '../../config/env';
+import type { Env } from '../../config';
 import { JWKS } from './auth.constants';
 import { JwtVerifierService } from './jwt-verifier.service';
 import { createNeonJwks } from './neon-jwks.factory';

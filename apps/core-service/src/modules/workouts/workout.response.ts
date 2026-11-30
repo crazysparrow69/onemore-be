@@ -1,12 +1,8 @@
 import { createZodDto } from 'nestjs-zod';
 import { z } from 'zod';
-import { EXERCISE_TYPES } from '../../db/schema/exercises';
-import {
-  dateResponse,
-  instantResponse,
-  pageResponse,
-} from '../../common/response';
-import { setValuesResponse } from '../exercises/set.response';
+import { EXERCISE_TYPES } from '../../db/schema';
+import { dateResponse, instantResponse, pageResponse } from '../../common';
+import { setValuesResponse } from '../exercises';
 
 const summary = z
   .object({

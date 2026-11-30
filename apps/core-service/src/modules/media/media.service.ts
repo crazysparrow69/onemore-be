@@ -1,11 +1,10 @@
 import { Inject, Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import { appError } from '../../common/errors';
-import { uuidV7 } from '../../common/uuid-v7';
-import type { Env } from '../../config/env';
-import { pgErrorOf } from '../../db/pg-error';
-import type { MediaPurpose } from '../../db/schema/media';
-import type { AuthUser } from '../auth/auth.types';
+import { appError, uuidV7 } from '../../common';
+import type { Env } from '../../config';
+import { pgErrorOf, PG_FOREIGN_KEY_VIOLATION } from '../../db';
+import type { MediaPurpose } from '../../db/schema';
+import type { AuthUser } from '../auth';
 import type { CompleteUpload } from './media-input.schema';
 import { storageKeyOf, storagePrefixOf } from './media-key';
 import type { MediaAsset, MediaUpload } from './media.response';
@@ -14,7 +13,6 @@ import { MediaMapper } from './media.mapper';
 import { MediaRepository, type MediaRecord } from './media.repository';
 import { describeError } from './storage/describe-error';
 import { MEDIA_STORAGE, type MediaStorage } from './storage/media-storage';
-import { PG_FOREIGN_KEY_VIOLATION } from '../../db/database.constants';
 
 @Injectable()
 export class MediaService {

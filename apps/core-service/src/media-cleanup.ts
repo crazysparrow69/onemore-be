@@ -1,9 +1,11 @@
 import { NestFactory } from '@nestjs/core';
-import { describeError } from './modules/media/storage/describe-error';
+import {
+  describeError,
+  ABANDONED_UPLOAD_HOURS,
+  MediaService,
+  HOUR_MS,
+} from './modules/media';
 import { AppModule } from './app.module';
-import { ABANDONED_UPLOAD_HOURS } from './modules/media/media.constants';
-import { MediaService } from './modules/media/media.service';
-import { HOUR_MS } from './modules/media/media.constants';
 
 function log(
   severity: 'INFO' | 'ERROR',

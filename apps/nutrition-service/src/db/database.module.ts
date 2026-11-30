@@ -8,7 +8,7 @@ import {
 import { ConfigService } from '@nestjs/config';
 import { drizzle, type NodePgDatabase } from 'drizzle-orm/node-postgres';
 import { Pool } from 'pg';
-import type { Env } from '../config/env';
+import type { Env } from '../config';
 import { DatabaseHealthService } from './database-health.service';
 import { DB, PG_POOL } from './database.constants';
 import * as schema from './schema';

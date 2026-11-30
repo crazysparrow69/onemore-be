@@ -1,8 +1,8 @@
 import { createZodDto } from 'nestjs-zod';
 import { z } from 'zod';
-import { EXERCISE_TYPES } from '../../db/schema/exercises';
-import { instantResponse } from '../../common/response';
-import { setValuesResponse } from '../exercises/set.response';
+import { EXERCISE_TYPES } from '../../db/schema';
+import { instantResponse } from '../../common';
+import { setValuesResponse } from '../exercises';
 
 const templateSet = z.object(setValuesResponse).meta({ id: 'TemplateSet' });
 

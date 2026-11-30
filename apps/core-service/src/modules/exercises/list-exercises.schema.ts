@@ -5,8 +5,8 @@ import {
   createIdParamsDto,
   idParams,
   paginationShape,
-} from '../../common/validation';
-import { EQUIPMENT, PRIMARY_MUSCLES } from '../../db/schema/exercises';
+} from '../../common';
+import { EQUIPMENT, PRIMARY_MUSCLES } from '../../db/schema';
 import { DEFAULT_LIMIT, MAX_LIMIT } from './exercises.constants';
 
 export const listExercisesQuerySchema = z

@@ -1,4 +1,4 @@
-import type { Locale } from '../../../db/schema/locales';
+import type { Locale } from '../../../db/schema';
 import type { Dictionary } from './dictionary';
 import { en } from './en';
 import { uk } from './uk';

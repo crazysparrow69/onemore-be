@@ -1,6 +1,6 @@
 import { join } from 'node:path';
-import { baseEnvSchema } from './config/env';
-import { runMigrations } from './db/migrator';
+import { baseEnvSchema } from './config';
+import { runMigrations } from './db';
 
 // Entry point of the Cloud Build "migrate" step: `node dist/migrate.js`.
 // Never runs at service startup. It reads only DATABASE_URL, straight from the

@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { and, asc, between, count, eq, ne, sql } from 'drizzle-orm';
-import type { Executor } from '../../db/executor';
+import type { Executor } from '../../db';
 import { foodEntries } from '../../db/schema';
 
 export type EntryRow = typeof foodEntries.$inferSelect;

@@ -1,4 +1,4 @@
-import { baseEnvSchema } from './config/env';
+import { baseEnvSchema } from './config';
 import { runExerciseSeed } from './seeds/exercises/import-exercises';
 import { loadSeed } from './seeds/exercises/load-seed';
 

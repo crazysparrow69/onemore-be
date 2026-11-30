@@ -1,5 +1,5 @@
 import { Module } from '@nestjs/common';
-import { TargetsModule } from '../targets/targets.module';
+import { TargetsModule } from '../targets';
 import { BodyController } from './body.controller';
 import { BodyRepository } from './body.repository';
 import { BodyService } from './body.service';

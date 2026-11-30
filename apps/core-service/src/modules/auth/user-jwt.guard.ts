@@ -4,7 +4,7 @@ import {
   Injectable,
 } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
-import { appError } from '../../common/errors';
+import { appError } from '../../common';
 import { IS_PUBLIC_KEY } from './auth.constants';
 import type { AuthRequest } from './auth.types';
 import { JwtVerifierService } from './jwt-verifier.service';

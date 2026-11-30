@@ -1,6 +1,6 @@
 import { createZodDto } from 'nestjs-zod';
 import { z } from 'zod';
-import { localDate } from '../../common/validation';
+import { localDate } from '../../common';
 import { GOAL_TYPES } from '../../db/schema';
 
 export const goalInputSchema = z

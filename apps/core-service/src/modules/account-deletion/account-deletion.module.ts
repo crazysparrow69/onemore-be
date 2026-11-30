@@ -1,12 +1,14 @@
 import { Module } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import type { Env } from '../../config/env';
-import { AuthMailModule } from '../auth-mail/auth-mail.module';
-import { MailModule } from '../mail/mail.module';
-import { MediaModule } from '../media/media.module';
-import { SERVICE_TOKEN_PROVIDER } from '../service-auth/service-auth.constants';
-import { ServiceAuthModule } from '../service-auth/service-auth.module';
-import type { ServiceTokenProvider } from '../service-auth/service-token-provider';
+import type { Env } from '../../config';
+import { AuthMailModule } from '../auth-mail';
+import { MailModule } from '../mail';
+import { MediaModule } from '../media';
+import {
+  SERVICE_TOKEN_PROVIDER,
+  ServiceAuthModule,
+  type ServiceTokenProvider,
+} from '../service-auth';
 import { AccountDeletionController } from './account-deletion.controller';
 import { AccountDeletionService } from './account-deletion.service';
 import { AccountErasureRepository } from './account-erasure.repository';

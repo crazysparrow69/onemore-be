@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import type { OtpEmailKind } from '../mail/otp-email';
+import type { OtpEmailKind } from '../mail';
 import {
   DEFAULT_VALIDITY_MINUTES,
   KIND_BY_OTP_TYPE,

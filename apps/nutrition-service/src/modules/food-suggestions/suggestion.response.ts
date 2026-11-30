@@ -1,6 +1,6 @@
 import { createZodDto } from 'nestjs-zod';
 import { z } from 'zod';
-import { instantResponse } from '../../common/response';
+import { instantResponse } from '../../common';
 import { AMOUNT_UNITS, MEALS } from '../../db/schema';
 import type { SuggestionRow } from './food-suggestions.repository';
 

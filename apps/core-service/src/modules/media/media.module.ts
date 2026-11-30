@@ -1,6 +1,6 @@
 import { Module } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import type { Env } from '../../config/env';
+import type { Env } from '../../config';
 import { MediaController } from './media.controller';
 import { MediaRepository } from './media.repository';
 import { MediaMapper } from './media.mapper';

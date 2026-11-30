@@ -1,8 +1,7 @@
 import { createZodDto } from 'nestjs-zod';
 import { z } from 'zod';
-import { LOCALES } from '../../db/schema/locales';
-import { UNITS } from '../../db/schema/users';
-import { emptyToNull, ianaTimeZone } from '../../common/validation';
+import { LOCALES, UNITS } from '../../db/schema';
+import { emptyToNull, ianaTimeZone } from '../../common';
 import { NICKNAME_PATTERN } from './users.constants';
 
 const name = z.string().trim().max(100).nullable().transform(emptyToNull);

@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { eq } from 'drizzle-orm';
-import type { Executor } from '../../db/executor';
+import type { Executor } from '../../db';
 import {
   bodyProfiles,
   foodEntries,

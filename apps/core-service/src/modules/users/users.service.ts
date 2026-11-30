@@ -1,8 +1,8 @@
 import { Injectable } from '@nestjs/common';
-import { appError } from '../../common/errors';
-import { toLocale, type Locale } from '../../db/schema/locales';
-import type { AuthUser } from '../auth/auth.types';
-import { MediaService } from '../media/media.service';
+import { appError } from '../../common';
+import { toLocale, type Locale } from '../../db/schema';
+import type { AuthUser } from '../auth';
+import { MediaService } from '../media';
 import type { PatchCurrentUser } from './patch-current-user.schema';
 import type { UpdateCurrentUser } from './update-current-user.schema';
 import type { UserResponse } from './user.response';

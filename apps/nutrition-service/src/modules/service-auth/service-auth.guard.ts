@@ -5,9 +5,9 @@ import {
   Injectable,
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import { appError } from '../../common/errors';
-import type { Env } from '../../config/env';
-import type { AuthRequest } from '../auth/auth.types';
+import { appError } from '../../common';
+import type { Env } from '../../config';
+import type { AuthRequest } from '../auth';
 import type { IdTokenVerifier } from './id-token-verifier';
 import { BEARER_PREFIX, ID_TOKEN_VERIFIER } from './service-auth.constants';
 

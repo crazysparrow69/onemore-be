@@ -1,12 +1,9 @@
 import { Injectable } from '@nestjs/common';
-import { appError } from '../../common/errors';
-import { toPage } from '../../common/pagination';
-import type { AuthUser } from '../auth/auth.types';
-import { ExercisesService } from '../exercises/exercises.service';
-import { prepareExercises } from '../exercises/prepare-exercises';
-import { violationsOf } from '../exercises/set-rules';
-import { toLocale } from '../../db/schema/locales';
-import { UsersService } from '../users/users.service';
+import { appError, toPage } from '../../common';
+import type { AuthUser } from '../auth';
+import { ExercisesService, prepareExercises, violationsOf } from '../exercises';
+import { toLocale } from '../../db/schema';
+import { UsersService } from '../users';
 import type { WorkoutInput } from './workout-input.schema';
 import { WorkoutMapper } from './workout.mapper';
 import { defaultNameOf, localDateOf, periodViolation } from './workout-rules';

@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import type { AuthUser } from '../auth/auth.types';
+import type { AuthUser } from '../auth';
 import type { UserResponse } from './user.response';
 import type { UserRecord } from './users.repository';
 

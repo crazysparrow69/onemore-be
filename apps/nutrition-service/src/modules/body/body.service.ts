@@ -1,9 +1,7 @@
 import { Injectable } from '@nestjs/common';
-import { requirePlausibleToday } from '../../common/date-guards';
-import { appError } from '../../common/errors';
-import { lockXact } from '../../db/locks';
-import { UnitOfWork } from '../../db/unit-of-work';
-import { TargetsService, nutritionLockKey } from '../targets/targets.service';
+import { requirePlausibleToday, appError } from '../../common';
+import { lockXact, UnitOfWork } from '../../db';
+import { TargetsService, nutritionLockKey } from '../targets';
 import type { BodyInput } from './body-input.schema';
 import { toBodyResponse, type BodyResponse } from './body.response';
 import { BodyRepository } from './body.repository';

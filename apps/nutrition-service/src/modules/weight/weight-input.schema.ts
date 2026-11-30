@@ -1,6 +1,6 @@
 import { createZodDto } from 'nestjs-zod';
 import { z } from 'zod';
-import { localDate, optionalText } from '../../common/validation';
+import { localDate, optionalText } from '../../common';
 
 const today = localDate.meta({
   description: 'The date today in the time zone of the user',

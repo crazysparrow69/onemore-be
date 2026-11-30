@@ -1,8 +1,8 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { jwtVerify, type JWTPayload, type JWTVerifyGetKey } from 'jose';
-import { appError } from '../../common/errors';
-import type { Env } from '../../config/env';
+import { appError } from '../../common';
+import type { Env } from '../../config';
 import { JWKS } from './auth.constants';
 import type { AuthUser } from './auth.types';
 

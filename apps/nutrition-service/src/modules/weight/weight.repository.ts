@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { and, desc, eq, gte, lte, sql } from 'drizzle-orm';
-import { uuidV7 } from '../../common/uuid-v7';
-import type { Executor } from '../../db/executor';
+import { uuidV7 } from '../../common';
+import type { Executor } from '../../db';
 import { weightEntries } from '../../db/schema';
 
 export type WeightRow = typeof weightEntries.$inferSelect;

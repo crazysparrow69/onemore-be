@@ -1,5 +1,5 @@
-import { baseEnvSchema } from './config/env';
-import { recountPopularity } from './popularity/recount-popularity';
+import { baseEnvSchema } from './config';
+import { recountPopularity } from './popularity';
 
 const recountEnvSchema = baseEnvSchema.pick({ DATABASE_URL: true });
 

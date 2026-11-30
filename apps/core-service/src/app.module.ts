@@ -3,19 +3,19 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 import { APP_FILTER, APP_INTERCEPTOR, APP_PIPE } from '@nestjs/core';
 import { LoggerModule } from 'nestjs-pino';
 import { ZodSerializerInterceptor, ZodValidationPipe } from 'nestjs-zod';
-import { AllExceptionsFilter } from './common/all-exceptions.filter';
-import { validateEnv, type Env } from './config/env';
-import { DatabaseModule } from './db/database.module';
+import { AllExceptionsFilter } from './common';
+import { validateEnv, type Env } from './config';
+import { DatabaseModule } from './db';
 import { HealthModule } from './health/health.module';
-import { createPinoHttpOptions } from './logger/pino-options';
-import { AccountDeletionModule } from './modules/account-deletion/account-deletion.module';
-import { AuthMailModule } from './modules/auth-mail/auth-mail.module';
+import { createPinoHttpOptions } from './logger';
+import { AccountDeletionModule } from './modules/account-deletion';
+import { AuthMailModule } from './modules/auth-mail';
 import { AuthModule } from './modules/auth/auth.module';
-import { MediaModule } from './modules/media/media.module';
-import { ExercisesModule } from './modules/exercises/exercises.module';
-import { TemplatesModule } from './modules/templates/templates.module';
-import { UsersModule } from './modules/users/users.module';
-import { WorkoutsModule } from './modules/workouts/workouts.module';
+import { MediaModule } from './modules/media';
+import { ExercisesModule } from './modules/exercises';
+import { TemplatesModule } from './modules/templates';
+import { UsersModule } from './modules/users';
+import { WorkoutsModule } from './modules/workouts';
 
 @Module({
   imports: [

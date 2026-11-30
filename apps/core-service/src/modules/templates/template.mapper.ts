@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
-import { groupBy } from '../../common/collections';
-import { pickSetColumns } from '../exercises/prepare-exercises';
+import { groupBy } from '../../common';
+import { pickSetColumns } from '../exercises';
 import type { Template } from './template.response';
 import type {
   TemplateExerciseRow,

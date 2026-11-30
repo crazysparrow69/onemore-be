@@ -1,8 +1,7 @@
 import { Inject, Injectable, Logger } from '@nestjs/common';
-import { appError } from '../../common/errors';
-import type { AuthUser } from '../auth/auth.types';
-import { MediaService } from '../media/media.service';
-import { describeError } from '../media/storage/describe-error';
+import { appError } from '../../common';
+import type { AuthUser } from '../auth';
+import { MediaService, describeError } from '../media';
 import { AccountErasureRepository } from './account-erasure.repository';
 import { DeletionCodeService } from './deletion-code.service';
 import { AUTH_ADMIN, type AuthAdmin } from './gateways/auth-admin';

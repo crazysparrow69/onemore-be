@@ -1,11 +1,8 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { eq, getTableColumns, sql } from 'drizzle-orm';
-import { appError } from '../../common/errors';
-import { DB, PG_UNIQUE_VIOLATION } from '../../db/database.constants';
-import type { Database } from '../../db/database.module';
-import { pgErrorOf } from '../../db/pg-error';
-import { mediaAssets } from '../../db/schema/media';
-import { users, type Units } from '../../db/schema/users';
+import { appError } from '../../common';
+import { DB, PG_UNIQUE_VIOLATION, type Database, pgErrorOf } from '../../db';
+import { mediaAssets, users, type Units } from '../../db/schema';
 import { EMAIL_UNIQUE, NICKNAME_UNIQUE } from './users.constants';
 
 export type UserRecord = typeof users.$inferSelect & {

@@ -4,9 +4,9 @@ import {
   Injectable,
 } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
-import { appError } from '../../common/errors';
-import type { UserRole } from '../../db/schema/users';
-import { UsersService } from '../users/users.service';
+import { appError } from '../../common';
+import type { UserRole } from '../../db/schema';
+import { UsersService } from '../users';
 import { ROLES_KEY } from './auth.constants';
 import type { AuthRequest } from './auth.types';
 

@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { SET_KINDS } from '../../db/schema/workouts';
+import { SET_KINDS } from '../../db/schema';
 
 export const setValuesResponse = {
   kind: z.enum(SET_KINDS),

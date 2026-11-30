@@ -1,24 +1,22 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { and, asc, eq, inArray, isNull, sql, type SQL } from 'drizzle-orm';
 import { z } from 'zod';
-import { camelizeKeys } from '../../common/camelize';
-import { DB } from '../../db/database.constants';
-import type { Database } from '../../db/database.module';
-import { lockXact } from '../../db/locks';
-import { EXERCISE_TYPES } from '../../db/schema/exercises';
-import type { Locale } from '../../db/schema/locales';
+import { camelizeKeys } from '../../common';
+import { DB, type Database, lockXact } from '../../db';
 import {
+  EXERCISE_TYPES,
+  type Locale,
   templateExercises,
   templateSets,
   templates,
-} from '../../db/schema/templates';
+} from '../../db/schema';
 import {
   bestTranslation,
   imageKeysOf,
   lockTypes,
   uuidList,
-} from '../exercises/exercise-sql';
-import type { PlannedExercise } from '../exercises/prepare-exercises';
+  type PlannedExercise,
+} from '../exercises';
 
 export type NewTemplateExercise = PlannedExercise;
 

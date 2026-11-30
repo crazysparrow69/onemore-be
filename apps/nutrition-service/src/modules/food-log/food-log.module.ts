@@ -1,6 +1,6 @@
 import { Module } from '@nestjs/common';
-import { FoodSuggestionsModule } from '../food-suggestions/food-suggestions.module';
-import { TargetsModule } from '../targets/targets.module';
+import { FoodSuggestionsModule } from '../food-suggestions';
+import { TargetsModule } from '../targets';
 import { FoodLogController } from './food-log.controller';
 import { FoodLogRepository } from './food-log.repository';
 import { FoodLogService } from './food-log.service';

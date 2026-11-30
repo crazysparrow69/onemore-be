@@ -12,13 +12,12 @@ import {
 import { ApiBearerAuth, ApiResponse, ApiTags } from '@nestjs/swagger';
 import type { Response } from 'express';
 import { ZodResponse } from 'nestjs-zod';
-import { ApiErrorResponses } from '../../common/api-error-responses.decorator';
 import {
+  ApiErrorResponses,
   ApiUpsertResponse,
   setUpsertStatus,
-} from '../../common/upsert-response';
-import { CurrentUser } from '../auth/auth.decorators';
-import type { AuthUser } from '../auth/auth.types';
+} from '../../common';
+import { CurrentUser, type AuthUser } from '../auth';
 import { TemplateIdParamsDto, TemplateInputDto } from './template-input.schema';
 import {
   TemplateDto,

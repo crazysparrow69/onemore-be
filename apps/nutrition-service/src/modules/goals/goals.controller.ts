@@ -1,9 +1,8 @@
 import { Body, Controller, Get, Put } from '@nestjs/common';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { ZodResponse } from 'nestjs-zod';
-import { ApiErrorResponses } from '../../common/api-error-responses.decorator';
-import { CurrentUser } from '../auth/auth.decorators';
-import type { AuthUser } from '../auth/auth.types';
+import { ApiErrorResponses } from '../../common';
+import { CurrentUser, type AuthUser } from '../auth';
 import { GoalInputDto } from './goal-input.schema';
 import { GoalResponseDto, type GoalResponse } from './goal.response';
 import { GoalsService } from './goals.service';

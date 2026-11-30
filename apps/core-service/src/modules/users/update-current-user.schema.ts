@@ -1,8 +1,7 @@
 import { createZodDto } from 'nestjs-zod';
 import { z } from 'zod';
-import { ianaTimeZone } from '../../common/validation';
-import { LOCALES } from '../../db/schema/locales';
-import { UNITS } from '../../db/schema/users';
+import { ianaTimeZone } from '../../common';
+import { LOCALES, UNITS } from '../../db/schema';
 
 export const updateCurrentUserSchema = z
   .strictObject({

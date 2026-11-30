@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { SERVICE_AUTH_MODES } from '../modules/service-auth/service-auth.constants';
+import { SERVICE_AUTH_MODES } from '../modules/service-auth';
 
 const required = { error: 'is required' } as const;
 

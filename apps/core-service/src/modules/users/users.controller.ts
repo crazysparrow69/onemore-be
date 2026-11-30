@@ -10,9 +10,8 @@ import {
 } from '@nestjs/common';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { ZodResponse } from 'nestjs-zod';
-import { ApiErrorResponses } from '../../common/api-error-responses.decorator';
-import { CurrentUser } from '../auth/auth.decorators';
-import type { AuthUser } from '../auth/auth.types';
+import { ApiErrorResponses } from '../../common';
+import { CurrentUser, type AuthUser } from '../auth';
 import { PatchCurrentUserDto } from './patch-current-user.schema';
 import { UpdateCurrentUserDto } from './update-current-user.schema';
 import { UserResponseDto, type UserResponse } from './user.response';

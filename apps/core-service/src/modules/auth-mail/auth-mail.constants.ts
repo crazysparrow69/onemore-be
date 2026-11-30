@@ -1,4 +1,4 @@
-import type { OtpEmailKind } from '../mail/otp-email';
+import type { OtpEmailKind } from '../mail';
 
 export const SEND_OTP_EVENT = 'send.otp';
 

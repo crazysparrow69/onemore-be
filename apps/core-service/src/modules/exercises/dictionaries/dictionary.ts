@@ -6,7 +6,7 @@ import type {
   ExerciseMechanic,
   ExerciseType,
   PrimaryMuscle,
-} from '../../../db/schema/exercises';
+} from '../../../db/schema';
 
 export const MUSCLE_GROUPS = [
   {

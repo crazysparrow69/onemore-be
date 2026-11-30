@@ -7,10 +7,10 @@ import {
 import { ConfigService } from '@nestjs/config';
 import { ApiTags } from '@nestjs/swagger';
 import { ZodResponse } from 'nestjs-zod';
-import { ApiErrorResponses } from '../common/api-error-responses.decorator';
-import { Public } from '../modules/auth/auth.decorators';
-import type { Env } from '../config/env';
-import { DatabaseHealthService } from '../db/database-health.service';
+import { ApiErrorResponses } from '../common';
+import { Public } from '../modules/auth';
+import type { Env } from '../config';
+import { DatabaseHealthService } from '../db';
 import { HealthResponseDto, type HealthResponse } from './health.schema';
 
 @Public()

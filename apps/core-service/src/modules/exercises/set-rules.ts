@@ -1,4 +1,4 @@
-import type { ExerciseType } from '../../db/schema/exercises';
+import type { ExerciseType } from '../../db/schema';
 import {
   MAX_WEIGHT_KG,
   MAX_REPS,

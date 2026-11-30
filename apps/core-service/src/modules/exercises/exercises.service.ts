@@ -1,11 +1,9 @@
 import { Injectable } from '@nestjs/common';
-import { toPage } from '../../common/pagination';
-import { appError } from '../../common/errors';
-import { uuidV7 } from '../../common/uuid-v7';
-import { toLocale } from '../../db/schema/locales';
-import type { AuthUser } from '../auth/auth.types';
-import { MediaService } from '../media/media.service';
-import { UsersService } from '../users/users.service';
+import { toPage, appError, uuidV7 } from '../../common';
+import { toLocale } from '../../db/schema';
+import type { AuthUser } from '../auth';
+import { MediaService } from '../media';
+import { UsersService } from '../users';
 import type { ExerciseDictionaries } from './exercise-dictionaries.response';
 import { type ExerciseInput } from './exercise-input.schema';
 import { buildSearchPlan } from './exercise-search';

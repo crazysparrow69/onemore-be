@@ -2,11 +2,10 @@ import { Injectable } from '@nestjs/common';
 import {
   requirePlausibleToday,
   requireRecordableDate,
-} from '../../common/date-guards';
-import { appError } from '../../common/errors';
-import { lockXact } from '../../db/locks';
-import { UnitOfWork } from '../../db/unit-of-work';
-import { TargetsService, nutritionLockKey } from '../targets/targets.service';
+  appError,
+} from '../../common';
+import { lockXact, UnitOfWork } from '../../db';
+import { TargetsService, nutritionLockKey } from '../targets';
 import type { WeightInput } from './weight-input.schema';
 import {
   toWeightResponse,

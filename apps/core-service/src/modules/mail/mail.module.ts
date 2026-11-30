@@ -1,6 +1,6 @@
 import { Module } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import type { Env } from '../../config/env';
+import type { Env } from '../../config';
 import { SENDER_LOCAL_PART } from './mail.constants';
 import { MAILER, type Mailer } from './mailer';
 import { ResendMailer } from './resend-mailer';

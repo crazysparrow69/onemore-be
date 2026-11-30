@@ -1,6 +1,6 @@
 import { Module } from '@nestjs/common';
-import { ExercisesModule } from '../exercises/exercises.module';
-import { UsersModule } from '../users/users.module';
+import { ExercisesModule } from '../exercises';
+import { UsersModule } from '../users';
 import { WorkoutsController } from './workouts.controller';
 import { WorkoutsRepository } from './workouts.repository';
 import { WorkoutMapper } from './workout.mapper';

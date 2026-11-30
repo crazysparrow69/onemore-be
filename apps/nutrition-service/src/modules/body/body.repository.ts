@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { eq, sql } from 'drizzle-orm';
-import type { Executor } from '../../db/executor';
+import type { Executor } from '../../db';
 import { bodyProfiles } from '../../db/schema';
 
 export type BodyRow = typeof bodyProfiles.$inferSelect;

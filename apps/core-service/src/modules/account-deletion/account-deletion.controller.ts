@@ -1,8 +1,7 @@
 import { Body, Controller, HttpCode, HttpStatus, Post } from '@nestjs/common';
 import { ApiBearerAuth, ApiResponse, ApiTags } from '@nestjs/swagger';
-import { ApiErrorResponses } from '../../common/api-error-responses.decorator';
-import { CurrentUser } from '../auth/auth.decorators';
-import type { AuthUser } from '../auth/auth.types';
+import { ApiErrorResponses } from '../../common';
+import { CurrentUser, type AuthUser } from '../auth';
 import { AccountDeletionService } from './account-deletion.service';
 import { DeleteAccountDto } from './delete-account.schema';
 import { DeletionCodeService } from './deletion-code.service';

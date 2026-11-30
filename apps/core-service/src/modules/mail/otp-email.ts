@@ -1,4 +1,4 @@
-import type { Locale } from '../../db/schema/locales';
+import type { Locale } from '../../db/schema';
 
 export const OTP_EMAIL_KINDS = [
   'verify-email',

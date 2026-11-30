@@ -1,10 +1,7 @@
 import { Injectable } from '@nestjs/common';
-import { requirePlausibleToday } from '../../common/date-guards';
-import { notBefore } from '../../common/dates';
-import { appError } from '../../common/errors';
-import { lockXact } from '../../db/locks';
-import { UnitOfWork } from '../../db/unit-of-work';
-import { TargetsService, nutritionLockKey } from '../targets/targets.service';
+import { requirePlausibleToday, notBefore, appError } from '../../common';
+import { lockXact, UnitOfWork } from '../../db';
+import { TargetsService, nutritionLockKey } from '../targets';
 import type { GoalInput } from './goal-input.schema';
 import { toGoalResponse, type GoalResponse } from './goal.response';
 import { GoalsRepository } from './goals.repository';

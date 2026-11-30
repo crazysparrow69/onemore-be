@@ -1,6 +1,6 @@
 import { createZodDto } from 'nestjs-zod';
 import { z } from 'zod';
-import { UNITS, USER_ROLES } from '../../db/schema/users';
+import { UNITS, USER_ROLES } from '../../db/schema';
 
 export const userResponseSchema = z
   .object({

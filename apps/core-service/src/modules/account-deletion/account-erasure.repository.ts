@@ -1,12 +1,13 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { eq } from 'drizzle-orm';
-import { DB } from '../../db/database.constants';
-import type { Database } from '../../db/database.module';
-import { exercises } from '../../db/schema/exercises';
-import { mailLocales } from '../../db/schema/mail-locales';
-import { templates } from '../../db/schema/templates';
-import { users } from '../../db/schema/users';
-import { workoutSessions } from '../../db/schema/workouts';
+import { DB, type Database } from '../../db';
+import {
+  exercises,
+  mailLocales,
+  templates,
+  users,
+  workoutSessions,
+} from '../../db/schema';
 
 export type ErasedAccount = { userId: string; email: string };
 

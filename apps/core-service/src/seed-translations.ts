@@ -1,5 +1,5 @@
 import { resolve } from 'node:path';
-import { baseEnvSchema } from './config/env';
+import { baseEnvSchema } from './config';
 import { loadSeed } from './seeds/exercises/load-seed';
 import { runTranslationSeed } from './seeds/translations/import-translations';
 import {

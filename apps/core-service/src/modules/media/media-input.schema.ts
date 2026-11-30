@@ -1,7 +1,7 @@
 import { createZodDto } from 'nestjs-zod';
 import { z } from 'zod';
-import { MEDIA_PURPOSES } from '../../db/schema/media';
-import { createIdParamsDto } from '../../common/validation';
+import { MEDIA_PURPOSES } from '../../db/schema';
+import { createIdParamsDto } from '../../common';
 
 export const createUploadSchema = z
   .strictObject({ purpose: z.enum(MEDIA_PURPOSES) })

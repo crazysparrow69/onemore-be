@@ -1,5 +1,4 @@
-import type { Equipment, PrimaryMuscle } from '../../db/schema/exercises';
-import { LOCALES } from '../../db/schema/locales';
+import { type Equipment, type PrimaryMuscle, LOCALES } from '../../db/schema';
 import { DICTIONARIES } from './dictionaries';
 import { searchWords, tokenize, wordVariants } from './exercise-text';
 

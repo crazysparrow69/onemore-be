@@ -1,6 +1,6 @@
 import { createZodDto } from 'nestjs-zod';
 import { z } from 'zod';
-import { pageResponse } from '../../common/response';
+import { pageResponse } from '../../common';
 import {
   EQUIPMENT,
   EXERCISE_CATEGORIES,
@@ -10,7 +10,7 @@ import {
   EXERCISE_TYPES,
   MUSCLES,
   PRIMARY_MUSCLES,
-} from '../../db/schema/exercises';
+} from '../../db/schema';
 
 const listItemFields = {
   id: z.uuid(),
