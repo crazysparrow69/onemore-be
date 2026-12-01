@@ -16,6 +16,11 @@ import { ExercisesModule } from './modules/exercises';
 import { TemplatesModule } from './modules/templates';
 import { UsersModule } from './modules/users';
 import { WorkoutsModule } from './modules/workouts';
+import { FollowsModule } from './modules/follows';
+import { ProfilesModule } from './modules/profiles';
+import { PostsModule } from './modules/posts';
+import { ReactionsModule } from './modules/reactions';
+import { ModerationModule } from './modules/moderation';
 
 @Module({
   imports: [
@@ -39,6 +44,11 @@ import { WorkoutsModule } from './modules/workouts';
     ExercisesModule,
     WorkoutsModule,
     TemplatesModule,
+    FollowsModule,
+    ProfilesModule,
+    PostsModule,
+    ReactionsModule,
+    ModerationModule,
     MediaModule,
     AuthModule,
     AuthMailModule,

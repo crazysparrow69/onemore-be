@@ -81,7 +81,11 @@ export class MediaService {
     if (!valid) {
       throw appError('MEDIA_SIGNATURE_INVALID');
     }
-    const ready = await this.media.markReady(id, auth.id, input.version);
+    const ready = await this.media.markReady(id, auth.id, {
+      version: input.version,
+      width: input.width ?? null,
+      height: input.height ?? null,
+    });
     if (ready) {
       return this.mapper.toAsset(ready);
     }
@@ -131,6 +135,11 @@ export class MediaService {
     await this.destroy(row);
   }
 
+  async releaseUnused(userId: string, ids: readonly string[]): Promise<void> {
+    const rows = await this.media.trashUnreferenced(userId, ids);
+    await Promise.all(rows.map((row) => this.destroy(row)));
+  }
+
   async removeAllOf(userId: string): Promise<void> {
     await this.storage.removeByPrefix(
       storagePrefixOf({
@@ -143,6 +152,7 @@ export class MediaService {
   async collectGarbage(
     abandonedBefore: Date,
   ): Promise<{ removed: number; failed: number }> {
+    await this.media.trashOrphanedPhotos(abandonedBefore);
     const rows = await this.media.listGarbage(abandonedBefore);
     let removed = 0;
     for (const row of rows) {

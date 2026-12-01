@@ -1,9 +1,11 @@
 import { Injectable } from '@nestjs/common';
 import { groupBy } from '../../common';
 import { pickSetColumns } from '../exercises';
-import { totalsOf } from './workout-rules';
+import type { Photo } from '../media';
+import { bestSetOf, totalsOf } from './workout-rules';
 import type {
   PreviousSetsResponse,
+  WorkoutCard,
   WorkoutDetails,
   WorkoutListItem,
 } from './workout.response';
@@ -50,9 +52,10 @@ export class WorkoutMapper {
     };
   }
 
-  toDetails(workout: Workout): WorkoutDetails {
+  toDetails(workout: Workout, media: readonly Photo[]): WorkoutDetails {
     return {
       ...this.base(workout),
+      media: [...media],
       exercises: workout.exercises.map((item) => ({
         id: item.id,
         exerciseId: item.exerciseId,
@@ -79,6 +82,39 @@ export class WorkoutMapper {
         image: item.imageKeys[0] ?? null,
         setCount: item.sets.length,
       })),
+    };
+  }
+
+  withoutPrivateData({ session, exercises }: Workout): Workout {
+    return {
+      session: { ...session, templateId: null, notes: null },
+      exercises: exercises.map((item) => ({
+        ...item,
+        imageKeys: item.custom ? [] : item.imageKeys,
+        notes: null,
+        restSeconds: null,
+      })),
+    };
+  }
+
+  toCard(workout: Workout): WorkoutCard {
+    const { id, name, startedAt, localDate, summary } = this.base(workout);
+    return {
+      id,
+      name,
+      startedAt,
+      localDate,
+      summary,
+      exercises: workout.exercises.map((item) => {
+        const best = bestSetOf(item.type, item.sets);
+        return {
+          exerciseId: item.exerciseId,
+          name: item.name,
+          type: item.type,
+          setCount: item.sets.length,
+          bestSet: best === null ? null : pickSetColumns(best),
+        };
+      }),
     };
   }
 

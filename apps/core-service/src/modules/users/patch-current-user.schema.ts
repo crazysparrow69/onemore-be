@@ -1,8 +1,13 @@
 import { createZodDto } from 'nestjs-zod';
 import { z } from 'zod';
-import { LOCALES, UNITS } from '../../db/schema';
-import { emptyToNull, ianaTimeZone } from '../../common';
-import { NICKNAME_PATTERN } from './users.constants';
+import {
+  LOCALES,
+  PROFILE_VISIBILITIES,
+  UNITS,
+  WORKOUTS_VISIBILITIES,
+} from '../../db/schema';
+import { cleanText, emptyToNull, ianaTimeZone } from '../../common';
+import { MAX_BIO_LENGTH, NICKNAME_PATTERN } from './users.constants';
 
 const name = z.string().trim().max(100).nullable().transform(emptyToNull);
 
@@ -24,6 +29,12 @@ export const patchCurrentUserSchema = z
     units: z.enum(UNITS).optional(),
     timeZone: ianaTimeZone.optional(),
     avatarId: z.uuid().nullable().optional(),
+    bio: cleanText({ max: MAX_BIO_LENGTH })
+      .nullable()
+      .transform(emptyToNull)
+      .optional(),
+    profileVisibility: z.enum(PROFILE_VISIBILITIES).optional(),
+    workoutsVisibility: z.enum(WORKOUTS_VISIBILITIES).optional(),
   })
   .refine(
     (value) =>

@@ -2,6 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { appError } from '../../common';
 import { toLocale, type Locale } from '../../db/schema';
 import type { AuthUser } from '../auth';
+import { FollowsService } from '../follows';
 import { MediaService } from '../media';
 import type { PatchCurrentUser } from './patch-current-user.schema';
 import type { UpdateCurrentUser } from './update-current-user.schema';
@@ -15,6 +16,7 @@ export class UsersService {
     private readonly users: UsersRepository,
     private readonly media: MediaService,
     private readonly mapper: UsersMapper,
+    private readonly follows: FollowsService,
   ) {}
 
   findById(id: string): Promise<UserRecord | null> {
@@ -71,6 +73,9 @@ export class UsersService {
     if (!current) {
       throw appError('USER_NOT_FOUND');
     }
+    if (fields.nickname === null && current.nickname !== null) {
+      throw appError('NICKNAME_PERMANENT');
+    }
     const avatarChanged =
       avatarId !== undefined && avatarId !== current.avatarId;
     if (avatarChanged && avatarId !== null) {
@@ -92,6 +97,9 @@ export class UsersService {
     }
     if (avatarChanged && current.avatarId) {
       await this.media.release(auth.id, current.avatarId);
+    }
+    if (fields.profileVisibility === 'public') {
+      await this.follows.acceptAll(auth.id);
     }
     return this.mapper.toResponse(row, auth);
   }

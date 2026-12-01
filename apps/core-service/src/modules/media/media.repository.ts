@@ -7,6 +7,7 @@ import {
   type MediaStatus,
 } from '../../db/schema';
 import { OPEN_STATUSES } from './media.constants';
+import { unreferenced } from './media-sql';
 
 export type MediaRecord = typeof mediaAssets.$inferSelect;
 
@@ -60,11 +61,11 @@ export class MediaRepository {
   async markReady(
     id: string,
     ownerId: string,
-    version: number,
+    uploaded: { version: number; width: number | null; height: number | null },
   ): Promise<MediaRecord | null> {
     const [row] = await this.db
       .update(mediaAssets)
-      .set({ status: 'ready', version })
+      .set({ status: 'ready', ...uploaded })
       .where(
         and(
           eq(mediaAssets.id, id),
@@ -111,6 +112,48 @@ export class MediaRepository {
       )
       .returning();
     return row ?? null;
+  }
+
+  async trashUnreferenced(
+    ownerId: string,
+    ids: readonly string[],
+  ): Promise<MediaRecord[]> {
+    if (ids.length === 0) {
+      return [];
+    }
+    return this.db.transaction(async (tx) => {
+      const mine = and(
+        inArray(mediaAssets.id, [...ids]),
+        eq(mediaAssets.ownerId, ownerId),
+        eq(mediaAssets.purpose, 'post_photo'),
+        eq(mediaAssets.status, 'attached'),
+      );
+      await tx
+        .select({ id: mediaAssets.id })
+        .from(mediaAssets)
+        .where(mine)
+        .orderBy(mediaAssets.id)
+        .for('update');
+      return tx
+        .update(mediaAssets)
+        .set({ status: 'trash' })
+        .where(and(mine, unreferenced()))
+        .returning();
+    });
+  }
+
+  async trashOrphanedPhotos(abandonedBefore: Date): Promise<void> {
+    await this.db
+      .update(mediaAssets)
+      .set({ status: 'trash' })
+      .where(
+        and(
+          eq(mediaAssets.purpose, 'post_photo'),
+          eq(mediaAssets.status, 'attached'),
+          lt(mediaAssets.updatedAt, abandonedBefore),
+          unreferenced(),
+        ),
+      );
   }
 
   async delete(id: string): Promise<void> {

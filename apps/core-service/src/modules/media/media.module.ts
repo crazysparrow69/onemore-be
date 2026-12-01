@@ -4,6 +4,7 @@ import type { Env } from '../../config';
 import { MediaController } from './media.controller';
 import { MediaRepository } from './media.repository';
 import { MediaMapper } from './media.mapper';
+import { PhotoMapper } from './photo.mapper';
 import { MediaService } from './media.service';
 import { CloudinaryStorage } from './storage/cloudinary.storage';
 import { MEDIA_STORAGE, type MediaStorage } from './storage/media-storage';
@@ -14,6 +15,7 @@ import { MEDIA_STORAGE, type MediaStorage } from './storage/media-storage';
     MediaService,
     MediaRepository,
     MediaMapper,
+    PhotoMapper,
     {
       provide: MEDIA_STORAGE,
       inject: [ConfigService],
@@ -25,6 +27,6 @@ import { MEDIA_STORAGE, type MediaStorage } from './storage/media-storage';
         }),
     },
   ],
-  exports: [MediaService],
+  exports: [MediaService, PhotoMapper],
 })
 export class MediaModule {}

@@ -16,6 +16,8 @@ function row(overrides: Partial<MediaRecord> = {}): MediaRecord {
     storageKey: 'dev/u/user-1/avatar/media-1',
     status: 'pending',
     version: null,
+    width: null,
+    height: null,
     createdAt: new Date(0),
     updatedAt: new Date(0),
     ...overrides,
@@ -31,6 +33,7 @@ function setup() {
     trash: vi.fn(),
     delete: vi.fn().mockResolvedValue(undefined),
     listGarbage: vi.fn(),
+    trashOrphanedPhotos: vi.fn().mockResolvedValue(undefined),
   };
   const storage = {
     createUpload: vi
@@ -58,7 +61,7 @@ describe('MediaService.createUpload', () => {
       { id: string; storageKey: string; limit: number },
     ];
     expect(saved.storageKey).toBe(`dev/u/user-1/avatar/${saved.id}`);
-    expect(saved.limit).toBe(10);
+    expect(saved.limit).toBe(30);
     expect(storage.createUpload).toHaveBeenCalledWith({
       key: saved.storageKey,
       maxSide: 1024,

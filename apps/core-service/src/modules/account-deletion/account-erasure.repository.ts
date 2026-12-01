@@ -4,6 +4,7 @@ import { DB, type Database } from '../../db';
 import {
   exercises,
   mailLocales,
+  posts,
   templates,
   users,
   workoutSessions,
@@ -17,6 +18,7 @@ export class AccountErasureRepository {
 
   async erase(account: ErasedAccount): Promise<void> {
     await this.db.transaction(async (tx) => {
+      await tx.delete(posts).where(eq(posts.authorId, account.userId));
       await tx
         .delete(workoutSessions)
         .where(eq(workoutSessions.ownerId, account.userId));

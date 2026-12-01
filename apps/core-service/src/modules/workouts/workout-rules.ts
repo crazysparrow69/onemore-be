@@ -4,11 +4,13 @@ import {
   type ExerciseType,
   type SetKind,
 } from '../../db/schema';
+import type { SetColumns } from '../exercises';
 import type { WorkoutTotals } from './workout.response';
 import {
   MAX_DURATION_MS,
   FUTURE_TOLERANCE_MS,
   DEFAULT_NAMES,
+  BEST_SET_KEYS,
   type DayPart,
 } from './workouts.constants';
 
@@ -81,6 +83,27 @@ export type TotalsSet = {
 };
 
 export type TotalsExercise = { type: ExerciseType; sets: readonly TotalsSet[] };
+
+export function bestSetOf<S extends SetColumns>(
+  type: ExerciseType,
+  sets: readonly S[],
+): S | null {
+  const working = sets.filter((set) => set.kind !== 'warmup');
+  const candidates = working.length > 0 ? working : sets;
+  const keys = BEST_SET_KEYS[type];
+  return candidates.reduce<S | null>((best, set) => {
+    if (best === null) {
+      return set;
+    }
+    for (const key of keys) {
+      const difference = (set[key] ?? 0) - (best[key] ?? 0);
+      if (difference !== 0) {
+        return difference > 0 ? set : best;
+      }
+    }
+    return best;
+  }, null);
+}
 
 export function totalsOf(
   startedAt: Date,

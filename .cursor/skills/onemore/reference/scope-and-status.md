@@ -16,7 +16,9 @@ MVP is done when: I log all workouts+nutrition for 4 weeks; >= 3 friends use it 
 v0.1 MVP -> v0.2 charts (est. 1RM, records, sets/muscle/week, weight trend) + weekly AI review + AI food-from-text; extract contracts into npm package; ai-service, Pub/Sub, Scheduler -> v0.3 AI coach (program generator, function-calling chat, food photo, Open Food Facts, Cloudinary) -> v0.4 friends/feed/coach read access -> v1.0 GDPR (consent, export, delete via `account.deleted` event), offline, i18n, landing, adaptive TDEE, CSV import. Later: React Native, trainer marketplace + billing-service.
 
 ## Not in MVP (do not build or scaffold)
-AI, progress charts, food DB / barcode / photo recognition, social, trainers, mobile app, wearables/Apple Health, public custom exercises (needs moderation), Kubernetes.
+AI, progress charts, food DB / barcode / photo recognition, trainers, mobile app, wearables/Apple Health, public custom exercises (needs moderation), Kubernetes.
+
+Social (follows, feed, posts, likes, comments, private profiles, reports) was moved before v0.2; calendar and schedule (phase 7) are postponed. Video and notifications are not built yet.
 
 ## Open / undecided (ask the user, do not assume)
 AI model and provider test; analytics (PostHog EU limits unchecked); Vercel Hobby is non-commercial only (paid trainer plans would need Pro or other hosting); Cloudinary stores in US (revisit before v1.0); Open Food Facts usage; cold start numbers (target <= 3 s Nest, <= 4 s with Neon wake) are still to be measured; `pnpm deploy` with workspace packages in Docker is still to be verified; Neon Free roles/schemas still to be verified. Spec tests marked ☐ are not done yet.

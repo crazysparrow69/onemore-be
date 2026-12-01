@@ -1,6 +1,11 @@
 import { createZodDto } from 'nestjs-zod';
 import { z } from 'zod';
-import { UNITS, USER_ROLES } from '../../db/schema';
+import {
+  PROFILE_VISIBILITIES,
+  UNITS,
+  USER_ROLES,
+  WORKOUTS_VISIBILITIES,
+} from '../../db/schema';
 
 export const userResponseSchema = z
   .object({
@@ -15,6 +20,9 @@ export const userResponseSchema = z
     avatar: z.string().nullable().meta({
       description: 'Media key of the avatar; null when the user has none',
     }),
+    bio: z.string().nullable(),
+    profileVisibility: z.enum(PROFILE_VISIBILITIES),
+    workoutsVisibility: z.enum(WORKOUTS_VISIBILITIES),
     onboardedAt: z.string().nullable().meta({
       format: 'date-time',
       description: 'When the user finished onboarding; null until then',

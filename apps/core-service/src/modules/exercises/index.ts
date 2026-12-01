@@ -13,6 +13,7 @@ export { ExercisesService } from './exercises.service';
 export {
   pickSetColumns,
   type PlannedExercise,
+  type SetColumns,
   prepareExercises,
 } from './prepare-exercises';
 export { restSeconds, setValueShape } from './set-input';

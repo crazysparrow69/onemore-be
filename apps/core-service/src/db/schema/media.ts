@@ -11,7 +11,11 @@ import { timestamps } from './columns';
 import { coreSchema } from './core-schema';
 import { users } from './users';
 
-export const MEDIA_PURPOSES = ['avatar', 'exercise_photo'] as const;
+export const MEDIA_PURPOSES = [
+  'avatar',
+  'exercise_photo',
+  'post_photo',
+] as const;
 export type MediaPurpose = (typeof MEDIA_PURPOSES)[number];
 
 export const MEDIA_STATUSES = [
@@ -33,6 +37,8 @@ export const mediaAssets = coreSchema.table(
     storageKey: text('storage_key').notNull().unique(),
     status: text('status').$type<MediaStatus>().notNull(),
     version: integer('version'),
+    width: integer('width'),
+    height: integer('height'),
     ...timestamps,
   },
   (table) => [
@@ -40,7 +46,7 @@ export const mediaAssets = coreSchema.table(
     index('media_assets_status_updated_idx').on(table.status, table.updatedAt),
     check(
       'media_assets_purpose_check',
-      sql`${table.purpose} in ('avatar', 'exercise_photo')`,
+      sql`${table.purpose} in ('avatar', 'exercise_photo', 'post_photo')`,
     ),
     check(
       'media_assets_status_check',

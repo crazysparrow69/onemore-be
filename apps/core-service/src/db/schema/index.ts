@@ -1,5 +1,17 @@
-export { coreSchema, users, UNITS, USER_ROLES } from './users';
-export type { Units, UserRole } from './users';
+export {
+  coreSchema,
+  users,
+  PROFILE_VISIBILITIES,
+  UNITS,
+  USER_ROLES,
+  WORKOUTS_VISIBILITIES,
+} from './users';
+export type {
+  ProfileVisibility,
+  Units,
+  UserRole,
+  WorkoutsVisibility,
+} from './users';
 export {
   EQUIPMENT,
   EXERCISE_CATEGORIES,
@@ -44,3 +56,18 @@ export type { MediaPurpose, MediaStatus } from './media';
 export { mailLocales } from './mail-locales';
 export { accountDeletionCodes } from './account-deletion-codes';
 export { FALLBACK_LOCALE, toLocale } from './locales';
+export {
+  FOLLOW_STATUSES,
+  REPORT_REASONS,
+  REPORT_TARGETS,
+  follows,
+  postCommentLikes,
+  postComments,
+  postLikes,
+  postMedia,
+  posts,
+  reports,
+  userBlocks,
+  workoutMedia,
+} from './social';
+export type { FollowStatus, ReportReason, ReportTarget } from './social';

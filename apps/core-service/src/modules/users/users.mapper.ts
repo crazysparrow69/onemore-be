@@ -16,6 +16,9 @@ export class UsersMapper {
       units: row.units,
       timeZone: row.timeZone,
       avatar: row.avatarKey,
+      bio: row.bio,
+      profileVisibility: row.profileVisibility,
+      workoutsVisibility: row.workoutsVisibility,
       onboardedAt: row.onboardedAt?.toISOString() ?? null,
       createdAt: row.createdAt.toISOString(),
     };

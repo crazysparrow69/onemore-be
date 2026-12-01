@@ -9,7 +9,9 @@ import {
   templates,
   sessionExercises,
   sessionSets,
+  workoutMedia,
   workoutSessions,
+  mediaAssets,
 } from '../../db/schema';
 import {
   bestTranslation,
@@ -18,6 +20,7 @@ import {
   uuidList,
   type PlannedExercise,
 } from '../exercises';
+import { claimPhotos, photoColumns, type PhotoRow } from '../media';
 
 export type NewWorkoutExercise = PlannedExercise<{ completedAt: Date }>;
 
@@ -35,6 +38,9 @@ export type NewWorkout = {
 };
 
 export type SaveResult = 'created' | 'replaced' | 'foreign' | 'stale';
+
+export type SetMediaResult =
+  { removed: string[] } | 'missing' | 'unknown-media';
 
 export type SessionRow = typeof workoutSessions.$inferSelect;
 
@@ -245,14 +251,89 @@ export class WorkoutsRepository {
     return result.rows.map((row) => previousRowSchema.parse(row));
   }
 
-  async remove(userId: string, id: string): Promise<boolean> {
-    const removed = await this.db
-      .delete(workoutSessions)
-      .where(
-        and(eq(workoutSessions.id, id), eq(workoutSessions.ownerId, userId)),
-      )
-      .returning({ id: workoutSessions.id });
-    return removed.length > 0;
+  sessionsByIds(ids: readonly string[]): Promise<SessionRow[]> {
+    if (ids.length === 0) {
+      return Promise.resolve([]);
+    }
+    return this.db
+      .select()
+      .from(workoutSessions)
+      .where(inArray(workoutSessions.id, [...ids]));
+  }
+
+  mediaOf(sessionIds: readonly string[]): Promise<PhotoRow[]> {
+    if (sessionIds.length === 0) {
+      return Promise.resolve([]);
+    }
+    return this.db
+      .select({ parentId: workoutMedia.workoutId, ...photoColumns })
+      .from(workoutMedia)
+      .innerJoin(mediaAssets, eq(mediaAssets.id, workoutMedia.mediaId))
+      .where(inArray(workoutMedia.workoutId, [...sessionIds]))
+      .orderBy(workoutMedia.workoutId, workoutMedia.position);
+  }
+
+  async setMedia(
+    ownerId: string,
+    id: string,
+    mediaIds: readonly string[],
+  ): Promise<SetMediaResult> {
+    return this.db.transaction(async (tx) => {
+      await lockXact(tx, `workout:${id}`);
+      const [owned] = await tx
+        .select({ id: workoutSessions.id })
+        .from(workoutSessions)
+        .where(
+          and(eq(workoutSessions.id, id), eq(workoutSessions.ownerId, ownerId)),
+        )
+        .limit(1);
+      if (!owned) {
+        return 'missing';
+      }
+      if (!(await claimPhotos(tx, ownerId, mediaIds))) {
+        return 'unknown-media';
+      }
+      const previous = await tx
+        .delete(workoutMedia)
+        .where(eq(workoutMedia.workoutId, id))
+        .returning({ mediaId: workoutMedia.mediaId });
+      if (mediaIds.length > 0) {
+        await tx.insert(workoutMedia).values(
+          mediaIds.map((mediaId, position) => ({
+            workoutId: id,
+            mediaId,
+            position,
+          })),
+        );
+      }
+      return {
+        removed: previous
+          .map((row) => row.mediaId)
+          .filter((mediaId) => !mediaIds.includes(mediaId)),
+      };
+    });
+  }
+
+  async remove(
+    userId: string,
+    id: string,
+  ): Promise<{ mediaIds: string[] } | null> {
+    return this.db.transaction(async (tx) => {
+      await lockXact(tx, `workout:${id}`);
+      const media = await tx
+        .select({ mediaId: workoutMedia.mediaId })
+        .from(workoutMedia)
+        .where(eq(workoutMedia.workoutId, id));
+      const removed = await tx
+        .delete(workoutSessions)
+        .where(
+          and(eq(workoutSessions.id, id), eq(workoutSessions.ownerId, userId)),
+        )
+        .returning({ id: workoutSessions.id });
+      return removed.length > 0
+        ? { mediaIds: media.map((row) => row.mediaId) }
+        : null;
+    });
   }
 
   private async ownedTemplateId(

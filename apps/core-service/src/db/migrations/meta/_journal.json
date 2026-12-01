@@ -85,6 +85,20 @@
       "when": 1795964156009,
       "tag": "0011_account_deletion_codes",
       "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1796072003417,
+      "tag": "0012_social",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1796086333369,
+      "tag": "0013_comment_likes",
+      "breakpoints": true
     }
   ]
 }

@@ -4,6 +4,8 @@ export const MAX_NAME_LENGTH = 80;
 
 export const MAX_NOTES_LENGTH = 1000;
 
+export const MAX_CURSOR_LENGTH = 300;
+
 export const CONTROL_CHARACTER = /(?![\t\n\r\f\v])\p{Cc}/u;
 
 export const VERSION_BYTE = 6;

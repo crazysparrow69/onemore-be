@@ -24,6 +24,7 @@ import {
   PreviousSetsQueryDto,
   WorkoutIdParamsDto,
   WorkoutInputDto,
+  WorkoutMediaInputDto,
 } from './workout-input.schema';
 import {
   PreviousSetsResponseDto,
@@ -60,6 +61,22 @@ export class WorkoutsController {
     );
     setUpsertStatus(response, created);
     return workout;
+  }
+
+  @Put(':id/media')
+  @ZodResponse({
+    status: 200,
+    description:
+      'The photos of the workout were replaced, in the given order. Posts keep their own photos',
+    type: WorkoutDetailsDto,
+  })
+  @ApiErrorResponses(400, 401, 404)
+  setMedia(
+    @CurrentUser() user: AuthUser,
+    @Param() params: WorkoutIdParamsDto,
+    @Body() body: WorkoutMediaInputDto,
+  ): Promise<WorkoutDetails> {
+    return this.workouts.setMedia(user, params.id, body.mediaIds);
   }
 
   @Get()

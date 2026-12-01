@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { EXERCISE_TYPES } from '../../db/schema';
 import { dateResponse, instantResponse, pageResponse } from '../../common';
 import { setValuesResponse } from '../exercises';
+import { photoSchema } from '../media';
 
 const summary = z
   .object({
@@ -44,7 +45,11 @@ const base = {
 };
 
 export const workoutDetailsSchema = z
-  .object({ ...base, exercises: z.array(workoutExercise) })
+  .object({
+    ...base,
+    exercises: z.array(workoutExercise),
+    media: z.array(photoSchema),
+  })
   .meta({ id: 'WorkoutDetails' });
 
 export const workoutListItemSchema = z
@@ -65,6 +70,27 @@ export const workoutListResponseSchema = pageResponse(
   workoutListItemSchema,
   'WorkoutListResponse',
 );
+
+const cardExercise = z
+  .object({
+    exerciseId: z.uuid(),
+    name: z.string(),
+    type: z.enum(EXERCISE_TYPES),
+    setCount: z.number().int(),
+    bestSet: z.object(setValuesResponse).meta({ id: 'BestSet' }).nullable(),
+  })
+  .meta({ id: 'WorkoutCardExercise' });
+
+export const workoutCardSchema = z
+  .object({
+    id: z.uuid(),
+    name: z.string(),
+    startedAt: instantResponse,
+    localDate: dateResponse,
+    summary,
+    exercises: z.array(cardExercise),
+  })
+  .meta({ id: 'WorkoutCard' });
 
 const previousSet = z.object(setValuesResponse).meta({ id: 'PreviousSet' });
 
@@ -94,6 +120,7 @@ export class WorkoutListResponseDto extends createZodDto(
   workoutListResponseSchema,
 ) {}
 
+export type WorkoutCard = z.infer<typeof workoutCardSchema>;
 export type WorkoutDetails = z.infer<typeof workoutDetailsSchema>;
 export type WorkoutListItem = z.infer<typeof workoutListItemSchema>;
 export type WorkoutListResponse = z.infer<typeof workoutListResponseSchema>;

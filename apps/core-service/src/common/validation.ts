@@ -1,5 +1,6 @@
 import { createZodDto } from 'nestjs-zod';
 import { z } from 'zod';
+import { limitParam } from './cursor';
 import { MAX_NOTES_LENGTH, CONTROL_CHARACTER } from './common.constants';
 
 export function cleanText({ min, max }: { min?: number; max: number }) {
@@ -16,16 +17,20 @@ export function emptyToNull(value: string | null): string | null {
   return value === null || value.length === 0 ? null : value;
 }
 
-export const optionalNotes = z
-  .string()
-  .trim()
-  .max(MAX_NOTES_LENGTH)
-  .refine((value) => !CONTROL_CHARACTER.test(value), {
-    message: 'must not contain control characters',
-  })
-  .nullable()
-  .default(null)
-  .transform(emptyToNull);
+export function multilineText(max: number) {
+  return z
+    .string()
+    .trim()
+    .max(max)
+    .refine((value) => !CONTROL_CHARACTER.test(value), {
+      message: 'must not contain control characters',
+    })
+    .nullable()
+    .default(null)
+    .transform(emptyToNull);
+}
+
+export const optionalNotes = multilineText(MAX_NOTES_LENGTH);
 
 export const ianaTimeZone = z
   .string()
@@ -59,12 +64,7 @@ export function paginationShape(options: {
 }) {
   return {
     offset: z.coerce.number().int().min(0).default(0),
-    limit: z.coerce
-      .number()
-      .int()
-      .min(1)
-      .max(options.maxLimit)
-      .default(options.defaultLimit),
+    limit: limitParam(options),
   };
 }
 

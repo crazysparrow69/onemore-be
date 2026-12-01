@@ -21,7 +21,15 @@ export type UpsertUser = {
 export type UserPatch = Partial<
   Pick<
     UserRecord,
-    'name' | 'nickname' | 'language' | 'units' | 'timeZone' | 'avatarId'
+    | 'name'
+    | 'nickname'
+    | 'language'
+    | 'units'
+    | 'timeZone'
+    | 'avatarId'
+    | 'bio'
+    | 'profileVisibility'
+    | 'workoutsVisibility'
   >
 >;
 

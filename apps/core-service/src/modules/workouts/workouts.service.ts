@@ -3,12 +3,14 @@ import { appError, toPage } from '../../common';
 import type { AuthUser } from '../auth';
 import { ExercisesService, prepareExercises, violationsOf } from '../exercises';
 import { toLocale } from '../../db/schema';
+import { MediaService, PhotoMapper } from '../media';
 import { UsersService } from '../users';
 import type { WorkoutInput } from './workout-input.schema';
-import { WorkoutMapper } from './workout.mapper';
+import { WorkoutMapper, type Workout } from './workout.mapper';
 import { defaultNameOf, localDateOf, periodViolation } from './workout-rules';
 import type {
   PreviousSetsResponse,
+  WorkoutCard,
   WorkoutDetails,
   WorkoutListResponse,
 } from './workout.response';
@@ -21,6 +23,8 @@ export class WorkoutsService {
     private readonly users: UsersService,
     private readonly exercises: ExercisesService,
     private readonly mapper: WorkoutMapper,
+    private readonly media: MediaService,
+    private readonly photos: PhotoMapper,
   ) {}
 
   async save(
@@ -87,7 +91,76 @@ export class WorkoutsService {
     if (!workout) {
       throw appError('WORKOUT_NOT_FOUND');
     }
-    return this.mapper.toDetails(workout);
+    const media = this.photos.byParent(await this.workouts.mediaOf([id]));
+    return this.mapper.toDetails(workout, media.get(id) ?? []);
+  }
+
+  async setMedia(
+    auth: AuthUser,
+    id: string,
+    mediaIds: readonly string[],
+  ): Promise<WorkoutDetails> {
+    const result = await this.workouts.setMedia(auth.id, id, mediaIds);
+    if (result === 'missing') {
+      throw appError('WORKOUT_NOT_FOUND');
+    }
+    if (result === 'unknown-media') {
+      throw appError('MEDIA_NOT_FOUND');
+    }
+    await this.media.releaseUnused(auth.id, result.removed);
+    return this.get(auth, id);
+  }
+
+  async isOwned(ownerId: string, id: string): Promise<boolean> {
+    return (await this.workouts.findSession(ownerId, id)) !== null;
+  }
+
+  async sharedList(
+    viewerId: string,
+    ownerId: string,
+    offset: number,
+    limit: number,
+  ): Promise<WorkoutListResponse> {
+    const { rows, total } = await this.workouts.listSessions(
+      ownerId,
+      offset,
+      limit,
+    );
+    const workouts = await this.assemble(viewerId, rows);
+    return toPage(
+      workouts.map((workout) =>
+        this.mapper.toListItem(this.visibleTo(viewerId, workout)),
+      ),
+      total,
+      offset,
+    );
+  }
+
+  async sharedDetails(
+    viewerId: string,
+    ownerId: string,
+    id: string,
+  ): Promise<WorkoutDetails> {
+    const session = await this.workouts.findSession(ownerId, id);
+    const [workout] = session ? await this.assemble(viewerId, [session]) : [];
+    if (!workout) {
+      throw appError('WORKOUT_NOT_FOUND');
+    }
+    return this.mapper.toDetails(this.visibleTo(viewerId, workout), []);
+  }
+
+  async cardsOf(
+    viewerId: string,
+    ids: readonly string[],
+  ): Promise<Map<string, WorkoutCard>> {
+    const sessions = await this.workouts.sessionsByIds(ids);
+    const workouts = await this.assemble(viewerId, sessions);
+    return new Map(
+      workouts.map((workout) => [
+        workout.session.id,
+        this.mapper.toCard(workout),
+      ]),
+    );
   }
 
   async list(
@@ -120,12 +193,23 @@ export class WorkoutsService {
   }
 
   async remove(auth: AuthUser, id: string): Promise<void> {
-    if (!(await this.workouts.remove(auth.id, id))) {
+    const removed = await this.workouts.remove(auth.id, id);
+    if (!removed) {
       throw appError('WORKOUT_NOT_FOUND');
     }
+    await this.media.releaseUnused(auth.id, removed.mediaIds);
+  }
+
+  private visibleTo(viewerId: string, workout: Workout): Workout {
+    return workout.session.ownerId === viewerId
+      ? workout
+      : this.mapper.withoutPrivateData(workout);
   }
 
   private async assemble(userId: string, sessions: readonly SessionRow[]) {
+    if (sessions.length === 0) {
+      return [];
+    }
     const locale = await this.users.localeOf(userId);
     const exercises = await this.workouts.exercisesOf(
       sessions.map((session) => session.id),

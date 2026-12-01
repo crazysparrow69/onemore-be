@@ -38,6 +38,35 @@ const CATALOG = {
   ],
   NICKNAME_TAKEN: [HttpStatus.CONFLICT, 'Nickname is already used'],
   EMAIL_TAKEN: [HttpStatus.CONFLICT, 'Email is already used'],
+  NICKNAME_REQUIRED: [
+    HttpStatus.CONFLICT,
+    'Choose a nickname before using social features',
+  ],
+  NICKNAME_PERMANENT: [
+    HttpStatus.BAD_REQUEST,
+    'The nickname cannot be removed',
+  ],
+  PROFILE_PRIVATE: [HttpStatus.FORBIDDEN, 'This profile is private'],
+  FOLLOW_SELF: [HttpStatus.BAD_REQUEST, 'You cannot follow yourself'],
+  FOLLOW_REQUEST_NOT_FOUND: [HttpStatus.NOT_FOUND, 'Follow request not found'],
+  BLOCK_SELF: [HttpStatus.BAD_REQUEST, 'You cannot block yourself'],
+  USER_BLOCKED: [HttpStatus.CONFLICT, 'Unblock the user first'],
+  POST_NOT_FOUND: [HttpStatus.NOT_FOUND, 'Post not found'],
+  POST_EMPTY: [
+    HttpStatus.BAD_REQUEST,
+    'A post needs text, a photo or a workout',
+  ],
+  POST_WORKOUT_NOT_FOUND: [
+    HttpStatus.BAD_REQUEST,
+    'The workout does not exist or is not yours',
+  ],
+  COMMENT_NOT_FOUND: [HttpStatus.NOT_FOUND, 'Comment not found'],
+  REPORT_TARGET_NOT_FOUND: [
+    HttpStatus.NOT_FOUND,
+    'The reported item was not found',
+  ],
+  REPORT_SELF: [HttpStatus.BAD_REQUEST, 'You cannot report your own content'],
+  REPORT_NOT_FOUND: [HttpStatus.NOT_FOUND, 'Report not found'],
   EXERCISE_NOT_FOUND: [HttpStatus.NOT_FOUND, 'Exercise not found'],
   EXERCISE_READ_ONLY: [
     HttpStatus.FORBIDDEN,

@@ -1,4 +1,4 @@
-import type { Locale } from '../../db/schema';
+import type { ExerciseType, Locale } from '../../db/schema';
 
 export const MAX_DURATION_MS = 24 * 60 * 60 * 1000;
 
@@ -21,4 +21,17 @@ export const DEFAULT_NAMES: Readonly<
     evening: 'Вечірнє тренування',
     night: 'Нічне тренування',
   },
+};
+
+export const BEST_SET_KEYS: Readonly<
+  Record<
+    ExerciseType,
+    readonly ('weightKg' | 'reps' | 'durationS' | 'distanceM')[]
+  >
+> = {
+  weight_reps: ['weightKg', 'reps'],
+  bodyweight_reps: ['reps', 'weightKg'],
+  duration: ['durationS'],
+  distance_duration: ['distanceM', 'durationS'],
+  weight_distance: ['weightKg', 'distanceM'],
 };

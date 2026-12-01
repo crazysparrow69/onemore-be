@@ -16,6 +16,7 @@ import {
   MAX_EXERCISES_PER_PLAN,
   MAX_SETS_PER_EXERCISE,
 } from '../exercises';
+import { photoIdsSchema } from '../media';
 
 const name = cleanText({ max: MAX_NAME_LENGTH }).default('');
 
@@ -52,6 +53,14 @@ export class WorkoutInputDto extends createZodDto(workoutInputSchema) {}
 export type WorkoutInput = z.output<typeof workoutInputSchema>;
 
 export class WorkoutIdParamsDto extends createIdParamsDto('WorkoutIdParams') {}
+
+export const workoutMediaInputSchema = z
+  .strictObject({ mediaIds: photoIdsSchema })
+  .meta({ id: 'WorkoutMediaInput' });
+
+export class WorkoutMediaInputDto extends createZodDto(
+  workoutMediaInputSchema,
+) {}
 
 export const listWorkoutsQuerySchema = z
   .object(paginationShape({ defaultLimit: 20, maxLimit: 50 }))

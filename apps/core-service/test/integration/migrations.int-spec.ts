@@ -63,13 +63,13 @@ describe('core schema, role and migrations (real Postgres)', () => {
       runMigrations(coreUrl, migrationsFolder),
     ]);
 
-    expect(await appliedMigrations()).toBe(12);
+    expect(await appliedMigrations()).toBe(14);
   });
 
   it('is idempotent: running again changes nothing', async () => {
     await runMigrations(coreUrl, migrationsFolder);
 
-    expect(await appliedMigrations()).toBe(12);
+    expect(await appliedMigrations()).toBe(14);
   });
 
   it('drops the unused core.accounts table', async () => {
@@ -143,6 +143,7 @@ describe('core schema, role and migrations (real Postgres)', () => {
     );
     expect(result.rows).toEqual([
       { column_name: 'avatar_id', is_nullable: 'YES', column_default: null },
+      { column_name: 'bio', is_nullable: 'YES', column_default: null },
       { column_name: 'created_at', is_nullable: 'NO', column_default: 'now()' },
       { column_name: 'email', is_nullable: 'NO', column_default: null },
       { column_name: 'id', is_nullable: 'NO', column_default: null },
@@ -150,6 +151,11 @@ describe('core schema, role and migrations (real Postgres)', () => {
       { column_name: 'name', is_nullable: 'YES', column_default: null },
       { column_name: 'nickname', is_nullable: 'YES', column_default: null },
       { column_name: 'onboarded_at', is_nullable: 'YES', column_default: null },
+      {
+        column_name: 'profile_visibility',
+        is_nullable: 'NO',
+        column_default: "'public'::text",
+      },
       {
         column_name: 'role',
         is_nullable: 'NO',
@@ -162,6 +168,11 @@ describe('core schema, role and migrations (real Postgres)', () => {
         column_default: "'kg'::text",
       },
       { column_name: 'updated_at', is_nullable: 'NO', column_default: 'now()' },
+      {
+        column_name: 'workouts_visibility',
+        is_nullable: 'NO',
+        column_default: "'followers'::text",
+      },
     ]);
   });
 

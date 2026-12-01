@@ -261,6 +261,7 @@ describe('workouts (real Postgres)', () => {
       expect(result.status).toBe(201);
       expect(result.body).toEqual({
         id: W1,
+        media: [],
         templateId: null,
         name: 'Груди',
         notes: 'Ліве плече тягне',
