@@ -186,6 +186,15 @@ export class PostsRepository {
     return hidden.length > 0;
   }
 
+  async unhide(id: string): Promise<boolean> {
+    const shown = await this.db
+      .update(posts)
+      .set({ hiddenAt: null })
+      .where(eq(posts.id, id))
+      .returning({ id: posts.id });
+    return shown.length > 0;
+  }
+
   private selectFor(viewerId: string) {
     return this.db
       .select({

@@ -45,6 +45,11 @@ export const users = coreSchema.table(
       .unique()
       .references((): AnyPgColumn => mediaAssets.id, { onDelete: 'set null' }),
     onboardedAt: timestamp('onboarded_at', { withTimezone: true }),
+    blockedAt: timestamp('blocked_at', { withTimezone: true, precision: 3 }),
+    blockReason: text('block_reason'),
+    blockedBy: text('blocked_by').references((): AnyPgColumn => users.id, {
+      onDelete: 'set null',
+    }),
     bio: text('bio'),
     profileVisibility: text('profile_visibility')
       .$type<ProfileVisibility>()
@@ -60,6 +65,12 @@ export const users = coreSchema.table(
     check('users_role_check', sql`role in ('user', 'admin')`),
     check('users_units_check', sql`units in ('kg', 'lb')`),
     uniqueIndex('users_nickname_unique').on(table.nickname),
+    index('users_blocked_idx')
+      .on(table.blockedAt)
+      .where(sql`${table.blockedAt} is not null`),
+    index('users_email_search_idx').on(
+      sql`lower(${table.email}) text_pattern_ops`,
+    ),
     index('users_nickname_search_idx').on(
       table.nickname.op('text_pattern_ops'),
     ),

@@ -286,5 +286,60 @@ describe('exercise seed (real Postgres)', () => {
         /run the exercise seed first/,
       );
     });
+    it('never overwrites an exercise that an admin has edited', async () => {
+      await runExerciseSeed(coreUrl, seed);
+      await runTranslationSeed(coreUrl, rows);
+      await core.query(
+        `update core.exercises set equipment = 'band', curated_at = now()
+         where source_id = 'Pushups'`,
+      );
+      await core.query(
+        `update core.exercise_translations set name = 'Admin name', aliases = array['mine']
+         where locale in ('en', 'uk')
+           and exercise_id = (select id from core.exercises where source_id = 'Pushups')`,
+      );
+      const edited = seed.map((exercise) =>
+        exercise.sourceId === 'Pushups'
+          ? { ...exercise, equipment: 'dumbbell' as const, name: 'Seed name' }
+          : exercise,
+      );
+      const changed = buildTranslations(
+        {
+          uk: { ...uk, Pushups: { ...uk.Pushups, aliases: ['seed alias'] } },
+          en,
+        },
+        edited,
+      );
+
+      const summary = await runExerciseSeed(coreUrl, edited);
+      await runTranslationSeed(coreUrl, changed);
+
+      expect(summary.updated).toBe(0);
+      const result = await core.query<{
+        equipment: string;
+        locale: string;
+        name: string;
+        aliases: string[];
+      }>(
+        `select e.equipment, t.locale, t.name, t.aliases
+         from core.exercises e
+         join core.exercise_translations t on t.exercise_id = e.id
+         where e.source_id = 'Pushups' order by t.locale`,
+      );
+      expect(result.rows).toEqual([
+        {
+          equipment: 'band',
+          locale: 'en',
+          name: 'Admin name',
+          aliases: ['mine'],
+        },
+        {
+          equipment: 'band',
+          locale: 'uk',
+          name: 'Admin name',
+          aliases: ['mine'],
+        },
+      ]);
+    });
   });
 });

@@ -34,9 +34,10 @@ export class AccessRepository {
         blockedByMe: sql<boolean>`exists (
           select 1 from core.user_blocks b
           where b.blocker_id = ${viewerId} and b.blocked_id = ${targetId})`,
-        blockedMe: sql<boolean>`exists (
+        blockedMe: sql<boolean>`(exists (
           select 1 from core.user_blocks b
-          where b.blocker_id = ${targetId} and b.blocked_id = ${viewerId})`,
+          where b.blocker_id = ${targetId} and b.blocked_id = ${viewerId})
+          or (${users.id} <> ${viewerId} and ${users.blockedAt} is not null))`,
       })
       .from(users)
       .where(eq(users.id, targetId))

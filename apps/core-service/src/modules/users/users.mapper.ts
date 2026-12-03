@@ -19,6 +19,8 @@ export class UsersMapper {
       bio: row.bio,
       profileVisibility: row.profileVisibility,
       workoutsVisibility: row.workoutsVisibility,
+      blockedAt: row.blockedAt?.toISOString() ?? null,
+      blockReason: row.blockedAt ? row.blockReason : null,
       onboardedAt: row.onboardedAt?.toISOString() ?? null,
       createdAt: row.createdAt.toISOString(),
     };

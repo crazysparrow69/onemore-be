@@ -8,6 +8,7 @@ import { JWKS } from './auth.constants';
 import { JwtVerifierService } from './jwt-verifier.service';
 import { createNeonJwks } from './neon-jwks.factory';
 import { RolesGuard } from './roles.guard';
+import { SocialAccessGuard } from './social-access.guard';
 import { UserJwtGuard } from './user-jwt.guard';
 
 @Module({
@@ -22,8 +23,10 @@ import { UserJwtGuard } from './user-jwt.guard';
     JwtVerifierService,
     UserJwtGuard,
     RolesGuard,
+    SocialAccessGuard,
     { provide: APP_GUARD, useExisting: UserJwtGuard },
     { provide: APP_GUARD, useExisting: RolesGuard },
+    { provide: APP_GUARD, useExisting: SocialAccessGuard },
   ],
   exports: [JWKS],
 })

@@ -63,13 +63,13 @@ describe('core schema, role and migrations (real Postgres)', () => {
       runMigrations(coreUrl, migrationsFolder),
     ]);
 
-    expect(await appliedMigrations()).toBe(14);
+    expect(await appliedMigrations()).toBe(15);
   });
 
   it('is idempotent: running again changes nothing', async () => {
     await runMigrations(coreUrl, migrationsFolder);
 
-    expect(await appliedMigrations()).toBe(14);
+    expect(await appliedMigrations()).toBe(15);
   });
 
   it('drops the unused core.accounts table', async () => {
@@ -144,6 +144,13 @@ describe('core schema, role and migrations (real Postgres)', () => {
     expect(result.rows).toEqual([
       { column_name: 'avatar_id', is_nullable: 'YES', column_default: null },
       { column_name: 'bio', is_nullable: 'YES', column_default: null },
+      {
+        column_name: 'block_reason',
+        is_nullable: 'YES',
+        column_default: null,
+      },
+      { column_name: 'blocked_at', is_nullable: 'YES', column_default: null },
+      { column_name: 'blocked_by', is_nullable: 'YES', column_default: null },
       { column_name: 'created_at', is_nullable: 'NO', column_default: 'now()' },
       { column_name: 'email', is_nullable: 'NO', column_default: null },
       { column_name: 'id', is_nullable: 'NO', column_default: null },

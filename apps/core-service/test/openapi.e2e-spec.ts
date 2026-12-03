@@ -36,10 +36,23 @@ describe('openapi.json', () => {
   it('describes the public routes with the global /api prefix', () => {
     expect(Object.keys(document.paths).sort()).toEqual(
       [
+        '/api/admin/actions',
         '/api/admin/comments/{id}/hide',
+        '/api/admin/comments/{id}/unhide',
+        '/api/admin/exercises',
+        '/api/admin/exercises/{id}',
+        '/api/admin/exercises/{id}/restore',
+        '/api/admin/posts/{id}',
+        '/api/admin/posts/{id}/comments',
         '/api/admin/posts/{id}/hide',
+        '/api/admin/posts/{id}/unhide',
         '/api/admin/reports',
         '/api/admin/reports/{id}/resolve',
+        '/api/admin/stats',
+        '/api/admin/users',
+        '/api/admin/users/{userId}',
+        '/api/admin/users/{userId}/block',
+        '/api/admin/users/{userId}/posts',
         '/api/auth/mail-language',
         '/api/exercise-dictionaries',
         '/api/exercises',

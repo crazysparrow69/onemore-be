@@ -16,10 +16,11 @@ import {
 import type { UserRecord } from '../users/users.repository';
 import { UsersService } from '../users/users.service';
 import { JWKS } from './auth.constants';
-import { CurrentUser, Public, Roles } from './auth.decorators';
+import { CurrentUser, Public, Roles, Social } from './auth.decorators';
 import type { AuthUser } from './auth.types';
 import { JwtVerifierService } from './jwt-verifier.service';
 import { RolesGuard } from './roles.guard';
+import { SocialAccessGuard } from './social-access.guard';
 import { UserJwtGuard } from './user-jwt.guard';
 
 @Controller('probe')
@@ -32,6 +33,12 @@ class ProbeController {
   @Public()
   @Get('public')
   open(): { ok: true } {
+    return { ok: true };
+  }
+
+  @Social()
+  @Get('social')
+  social(): { ok: true } {
     return { ok: true };
   }
 
@@ -55,6 +62,9 @@ function userRow(id: string, role: 'user' | 'admin'): UserRecord {
     avatarId: null,
     avatarKey: null,
     onboardedAt: null,
+    blockedAt: null,
+    blockReason: null,
+    blockedBy: null,
     bio: null,
     profileVisibility: 'public',
     workoutsVisibility: 'followers',
@@ -67,9 +77,13 @@ describe('auth guards', () => {
   let app: NestExpressApplication;
   let jwt: TestJwt;
   const findById = vi.fn<(id: string) => Promise<UserRecord | null>>();
+  const isBlocked = vi.fn<(id: string) => Promise<boolean>>();
 
   beforeAll(async () => {
     jwt = await createTestJwt();
+    isBlocked.mockImplementation((id: string) =>
+      Promise.resolve(id === 'blocked-id'),
+    );
     findById.mockImplementation((id: string) => {
       if (id === 'admin-id') return Promise.resolve(userRow(id, 'admin'));
       if (id === 'user-id') return Promise.resolve(userRow(id, 'user'));
@@ -82,6 +96,7 @@ describe('auth guards', () => {
         JwtVerifierService,
         UserJwtGuard,
         RolesGuard,
+        SocialAccessGuard,
         { provide: JWKS, useValue: jwt.jwks },
         {
           provide: ConfigService,
@@ -94,9 +109,10 @@ describe('auth guards', () => {
             },
           },
         },
-        { provide: UsersService, useValue: { findById } },
+        { provide: UsersService, useValue: { findById, isBlocked } },
         { provide: APP_GUARD, useExisting: UserJwtGuard },
         { provide: APP_GUARD, useExisting: RolesGuard },
+        { provide: APP_GUARD, useExisting: SocialAccessGuard },
         { provide: APP_FILTER, useClass: AllExceptionsFilter },
       ],
     }).compile();
@@ -231,6 +247,30 @@ describe('auth guards', () => {
     });
     const response = await request(app.getHttpServer())
       .get('/probe/admin')
+      .set('Authorization', `Bearer ${token}`);
+    expect(response.status).toBe(200);
+  });
+  it('forbids a social route for a blocked user', async () => {
+    const token = await jwt.sign({ sub: 'blocked-id', email: 'b@example.com' });
+    const response = await request(app.getHttpServer())
+      .get('/probe/social')
+      .set('Authorization', `Bearer ${token}`);
+    expect(response.status).toBe(403);
+    expect(bodyOf(response).code).toBe('ACCOUNT_BLOCKED');
+  });
+
+  it('allows a social route for a user who is not blocked', async () => {
+    const token = await jwt.sign({ sub: 'user-id', email: 'u@example.com' });
+    const response = await request(app.getHttpServer())
+      .get('/probe/social')
+      .set('Authorization', `Bearer ${token}`);
+    expect(response.status).toBe(200);
+  });
+
+  it('keeps a route without the social mark open to a blocked user', async () => {
+    const token = await jwt.sign({ sub: 'blocked-id', email: 'b@example.com' });
+    const response = await request(app.getHttpServer())
+      .get('/probe')
       .set('Authorization', `Bearer ${token}`);
     expect(response.status).toBe(200);
   });

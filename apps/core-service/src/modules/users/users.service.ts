@@ -23,6 +23,10 @@ export class UsersService {
     return this.users.findById(id);
   }
 
+  isBlocked(id: string): Promise<boolean> {
+    return this.users.isBlocked(id);
+  }
+
   async requireProfile(id: string): Promise<UserRecord> {
     const user = await this.users.findById(id);
     if (!user) {

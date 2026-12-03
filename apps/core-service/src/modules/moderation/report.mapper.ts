@@ -13,6 +13,15 @@ export class ReportMapper {
       reporterNickname: row.reporterNickname,
       targetNickname: row.targetNickname,
       targetText: row.targetText,
+      targetAuthorId: row.targetAuthorId,
+      targetPostId: row.targetPostId,
+      targetPhotos: row.targetPhotos,
+      targetExists: row.targetExists,
+      targetHidden: row.targetHidden,
+      sameTargetOpenCount: row.sameTargetOpenCount,
+      resolution: row.resolution,
+      resolvedAt: row.resolvedAt?.toISOString() ?? null,
+      resolvedByNickname: row.resolvedByNickname,
       createdAt: row.createdAt.toISOString(),
     };
   }

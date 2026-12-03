@@ -1,8 +1,11 @@
 import { Injectable } from '@nestjs/common';
 import { appError, encodeCursor, sliceCursorPage } from '../../common';
 import { AccessService } from '../access';
+import { AdminAuditService } from '../admin-audit';
 import { PostsService } from '../posts';
 import { ReactionsService } from '../reactions';
+import type { ReportResolution } from '../../db/schema';
+import { AdminContentService } from './admin-content.service';
 import type {
   ReportInput,
   ReportListQuery,
@@ -19,6 +22,8 @@ export class ModerationService {
     private readonly posts: PostsService,
     private readonly reactions: ReactionsService,
     private readonly mapper: ReportMapper,
+    private readonly audit: AdminAuditService,
+    private readonly content: AdminContentService,
   ) {}
 
   async report(reporterId: string, input: ReportInput): Promise<void> {
@@ -31,7 +36,7 @@ export class ModerationService {
 
   async list(query: ReportListQuery): Promise<ReportPage> {
     const page = sliceCursorPage(
-      await this.reports.listOpen(query.cursor, query.limit + 1),
+      await this.reports.list(query.status, query.cursor, query.limit + 1),
       query.limit,
       (row) => encodeCursor({ at: row.createdAt, id: row.id }),
     );
@@ -41,20 +46,78 @@ export class ModerationService {
     };
   }
 
-  async resolve(adminId: string, id: string): Promise<void> {
-    if (!(await this.reports.resolve(adminId, id))) {
+  async dismiss(adminId: string, id: string): Promise<void> {
+    if (!(await this.reports.dismissWithSiblings(adminId, id))) {
       throw appError('REPORT_NOT_FOUND');
     }
+    await this.audit.record({
+      adminId,
+      action: 'report_dismiss',
+      targetType: 'report',
+      targetId: id,
+    });
   }
 
   async hidePost(adminId: string, id: string): Promise<void> {
+    const label = await this.content.postAuthorLabel(id);
     await this.posts.hide(id);
-    await this.reports.resolveTarget(adminId, 'post', id);
+    await this.reports.resolveTarget(adminId, 'post', id, 'content_hidden');
+    await this.audit.record({
+      adminId,
+      action: 'post_hide',
+      targetType: 'post',
+      targetId: id,
+      targetLabel: label,
+    });
+  }
+
+  async unhidePost(adminId: string, id: string): Promise<void> {
+    const label = await this.content.postAuthorLabel(id);
+    await this.posts.unhide(id);
+    await this.audit.record({
+      adminId,
+      action: 'post_unhide',
+      targetType: 'post',
+      targetId: id,
+      targetLabel: label,
+    });
   }
 
   async hideComment(adminId: string, id: string): Promise<void> {
+    const label = await this.content.commentAuthorLabel(id);
     await this.reactions.hide(id);
-    await this.reports.resolveTarget(adminId, 'comment', id);
+    await this.reports.resolveTarget(adminId, 'comment', id, 'content_hidden');
+    await this.audit.record({
+      adminId,
+      action: 'comment_hide',
+      targetType: 'comment',
+      targetId: id,
+      targetLabel: label,
+    });
+  }
+
+  async unhideComment(adminId: string, id: string): Promise<void> {
+    const label = await this.content.commentAuthorLabel(id);
+    await this.reactions.unhide(id);
+    await this.audit.record({
+      adminId,
+      action: 'comment_unhide',
+      targetType: 'comment',
+      targetId: id,
+      targetLabel: label,
+    });
+  }
+
+  resolveForUser(
+    adminId: string,
+    userId: string,
+    resolution: ReportResolution,
+  ): Promise<void> {
+    return this.reports.resolveForUser(adminId, userId, resolution);
+  }
+
+  closeOrphanedReports(adminId: string): Promise<void> {
+    return this.reports.closeOrphaned(adminId);
   }
 
   private async authorOfTarget(

@@ -12,7 +12,7 @@ import {
 import { ApiBearerAuth, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { ZodResponse } from 'nestjs-zod';
 import { ApiErrorResponses } from '../../common';
-import { CurrentUser, type AuthUser } from '../auth';
+import { CurrentUser, type AuthUser, Social } from '../auth';
 import { UserCardPageDto, type UserCardPage } from '../user-cards';
 import {
   FollowResultDto,
@@ -24,6 +24,7 @@ import { FollowsService } from './follows.service';
 
 @ApiTags('follows')
 @ApiBearerAuth()
+@Social()
 @Controller()
 export class FollowsController {
   constructor(private readonly follows: FollowsService) {}

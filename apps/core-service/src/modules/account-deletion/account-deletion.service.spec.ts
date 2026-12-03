@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { AuthUser } from '../auth/auth.types';
 import { AccountDeletionService } from './account-deletion.service';
+import { AccountEraser } from './account-eraser';
 
 const user: AuthUser = {
   id: 'user-1',
@@ -41,10 +42,12 @@ describe('AccountDeletionService', () => {
     deleteSignIn.mockReset().mockImplementation(record('sign-in'));
     service = new AccountDeletionService(
       { verify, discard } as never,
-      { removeAllOf: removeFiles } as never,
-      { erase } as never,
-      { removeUserData },
-      { deleteUser: deleteSignIn },
+      new AccountEraser(
+        { removeAllOf: removeFiles } as never,
+        { erase } as never,
+        { removeUserData },
+        { deleteUser: deleteSignIn },
+      ),
     );
   });
 

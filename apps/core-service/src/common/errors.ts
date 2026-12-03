@@ -67,6 +67,18 @@ const CATALOG = {
   ],
   REPORT_SELF: [HttpStatus.BAD_REQUEST, 'You cannot report your own content'],
   REPORT_NOT_FOUND: [HttpStatus.NOT_FOUND, 'Report not found'],
+  ACCOUNT_BLOCKED: [
+    HttpStatus.FORBIDDEN,
+    'Social features are blocked for this account',
+  ],
+  ADMIN_SELF_ACTION: [
+    HttpStatus.CONFLICT,
+    'An admin cannot do this to their own account',
+  ],
+  ADMIN_TARGET_IS_ADMIN: [
+    HttpStatus.CONFLICT,
+    'This action is not allowed on another admin',
+  ],
   EXERCISE_NOT_FOUND: [HttpStatus.NOT_FOUND, 'Exercise not found'],
   EXERCISE_READ_ONLY: [
     HttpStatus.FORBIDDEN,

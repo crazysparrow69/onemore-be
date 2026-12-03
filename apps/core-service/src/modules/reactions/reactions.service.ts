@@ -154,6 +154,12 @@ export class ReactionsService {
     }
   }
 
+  async unhide(id: string): Promise<void> {
+    if (!(await this.comments.unhide(id))) {
+      throw appError('COMMENT_NOT_FOUND');
+    }
+  }
+
   private async requireCommentOf(
     viewerId: string,
     postId: string,

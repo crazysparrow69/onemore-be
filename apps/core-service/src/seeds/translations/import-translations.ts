@@ -99,7 +99,10 @@ async function upsertFull(
       },
       setWhere: sql`(${exerciseTranslations.name}, ${exerciseTranslations.instructions}, ${exerciseTranslations.aliases})
         is distinct from
-        (excluded.name, excluded.instructions, excluded.aliases)`,
+        (excluded.name, excluded.instructions, excluded.aliases)
+        and not exists (
+          select 1 from core.exercises x
+          where x.id = ${exerciseTranslations.exerciseId} and x.curated_at is not null)`,
     })
     .returning({
       exerciseId: exerciseTranslations.exerciseId,
@@ -120,6 +123,9 @@ async function updateAliases(
           where exercise_id = ${row.exerciseId}::uuid
             and locale = ${row.locale}
             and aliases is distinct from ${textArray(row.aliases)}
+            and not exists (
+              select 1 from core.exercises x
+              where x.id = exercise_id and x.curated_at is not null)
           returning exercise_id, locale`,
     );
     if (updated.rowCount === 0) {

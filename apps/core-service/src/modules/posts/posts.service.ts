@@ -140,6 +140,12 @@ export class PostsService {
     }
   }
 
+  async unhide(id: string): Promise<void> {
+    if (!(await this.posts.unhide(id))) {
+      throw appError('POST_NOT_FOUND');
+    }
+  }
+
   private async page(
     viewerId: string,
     limit: number,

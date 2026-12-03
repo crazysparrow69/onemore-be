@@ -21,6 +21,8 @@ import { ProfilesModule } from './modules/profiles';
 import { PostsModule } from './modules/posts';
 import { ReactionsModule } from './modules/reactions';
 import { ModerationModule } from './modules/moderation';
+import { AdminAuditModule } from './modules/admin-audit';
+import { AdminUsersModule } from './modules/admin-users';
 
 @Module({
   imports: [
@@ -49,6 +51,8 @@ import { ModerationModule } from './modules/moderation';
     PostsModule,
     ReactionsModule,
     ModerationModule,
+    AdminAuditModule,
+    AdminUsersModule,
     MediaModule,
     AuthModule,
     AuthMailModule,

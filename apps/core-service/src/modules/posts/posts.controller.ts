@@ -18,7 +18,7 @@ import {
   ApiUpsertResponse,
   setUpsertStatus,
 } from '../../common';
-import { CurrentUser, type AuthUser } from '../auth';
+import { CurrentUser, type AuthUser, Social } from '../auth';
 import { UserIdParamsDto } from '../follows';
 import { WorkoutDetailsDto, type WorkoutDetails } from '../workouts';
 import {
@@ -36,6 +36,7 @@ import { PostsService } from './posts.service';
 
 @ApiTags('posts')
 @ApiBearerAuth()
+@Social()
 @Controller()
 export class PostsController {
   constructor(private readonly posts: PostsService) {}

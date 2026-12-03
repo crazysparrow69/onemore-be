@@ -25,6 +25,53 @@ function hasDuplicates(values: readonly string[]): boolean {
   return new Set(values).size !== values.length;
 }
 
+type MuscleFields = {
+  primaryMuscles: readonly string[];
+  secondaryMuscles: readonly string[];
+};
+
+export function checkMuscles(
+  value: MuscleFields,
+  context: z.RefinementCtx,
+): void {
+  if (hasDuplicates(value.primaryMuscles)) {
+    context.addIssue({
+      code: 'custom',
+      path: ['primaryMuscles'],
+      message: 'must not repeat a muscle',
+    });
+  }
+  if (hasDuplicates(value.secondaryMuscles)) {
+    context.addIssue({
+      code: 'custom',
+      path: ['secondaryMuscles'],
+      message: 'must not repeat a muscle',
+    });
+  }
+  const hasGroup = value.primaryMuscles.some((muscle) =>
+    (PRIMARY_ONLY_GROUPS as readonly string[]).includes(muscle),
+  );
+  if (hasGroup && value.primaryMuscles.length > 1) {
+    context.addIssue({
+      code: 'custom',
+      path: ['primaryMuscles'],
+      message:
+        'full_body, cardio and other cannot be combined with other muscles',
+    });
+  }
+  if (
+    value.secondaryMuscles.some((muscle) =>
+      value.primaryMuscles.includes(muscle),
+    )
+  ) {
+    context.addIssue({
+      code: 'custom',
+      path: ['secondaryMuscles'],
+      message: 'must not include a primary muscle',
+    });
+  }
+}
+
 export const exerciseInputSchema = z
   .strictObject({
     name,
@@ -38,44 +85,7 @@ export const exerciseInputSchema = z
     instructions: instructions.default([]),
     photoId: z.uuid().nullable().default(null),
   })
-  .superRefine((value, context) => {
-    if (hasDuplicates(value.primaryMuscles)) {
-      context.addIssue({
-        code: 'custom',
-        path: ['primaryMuscles'],
-        message: 'must not repeat a muscle',
-      });
-    }
-    if (hasDuplicates(value.secondaryMuscles)) {
-      context.addIssue({
-        code: 'custom',
-        path: ['secondaryMuscles'],
-        message: 'must not repeat a muscle',
-      });
-    }
-    const hasGroup = value.primaryMuscles.some((muscle) =>
-      (PRIMARY_ONLY_GROUPS as readonly string[]).includes(muscle),
-    );
-    if (hasGroup && value.primaryMuscles.length > 1) {
-      context.addIssue({
-        code: 'custom',
-        path: ['primaryMuscles'],
-        message:
-          'full_body, cardio and other cannot be combined with other muscles',
-      });
-    }
-    if (
-      value.secondaryMuscles.some((muscle) =>
-        (value.primaryMuscles as readonly string[]).includes(muscle),
-      )
-    ) {
-      context.addIssue({
-        code: 'custom',
-        path: ['secondaryMuscles'],
-        message: 'must not include a primary muscle',
-      });
-    }
-  })
+  .superRefine(checkMuscles)
   .meta({ id: 'ExerciseInput' });
 
 export class ExerciseInputDto extends createZodDto(exerciseInputSchema) {}

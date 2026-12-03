@@ -59,6 +59,7 @@ export { FALLBACK_LOCALE, toLocale } from './locales';
 export {
   FOLLOW_STATUSES,
   REPORT_REASONS,
+  REPORT_RESOLUTIONS,
   REPORT_TARGETS,
   follows,
   postCommentLikes,
@@ -70,4 +71,11 @@ export {
   userBlocks,
   workoutMedia,
 } from './social';
-export type { FollowStatus, ReportReason, ReportTarget } from './social';
+export type {
+  FollowStatus,
+  ReportReason,
+  ReportResolution,
+  ReportTarget,
+} from './social';
+export { ADMIN_ACTIONS, ADMIN_TARGETS, adminActions } from './admin';
+export type { AdminAction, AdminTarget } from './admin';

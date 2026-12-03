@@ -28,6 +28,14 @@ export const REPORT_REASONS = [
 ] as const;
 export type ReportReason = (typeof REPORT_REASONS)[number];
 
+export const REPORT_RESOLUTIONS = [
+  'dismissed',
+  'content_hidden',
+  'user_blocked',
+  'user_deleted',
+] as const;
+export type ReportResolution = (typeof REPORT_RESOLUTIONS)[number];
+
 const instantMs = (name: string) =>
   timestamp(name, { withTimezone: true, precision: 3 });
 
@@ -199,6 +207,7 @@ export const reports = coreSchema.table(
     reason: text('reason').$type<ReportReason>().notNull(),
     createdAt: createdAt(),
     resolvedAt: instantMs('resolved_at'),
+    resolution: text('resolution').$type<ReportResolution>(),
     resolvedBy: text('resolved_by').references(() => users.id, {
       onDelete: 'set null',
     }),
@@ -208,6 +217,11 @@ export const reports = coreSchema.table(
       table.reporterId,
       table.targetType,
       table.targetId,
+    ),
+    index('reports_target_idx').on(table.targetType, table.targetId),
+    check(
+      'reports_resolution_check',
+      sql`resolution in ('dismissed', 'content_hidden', 'user_blocked', 'user_deleted')`,
     ),
     index('reports_open_idx')
       .on(table.createdAt, table.id)

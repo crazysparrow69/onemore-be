@@ -50,6 +50,15 @@ export class UsersRepository {
     return row ?? null;
   }
 
+  async isBlocked(id: string): Promise<boolean> {
+    const [row] = await this.db
+      .select({ blockedAt: users.blockedAt })
+      .from(users)
+      .where(eq(users.id, id))
+      .limit(1);
+    return row?.blockedAt != null;
+  }
+
   async upsert(input: UpsertUser): Promise<UserRecord> {
     const { id, email, name, language, timeZone, units } = input;
     try {

@@ -143,6 +143,7 @@ export const exercises = coreSchema.table(
       .unique()
       .references(() => mediaAssets.id, { onDelete: 'set null' }),
     archivedAt: timestamp('archived_at', { withTimezone: true }),
+    curatedAt: timestamp('curated_at', { withTimezone: true }),
     ...timestamps,
   },
   (table) => [

@@ -10,6 +10,7 @@ import {
   type ServiceTokenProvider,
 } from '../service-auth';
 import { AccountDeletionController } from './account-deletion.controller';
+import { AccountEraser } from './account-eraser';
 import { AccountDeletionService } from './account-deletion.service';
 import { AccountErasureRepository } from './account-erasure.repository';
 import { DeletionCodeService } from './deletion-code.service';
@@ -24,6 +25,7 @@ import { NUTRITION_DATA, type NutritionData } from './gateways/nutrition-data';
   controllers: [AccountDeletionController],
   providers: [
     AccountDeletionService,
+    AccountEraser,
     AccountErasureRepository,
     DeletionCodeService,
     DeletionCodesRepository,
@@ -50,5 +52,6 @@ import { NUTRITION_DATA, type NutritionData } from './gateways/nutrition-data';
         }),
     },
   ],
+  exports: [AccountEraser],
 })
 export class AccountDeletionModule {}

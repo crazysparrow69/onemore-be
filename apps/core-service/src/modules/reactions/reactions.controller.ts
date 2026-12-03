@@ -18,7 +18,7 @@ import {
   ApiUpsertResponse,
   setUpsertStatus,
 } from '../../common';
-import { CurrentUser, type AuthUser } from '../auth';
+import { CurrentUser, type AuthUser, Social } from '../auth';
 import { UserListQueryDto } from '../follows';
 import { PostIdParamsDto, type Comment } from '../posts';
 import { UserCardPageDto, type UserCardPage } from '../user-cards';
@@ -36,6 +36,7 @@ import { ReactionsService } from './reactions.service';
 
 @ApiTags('reactions')
 @ApiBearerAuth()
+@Social()
 @Controller('posts/:id')
 export class ReactionsController {
   constructor(private readonly reactions: ReactionsService) {}

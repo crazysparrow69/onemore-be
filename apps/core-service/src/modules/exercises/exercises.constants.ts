@@ -47,3 +47,17 @@ export const MAX_INSTRUCTION_STEPS = 20;
 export const MAX_STEP_LENGTH = 500;
 
 export const UNDETERMINED_COLLATION = 'und-x-icu';
+
+export const MAX_ALIASES = 10;
+
+export const MAX_ALIAS_LENGTH = 80;
+
+export const CATALOG_DEFAULT_LIMIT = 30;
+
+export const CATALOG_MAX_LIMIT = 100;
+
+export const CATALOG_STATUSES = ['active', 'archived'] as const;
+
+export const CATALOG_SEARCH_MAX_LENGTH = 80;
+
+export const LIKE_WILDCARD = /[\\%_]/g;

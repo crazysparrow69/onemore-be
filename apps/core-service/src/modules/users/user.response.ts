@@ -23,6 +23,12 @@ export const userResponseSchema = z
     bio: z.string().nullable(),
     profileVisibility: z.enum(PROFILE_VISIBILITIES),
     workoutsVisibility: z.enum(WORKOUTS_VISIBILITIES),
+    blockedAt: z.string().nullable().meta({
+      format: 'date-time',
+      description:
+        'When an admin blocked the social features; null when not blocked',
+    }),
+    blockReason: z.string().nullable(),
     onboardedAt: z.string().nullable().meta({
       format: 'date-time',
       description: 'When the user finished onboarding; null until then',

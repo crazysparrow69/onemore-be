@@ -2,7 +2,7 @@ import { Controller, Get, Param, Query } from '@nestjs/common';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { ZodResponse } from 'nestjs-zod';
 import { ApiErrorResponses } from '../../common';
-import { CurrentUser, type AuthUser } from '../auth';
+import { CurrentUser, type AuthUser, Social } from '../auth';
 import { UserIdParamsDto } from '../follows';
 import { UserCardPageDto, type UserCardPage } from '../user-cards';
 import {
@@ -22,6 +22,7 @@ import { ProfilesService } from './profiles.service';
 
 @ApiTags('profiles')
 @ApiBearerAuth()
+@Social()
 @Controller('users')
 export class ProfilesController {
   constructor(private readonly profiles: ProfilesService) {}

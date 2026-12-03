@@ -72,6 +72,15 @@ export class CommentsRepository {
     await this.db.delete(postComments).where(eq(postComments.id, id));
   }
 
+  async unhide(id: string): Promise<boolean> {
+    const shown = await this.db
+      .update(postComments)
+      .set({ hiddenAt: null })
+      .where(eq(postComments.id, id))
+      .returning({ id: postComments.id });
+    return shown.length > 0;
+  }
+
   async hide(id: string): Promise<boolean> {
     const hidden = await this.db
       .update(postComments)

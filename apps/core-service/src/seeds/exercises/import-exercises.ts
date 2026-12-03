@@ -100,7 +100,8 @@ async function upsertExercises(
       },
       setWhere: sql`(${exercises.type}, ${exercises.primaryMuscles}, ${exercises.secondaryMuscles}, ${exercises.equipment}, ${exercises.category}, ${exercises.force}, ${exercises.mechanic}, ${exercises.level}, ${exercises.imageKeys})
         is distinct from
-        (excluded.type, excluded.primary_muscles, excluded.secondary_muscles, excluded.equipment, excluded.category, excluded.force, excluded.mechanic, excluded.level, excluded.image_keys)`,
+        (excluded.type, excluded.primary_muscles, excluded.secondary_muscles, excluded.equipment, excluded.category, excluded.force, excluded.mechanic, excluded.level, excluded.image_keys)
+        and ${exercises.curatedAt} is null`,
     })
     .returning({
       id: exercises.id,
@@ -130,7 +131,10 @@ async function upsertTranslations(
       },
       setWhere: sql`(${exerciseTranslations.name}, ${exerciseTranslations.instructions})
         is distinct from
-        (excluded.name, excluded.instructions)`,
+        (excluded.name, excluded.instructions)
+        and not exists (
+          select 1 from core.exercises x
+          where x.id = ${exerciseTranslations.exerciseId} and x.curated_at is not null)`,
     })
     .returning({ exerciseId: exerciseTranslations.exerciseId });
   return rows.map((row) => row.exerciseId);
