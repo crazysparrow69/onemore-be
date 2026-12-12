@@ -15,6 +15,13 @@
       "when": 1795813055692,
       "tag": "0001_body_macro_preferences",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797111287825,
+      "tag": "0002_food_base_values",
+      "breakpoints": true
     }
   ]
 }

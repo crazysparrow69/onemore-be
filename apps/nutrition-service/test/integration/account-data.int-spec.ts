@@ -68,17 +68,23 @@ describe('removing the data of a user (real Postgres)', () => {
     await caller
       .put(`/api/weight/${TODAY}`, { weightKg: 80, today: TODAY })
       .expect(201);
+    const foodId = uuidV7();
     await caller
-      .put(`/api/nutrition/entries/${uuidV7()}`, {
-        localDate: TODAY,
-        meal: 'breakfast',
+      .put(`/api/nutrition/foods/${foodId}`, {
         name: 'Oatmeal',
-        amount: 150,
         unit: 'g',
         caloriesKcal: 350,
         proteinG: 12,
         fatG: 7,
         carbsG: 60,
+      })
+      .expect(201);
+    await caller
+      .put(`/api/nutrition/entries/${uuidV7()}`, {
+        localDate: TODAY,
+        meal: 'breakfast',
+        foodId,
+        amount: 150,
       })
       .expect(201);
   }

@@ -18,7 +18,7 @@ Read when touching schema, migrations, repositories, Drizzle, local Postgres, se
 
 ## Tables (MVP)
 - **core:** `users` (id = Neon `sub`, unique email, role `user|admin` default `user`, language, time zone). `accounts` from migration `0000` is unused and is dropped in a later contract migration, not in the same change that created `users`. · `training_profiles` · `exercises` (owner_id, visibility private|link|public, type, primary/secondary muscles, `source`+`source_id` for idempotent import, `archived_at`) · `exercise_translations` · `templates`, `template_exercises` · `schedule_rules`, `planned_workouts` · `workout_sessions`, `session_exercises`, `sets`.
-- **nutrition:** `body_profiles` · `goals`, `target_snapshots` (`effective_from`) · `weight_entries` · `food_entries` · `user_foods` (autosuggest history, `pg_trgm` index).
+- **nutrition:** `body_profiles` · `goals`, `target_snapshots` (`effective_from`) · `weight_entries` · `food_entries` · `user_foods` (the user's foods per base unit, note, `recent_amounts`/`usual_amount` recounted on every entry write).
 - **ai (v0.2):** `ai_jobs`, `ai_reviews`, `ai_usage`. Do not create yet.
 
 ## Modeling decisions (already fixed)

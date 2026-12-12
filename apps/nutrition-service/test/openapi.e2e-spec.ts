@@ -44,8 +44,8 @@ describe('openapi.json', () => {
       '/api/nutrition/days',
       '/api/nutrition/days/{date}',
       '/api/nutrition/entries/{id}',
-      '/api/nutrition/suggestions',
-      '/api/nutrition/suggestions/{id}',
+      '/api/nutrition/foods',
+      '/api/nutrition/foods/{id}',
       '/api/nutrition/target',
       '/api/nutrition/target/auto',
       '/api/nutrition/target/manual',
@@ -112,7 +112,7 @@ describe('openapi.json', () => {
     );
   });
 
-  it('documents the diary, the calendar and the suggestions', () => {
+  it('documents the diary, the calendar and the foods', () => {
     const entry = document.paths['/api/nutrition/entries/{id}'];
 
     expect(statuses(entry?.put)).toEqual([
@@ -132,12 +132,22 @@ describe('openapi.json', () => {
     expect(statuses(document.paths['/api/nutrition/days/{date}']?.get)).toEqual(
       ['200', '400', '401'],
     );
-    expect(statuses(document.paths['/api/nutrition/suggestions']?.get)).toEqual(
-      ['200', '400', '401'],
-    );
-    expect(
-      statuses(document.paths['/api/nutrition/suggestions/{id}']?.delete),
-    ).toEqual(['204', '400', '401', '404']);
+    expect(statuses(document.paths['/api/nutrition/foods']?.get)).toEqual([
+      '200',
+      '400',
+      '401',
+    ]);
+    const food = document.paths['/api/nutrition/foods/{id}'];
+    expect(statuses(food?.get)).toEqual(['200', '400', '401', '404']);
+    expect(statuses(food?.put)).toEqual([
+      '200',
+      '201',
+      '400',
+      '401',
+      '404',
+      '409',
+    ]);
+    expect(statuses(food?.delete)).toEqual(['204', '400', '401', '404']);
   });
 
   it('names the request bodies', () => {
@@ -161,6 +171,9 @@ describe('openapi.json', () => {
     );
     expect(refOf(document.paths['/api/nutrition/entries/{id}']?.put)).toBe(
       '#/components/schemas/FoodEntryInput',
+    );
+    expect(refOf(document.paths['/api/nutrition/foods/{id}']?.put)).toBe(
+      '#/components/schemas/FoodInput',
     );
   });
 });

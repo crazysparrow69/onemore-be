@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { requireRecordableDate, appError } from '../../common';
-import { lockXact, PG_UNIQUE_VIOLATION, pgErrorOf, UnitOfWork } from '../../db';
-import { FoodSuggestionsService } from '../food-suggestions';
+import { lockXact, UnitOfWork, type Transaction } from '../../db';
+import { FoodsService, type Nutrients } from '../foods';
 import { TargetsService } from '../targets';
 import { remainingOf, sumTotals } from './day-totals';
 import {
@@ -14,13 +14,14 @@ import {
   type DaysResponse,
   type FoodEntryResponse,
 } from './food-entry.response';
-import { FoodLogRepository } from './food-log.repository';
+import { FoodLogRepository, type EntryRow } from './food-log.repository';
+import { scaleEntry, totalsFor, withinLimits } from './portion-totals';
 
 @Injectable()
 export class FoodLogService {
   constructor(
     private readonly foodLog: FoodLogRepository,
-    private readonly suggestions: FoodSuggestionsService,
+    private readonly foods: FoodsService,
     private readonly targets: TargetsService,
     private readonly unitOfWork: UnitOfWork,
   ) {}
@@ -31,48 +32,96 @@ export class FoodLogService {
     input: FoodEntryInput,
   ): Promise<{ created: boolean; entry: FoodEntryResponse }> {
     requireRecordableDate(input.localDate);
-    try {
-      return await this.unitOfWork.run(async (tx) => {
-        await lockXact(tx, `food:${userId}`);
-        const existing = await this.foodLog.findById(tx, id);
-        if (existing && existing.userId !== userId) {
-          throw appError('FOOD_ENTRY_NOT_FOUND');
-        }
-        const others = await this.foodLog.countOnDate(
-          tx,
-          userId,
-          input.localDate,
-          id,
-        );
-        if (others >= MAX_ENTRIES_PER_DAY) {
-          throw appError('FOOD_ENTRY_LIMIT_REACHED');
-        }
-        const { localDate, source, ...food } = input;
-        const userFoodId = await this.suggestions.record(
-          tx,
-          userId,
-          food,
-          existing === null,
-        );
-        const row = await this.foodLog.upsert(tx, userId, id, {
-          ...food,
-          localDate,
-          source,
-          userFoodId,
-        });
-        return { created: existing === null, entry: toFoodEntryResponse(row) };
-      });
-    } catch (error) {
-      if (pgErrorOf(error)?.code === PG_UNIQUE_VIOLATION) {
-        throw appError('CONFLICT');
+    return this.unitOfWork.run(async (tx) => {
+      await lockXact(tx, `food:${userId}`);
+      const existing = await this.foodLog.findById(tx, id);
+      if (existing && existing.userId !== userId) {
+        throw appError('FOOD_ENTRY_NOT_FOUND');
       }
-      throw error;
-    }
+      const others = await this.foodLog.countOnDate(
+        tx,
+        userId,
+        input.localDate,
+        id,
+      );
+      if (others >= MAX_ENTRIES_PER_DAY) {
+        throw appError('FOOD_ENTRY_LIMIT_REACHED');
+      }
+      const values = existing
+        ? this.valuesOfExisting(existing, input)
+        : await this.valuesOfNew(tx, userId, input);
+      const row = await this.foodLog.upsert(tx, userId, id, values);
+      if (existing === null && row.userFoodId !== null) {
+        await this.foods.recordUse(tx, row.userFoodId);
+      }
+      if (row.userFoodId !== null) {
+        await this.foods.recount(tx, row.userFoodId);
+      }
+      return { created: existing === null, entry: toFoodEntryResponse(row) };
+    });
   }
 
   async remove(userId: string, id: string): Promise<void> {
-    if (!(await this.foodLog.remove(this.unitOfWork.reader, userId, id))) {
-      throw appError('FOOD_ENTRY_NOT_FOUND');
+    await this.unitOfWork.run(async (tx) => {
+      await lockXact(tx, `food:${userId}`);
+      const removed = await this.foodLog.remove(tx, userId, id);
+      if (!removed) {
+        throw appError('FOOD_ENTRY_NOT_FOUND');
+      }
+      if (removed.userFoodId !== null) {
+        await this.foods.recount(tx, removed.userFoodId);
+      }
+    });
+  }
+
+  private valuesOfExisting(existing: EntryRow, input: FoodEntryInput) {
+    const totals = scaleEntry(existing, input.amount);
+    this.requireWithinLimits(totals);
+    return {
+      localDate: input.localDate,
+      meal: input.meal,
+      name: existing.name,
+      unit: existing.unit,
+      userFoodId: existing.userFoodId,
+      amount: input.amount,
+      ...totals,
+    };
+  }
+
+  private async valuesOfNew(
+    tx: Transaction,
+    userId: string,
+    input: FoodEntryInput,
+  ) {
+    if (input.foodId === undefined) {
+      throw appError('FOOD_NOT_FOUND');
+    }
+    const food = await this.foods.requireOwned(tx, userId, input.foodId);
+    const totals = totalsFor(
+      {
+        caloriesKcal: food.baseCaloriesKcal,
+        proteinG: food.baseProteinG,
+        fatG: food.baseFatG,
+        carbsG: food.baseCarbsG,
+      },
+      input.amount,
+      food.unit,
+    );
+    this.requireWithinLimits(totals);
+    return {
+      localDate: input.localDate,
+      meal: input.meal,
+      name: food.name,
+      unit: food.unit,
+      userFoodId: food.id,
+      amount: input.amount,
+      ...totals,
+    };
+  }
+
+  private requireWithinLimits(totals: Nutrients): void {
+    if (!withinLimits(totals)) {
+      throw appError('FOOD_PORTION_TOO_LARGE');
     }
   }
 

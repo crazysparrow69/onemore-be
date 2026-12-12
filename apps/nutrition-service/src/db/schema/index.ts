@@ -16,11 +16,9 @@ export {
 } from './target-snapshots';
 export {
   AMOUNT_UNITS,
-  ENTRY_SOURCES,
   MEALS,
   foodEntries,
   userFoods,
   type AmountUnit,
-  type EntrySource,
   type Meal,
 } from './food';

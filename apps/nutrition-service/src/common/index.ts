@@ -10,5 +10,6 @@ export {
   cleanText,
   createIdParamsDto,
   localDate,
+  multilineText,
   optionalText,
 } from './validation';

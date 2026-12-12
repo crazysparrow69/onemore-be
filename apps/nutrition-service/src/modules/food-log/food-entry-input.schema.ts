@@ -1,53 +1,26 @@
 import { createZodDto } from 'nestjs-zod';
 import { z } from 'zod';
-import {
-  daysBetween,
-  cleanText,
-  createIdParamsDto,
-  localDate,
-} from '../../common';
-import { AMOUNT_UNITS, ENTRY_SOURCES, MEALS } from '../../db/schema';
+import { daysBetween, createIdParamsDto, localDate } from '../../common';
+import { MEALS } from '../../db/schema';
+import { MAX_AMOUNT, MIN_AMOUNT } from '../foods';
 
 export const MAX_ENTRIES_PER_DAY = 100;
 export const MAX_DAYS_IN_RANGE = 62;
 
 const tenth = (value: number) => Math.round(value * 10) / 10;
 
-const macro = z
-  .number()
-  .min(0)
-  .max(1000)
-  .transform(tenth)
-  .nullable()
-  .default(null);
-
 export const foodEntryInputSchema = z
   .strictObject({
     localDate,
     meal: z.enum(MEALS),
-    name: cleanText({ min: 1, max: 200 }),
-    amount: z
-      .number()
-      .positive()
-      .max(99999)
-      .transform(tenth)
-      .nullable()
-      .default(null),
-    unit: z.enum(AMOUNT_UNITS).nullable().default(null),
-    caloriesKcal: z.number().int().min(0).max(10000),
-    proteinG: macro,
-    fatG: macro,
-    carbsG: macro,
-    source: z.enum(ENTRY_SOURCES).default('manual'),
-  })
-  .superRefine((input, context) => {
-    if ((input.amount === null) !== (input.unit === null)) {
-      context.addIssue({
-        code: 'custom',
-        path: [input.amount === null ? 'amount' : 'unit'],
-        message: 'amount and unit are given together or not at all',
-      });
-    }
+    foodId: z.uuid().optional().meta({
+      description:
+        'The food to eat, required for a new entry. For an entry that already exists it is ignored: the entry keeps its own food and values, so it can be edited after its food was deleted',
+    }),
+    amount: z.number().min(MIN_AMOUNT).max(MAX_AMOUNT).transform(tenth).meta({
+      description:
+        'How much was eaten, in the unit of the food. The service computes calories and macros',
+    }),
   })
   .meta({ id: 'FoodEntryInput' });
 

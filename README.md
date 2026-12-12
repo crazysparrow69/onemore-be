@@ -137,7 +137,7 @@ Schema `nutrition`, role `nutrition_svc`, same Neon database as core. It has no 
 - `/api/weight`: one weight entry per date; the latest one drives the norm
 - `/api/nutrition/target`: daily norm. `PUT /target/auto` recalculates (Mifflin-St Jeor, rounded to 10 kcal), `PUT /target/manual` sets calories and optional macros by hand. A new norm applies from the given day; earlier days keep theirs
 - `/api/nutrition/days`, `/api/nutrition/entries/:id`: food diary with the remainder for the day (macros are optional and independent)
-- `/api/nutrition/suggestions`: autosuggest from the user's own earlier entries
+- `/api/nutrition/foods`: the user's own foods (values per 100 g / 100 ml / 1 pcs / 1 serving, note, usual portion); `PUT /api/nutrition/entries/{id}` takes a food and an amount and the service computes the totals
 
 Local database: the init script `infra/local/postgres-init/02-nutrition.sh` runs only on an empty volume. On an existing volume run `docker compose down -v && docker compose up -d db`, or apply `infra/db/nutrition.sql` by hand. Then `pnpm migrate:nutrition`.
 

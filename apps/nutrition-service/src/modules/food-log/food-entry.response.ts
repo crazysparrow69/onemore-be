@@ -1,7 +1,7 @@
 import { createZodDto } from 'nestjs-zod';
 import { z } from 'zod';
 import { dateResponse, instantResponse } from '../../common';
-import { AMOUNT_UNITS, ENTRY_SOURCES, MEALS } from '../../db/schema';
+import { AMOUNT_UNITS, MEALS } from '../../db/schema';
 import { dailyTargetSchema } from '../targets';
 import type { EntryRow } from './food-log.repository';
 
@@ -11,13 +11,13 @@ export const foodEntryResponseSchema = z
     localDate: dateResponse,
     meal: z.enum(MEALS),
     name: z.string(),
-    amount: z.number().nullable(),
-    unit: z.enum(AMOUNT_UNITS).nullable(),
+    foodId: z.uuid().nullable(),
+    amount: z.number(),
+    unit: z.enum(AMOUNT_UNITS),
     caloriesKcal: z.number().int(),
     proteinG: z.number().nullable(),
     fatG: z.number().nullable(),
     carbsG: z.number().nullable(),
-    source: z.enum(ENTRY_SOURCES),
     createdAt: instantResponse,
   })
   .meta({ id: 'FoodEntry' });
@@ -73,13 +73,13 @@ export function toFoodEntryResponse(row: EntryRow): FoodEntryResponse {
     localDate: row.localDate,
     meal: row.meal,
     name: row.name,
+    foodId: row.userFoodId,
     amount: row.amount,
     unit: row.unit,
     caloriesKcal: row.caloriesKcal,
     proteinG: row.proteinG,
     fatG: row.fatG,
     carbsG: row.carbsG,
-    source: row.source,
     createdAt: row.createdAt.toISOString(),
   };
 }

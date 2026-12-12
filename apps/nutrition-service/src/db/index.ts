@@ -1,6 +1,6 @@
 export { DatabaseHealthService } from './database-health.service';
 export { DatabaseModule } from './database.module';
-export type { Executor } from './executor';
+export type { Executor, Transaction } from './executor';
 export { lockXact } from './locks';
 export { runMigrations } from './migrator';
 export { PG_UNIQUE_VIOLATION, pgErrorOf } from './pg-error';

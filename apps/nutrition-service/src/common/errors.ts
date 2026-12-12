@@ -23,7 +23,15 @@ const CATALOG = {
     HttpStatus.CONFLICT,
     'Too many food entries for one day',
   ],
-  SUGGESTION_NOT_FOUND: [HttpStatus.NOT_FOUND, 'Suggestion not found'],
+  FOOD_NOT_FOUND: [HttpStatus.NOT_FOUND, 'Food not found'],
+  FOOD_NAME_TAKEN: [
+    HttpStatus.CONFLICT,
+    'A food with this name already exists',
+  ],
+  FOOD_PORTION_TOO_LARGE: [
+    HttpStatus.BAD_REQUEST,
+    'The portion has more than 10000 kcal or 1000 g of a nutrient',
+  ],
 } as const satisfies Record<string, readonly [HttpStatus, string]>;
 
 export type ErrorCode = keyof typeof CATALOG;

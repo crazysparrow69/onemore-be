@@ -21,12 +21,9 @@ export type DayAggregate = {
 
 @Injectable()
 export class FoodLogRepository {
-  async findById(
-    exec: Executor,
-    id: string,
-  ): Promise<Pick<EntryRow, 'userId'> | null> {
+  async findById(exec: Executor, id: string): Promise<EntryRow | null> {
     const [row] = await exec
-      .select({ userId: foodEntries.userId })
+      .select()
       .from(foodEntries)
       .where(eq(foodEntries.id, id))
       .limit(1);
@@ -72,12 +69,16 @@ export class FoodLogRepository {
     return row;
   }
 
-  async remove(exec: Executor, userId: string, id: string): Promise<boolean> {
-    const rows = await exec
+  async remove(
+    exec: Executor,
+    userId: string,
+    id: string,
+  ): Promise<Pick<EntryRow, 'userFoodId'> | null> {
+    const [row] = await exec
       .delete(foodEntries)
       .where(and(eq(foodEntries.userId, userId), eq(foodEntries.id, id)))
-      .returning({ id: foodEntries.id });
-    return rows.length > 0;
+      .returning({ userFoodId: foodEntries.userFoodId });
+    return row ?? null;
   }
 
   listOnDate(

@@ -20,7 +20,7 @@ No CORS needed (same domain). Calendar = two parallel requests from the web; if 
 `users` (`GET/PUT /api/me`: id = Neon `sub`, email, role `user|admin`, language, time zone; email and name on the response come from the JWT) · `exercises` (system catalog from free-exercise-db + private ones, visibility) · `templates` · `schedule` (weekly rules + planned day) · `sessions` (workouts, sets, comments, "last time" hints) · `internal` (compact summaries for AI).
 
 ## nutrition-service modules
-`body` (sex, birth date, height, activity) · `goals` (goal + weekly rate, with history) · `weight` (log) · `targets` (kcal/macros by Mifflin-St Jeor with a safe lower bound, history via `effective_from`) · `food-log` · `food-suggestions` (pg_trgm over own history) · `internal`.
+`body` (sex, birth date, height, activity) · `goals` (goal + weekly rate, with history) · `weight` (log) · `targets` (kcal/macros by Mifflin-St Jeor with a safe lower bound, history via `effective_from`) · `food-log` · `foods` (own foods per base unit, usual portion) · `internal`.
 Body + goal live here (not in a "profile") because new targets are written in the same transaction as weight/goal changes.
 
 ## Auth

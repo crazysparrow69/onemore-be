@@ -991,9 +991,9 @@
         ]
       }
     },
-    "/api/nutrition/suggestions": {
+    "/api/nutrition/foods": {
       "get": {
-        "operationId": "FoodSuggestionsController_search",
+        "operationId": "FoodsController_search",
         "parameters": [
           {
             "name": "q",
@@ -1020,11 +1020,11 @@
         ],
         "responses": {
           "200": {
-            "description": "Foods the caller has logged before whose name contains the query, names that start with it first",
+            "description": "Foods of the caller whose name contains the query, names that start with it first. Empty query returns the most recently used foods",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/FoodSuggestionListResponse_Output"
+                  "$ref": "#/components/schemas/FoodListResponse_Output"
                 }
               }
             }
@@ -1060,9 +1060,169 @@
         ]
       }
     },
-    "/api/nutrition/suggestions/{id}": {
+    "/api/nutrition/foods/{id}": {
+      "get": {
+        "operationId": "FoodsController_get",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "One food",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Food_Output"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation failed or the date is outside the allowed range",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid access token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "nutrition"
+        ]
+      },
+      "put": {
+        "operationId": "FoodsController_save",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FoodInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The food was replaced with the same id",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Food_Output"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "The food was created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Food"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation failed or the date is outside the allowed range",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid access token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict: a precondition is not met or a limit is reached (for example TARGET_INPUTS_MISSING, FOOD_ENTRY_LIMIT_REACHED)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "nutrition"
+        ]
+      },
       "delete": {
-        "operationId": "FoodSuggestionsController_remove",
+        "operationId": "FoodsController_remove",
         "parameters": [
           {
             "name": "id",
@@ -1077,7 +1237,7 @@
         ],
         "responses": {
           "204": {
-            "description": "The suggestion is removed. Entries in the diary stay as they are"
+            "description": "The food is deleted. Entries in the diary stay as they are"
           },
           "400": {
             "description": "Validation failed or the date is outside the allowed range",
@@ -1646,66 +1806,23 @@
               "snack"
             ]
           },
-          "name": {
+          "foodId": {
+            "description": "The food to eat, required for a new entry. For an entry that already exists it is ignored: the entry keeps its own food and values, so it can be edited after its food was deleted",
             "type": "string",
-            "minLength": 1,
-            "maxLength": 200
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
           },
           "amount": {
+            "description": "How much was eaten, in the unit of the food. The service computes calories and macros",
             "type": "number",
-            "exclusiveMinimum": 0,
-            "maximum": 99999,
-            "nullable": true
-          },
-          "unit": {
-            "type": "string",
-            "enum": [
-              "g",
-              "ml",
-              "pcs",
-              "serving",
-              null
-            ],
-            "default": null,
-            "nullable": true
-          },
-          "caloriesKcal": {
-            "type": "integer",
-            "minimum": 0,
-            "maximum": 10000
-          },
-          "proteinG": {
-            "type": "number",
-            "minimum": 0,
-            "maximum": 1000,
-            "nullable": true
-          },
-          "fatG": {
-            "type": "number",
-            "minimum": 0,
-            "maximum": 1000,
-            "nullable": true
-          },
-          "carbsG": {
-            "type": "number",
-            "minimum": 0,
-            "maximum": 1000,
-            "nullable": true
-          },
-          "source": {
-            "default": "manual",
-            "type": "string",
-            "enum": [
-              "manual",
-              "suggestion"
-            ]
+            "minimum": 0.1,
+            "maximum": 99999
           }
         },
         "required": [
           "localDate",
           "meal",
-          "name",
-          "caloriesKcal"
+          "amount"
         ],
         "additionalProperties": false
       },
@@ -1733,9 +1850,14 @@
           "name": {
             "type": "string"
           },
-          "amount": {
-            "type": "number",
+          "foodId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
             "nullable": true
+          },
+          "amount": {
+            "type": "number"
           },
           "unit": {
             "type": "string",
@@ -1743,10 +1865,8 @@
               "g",
               "ml",
               "pcs",
-              "serving",
-              null
-            ],
-            "nullable": true
+              "serving"
+            ]
           },
           "caloriesKcal": {
             "type": "integer",
@@ -1765,13 +1885,6 @@
             "type": "number",
             "nullable": true
           },
-          "source": {
-            "type": "string",
-            "enum": [
-              "manual",
-              "suggestion"
-            ]
-          },
           "createdAt": {
             "type": "string",
             "format": "date-time"
@@ -1782,13 +1895,13 @@
           "localDate",
           "meal",
           "name",
+          "foodId",
           "amount",
           "unit",
           "caloriesKcal",
           "proteinG",
           "fatG",
           "carbsG",
-          "source",
           "createdAt"
         ],
         "additionalProperties": false
@@ -1817,9 +1930,14 @@
           "name": {
             "type": "string"
           },
-          "amount": {
-            "type": "number",
+          "foodId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
             "nullable": true
+          },
+          "amount": {
+            "type": "number"
           },
           "unit": {
             "type": "string",
@@ -1827,10 +1945,8 @@
               "g",
               "ml",
               "pcs",
-              "serving",
-              null
-            ],
-            "nullable": true
+              "serving"
+            ]
           },
           "caloriesKcal": {
             "type": "integer",
@@ -1849,13 +1965,6 @@
             "type": "number",
             "nullable": true
           },
-          "source": {
-            "type": "string",
-            "enum": [
-              "manual",
-              "suggestion"
-            ]
-          },
           "createdAt": {
             "type": "string",
             "format": "date-time"
@@ -1866,13 +1975,13 @@
           "localDate",
           "meal",
           "name",
+          "foodId",
           "amount",
           "unit",
           "caloriesKcal",
           "proteinG",
           "fatG",
           "carbsG",
-          "source",
           "createdAt"
         ]
       },
@@ -2024,7 +2133,7 @@
         ],
         "additionalProperties": false
       },
-      "FoodSuggestion_Output": {
+      "Food_Output": {
         "type": "object",
         "properties": {
           "id": {
@@ -2035,48 +2144,33 @@
           "name": {
             "type": "string"
           },
-          "amount": {
-            "type": "number",
-            "nullable": true
-          },
           "unit": {
             "type": "string",
             "enum": [
               "g",
               "ml",
               "pcs",
-              "serving",
-              null
-            ],
-            "nullable": true
+              "serving"
+            ]
           },
-          "meal": {
+          "base": {
+            "$ref": "#/components/schemas/FoodBase_Output"
+          },
+          "note": {
             "type": "string",
-            "enum": [
-              "breakfast",
-              "lunch",
-              "dinner",
-              "snack",
-              null
-            ],
             "nullable": true
           },
-          "caloriesKcal": {
-            "type": "integer",
-            "minimum": -9007199254740991,
-            "maximum": 9007199254740991
-          },
-          "proteinG": {
+          "usualAmount": {
+            "description": "The usual portion: the median of the last five amounts, in the unit of the food",
             "type": "number",
             "nullable": true
           },
-          "fatG": {
-            "type": "number",
-            "nullable": true
-          },
-          "carbsG": {
-            "type": "number",
-            "nullable": true
+          "recentAmounts": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "description": "Up to five last amounts, the newest first"
           },
           "useCount": {
             "type": "integer",
@@ -2091,25 +2185,51 @@
         "required": [
           "id",
           "name",
-          "amount",
           "unit",
-          "meal",
-          "caloriesKcal",
-          "proteinG",
-          "fatG",
-          "carbsG",
+          "base",
+          "note",
+          "usualAmount",
+          "recentAmounts",
           "useCount",
           "lastUsedAt"
         ],
         "additionalProperties": false
       },
-      "FoodSuggestionListResponse_Output": {
+      "FoodBase_Output": {
+        "type": "object",
+        "properties": {
+          "caloriesKcal": {
+            "type": "number"
+          },
+          "proteinG": {
+            "type": "number",
+            "nullable": true
+          },
+          "fatG": {
+            "type": "number",
+            "nullable": true
+          },
+          "carbsG": {
+            "type": "number",
+            "nullable": true
+          }
+        },
+        "required": [
+          "caloriesKcal",
+          "proteinG",
+          "fatG",
+          "carbsG"
+        ],
+        "additionalProperties": false,
+        "description": "Values per 100 g, 100 ml, 1 pcs or 1 serving, by the unit of the food"
+      },
+      "FoodListResponse_Output": {
         "type": "object",
         "properties": {
           "items": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/FoodSuggestion_Output"
+              "$ref": "#/components/schemas/Food_Output"
             }
           }
         },
@@ -2117,6 +2237,154 @@
           "items"
         ],
         "additionalProperties": false
+      },
+      "FoodInput": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "unit": {
+            "type": "string",
+            "enum": [
+              "g",
+              "ml",
+              "pcs",
+              "serving"
+            ]
+          },
+          "perAmount": {
+            "type": "number",
+            "minimum": 0.1,
+            "maximum": 99999,
+            "default": null,
+            "description": "The amount the nutrient values below are given for. Empty means the base of the unit: 100 g, 100 ml, 1 pcs, 1 serving. The service stores them per base",
+            "nullable": true
+          },
+          "caloriesKcal": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 10000
+          },
+          "proteinG": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1000,
+            "nullable": true
+          },
+          "fatG": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1000,
+            "nullable": true
+          },
+          "carbsG": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1000,
+            "nullable": true
+          },
+          "note": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "name",
+          "unit",
+          "caloriesKcal"
+        ],
+        "additionalProperties": false
+      },
+      "FoodBase": {
+        "type": "object",
+        "properties": {
+          "caloriesKcal": {
+            "type": "number"
+          },
+          "proteinG": {
+            "type": "number",
+            "nullable": true
+          },
+          "fatG": {
+            "type": "number",
+            "nullable": true
+          },
+          "carbsG": {
+            "type": "number",
+            "nullable": true
+          }
+        },
+        "required": [
+          "caloriesKcal",
+          "proteinG",
+          "fatG",
+          "carbsG"
+        ],
+        "description": "Values per 100 g, 100 ml, 1 pcs or 1 serving, by the unit of the food"
+      },
+      "Food": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "unit": {
+            "type": "string",
+            "enum": [
+              "g",
+              "ml",
+              "pcs",
+              "serving"
+            ]
+          },
+          "base": {
+            "$ref": "#/components/schemas/FoodBase"
+          },
+          "note": {
+            "type": "string",
+            "nullable": true
+          },
+          "usualAmount": {
+            "description": "The usual portion: the median of the last five amounts, in the unit of the food",
+            "type": "number",
+            "nullable": true
+          },
+          "recentAmounts": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "description": "Up to five last amounts, the newest first"
+          },
+          "useCount": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "lastUsedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "unit",
+          "base",
+          "note",
+          "usualAmount",
+          "recentAmounts",
+          "useCount",
+          "lastUsedAt"
+        ]
       }
     }
   }

@@ -12,7 +12,8 @@ import { AccountDataModule } from './modules/account-data';
 import { AuthModule } from './modules/auth';
 import { BodyModule } from './modules/body';
 import { FoodLogModule } from './modules/food-log';
-import { FoodSuggestionsModule } from './modules/food-suggestions';
+import { FoodsModule } from './modules/foods';
+
 import { GoalsModule } from './modules/goals';
 import { TargetsModule } from './modules/targets';
 import { WeightModule } from './modules/weight';
@@ -40,7 +41,7 @@ import { WeightModule } from './modules/weight';
     WeightModule,
     TargetsModule,
     FoodLogModule,
-    FoodSuggestionsModule,
+    FoodsModule,
     AccountDataModule,
     AuthModule,
   ],

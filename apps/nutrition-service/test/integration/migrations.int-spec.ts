@@ -40,7 +40,7 @@ describe('nutrition schema, role and migrations (real Postgres)', () => {
     const journal = await service.query<{ n: number }>(
       'select count(*)::int as n from nutrition.__drizzle_migrations',
     );
-    expect(firstRow(journal).n).toBe(2);
+    expect(firstRow(journal).n).toBe(3);
   });
 
   it('is idempotent: running again changes nothing', async () => {
@@ -49,7 +49,7 @@ describe('nutrition schema, role and migrations (real Postgres)', () => {
     const journal = await service.query<{ n: number }>(
       'select count(*)::int as n from nutrition.__drizzle_migrations',
     );
-    expect(firstRow(journal).n).toBe(2);
+    expect(firstRow(journal).n).toBe(3);
   });
 
   it('creates the six tables of the schema', async () => {
@@ -221,43 +221,59 @@ describe('nutrition schema, role and migrations (real Postgres)', () => {
     ).rejects.toThrow(/target_snapshots_calories_check/);
   });
 
-  it('takes a food entry with calories only, but amount and unit together', async () => {
+  it('needs an amount and a known unit on a food entry', async () => {
     await service.query(
       `insert into nutrition.food_entries
-         (id, user_id, local_date, meal, name, calories_kcal, source)
-       values (gen_random_uuid(), $1, '2026-11-01', 'snack', 'Кава з молоком', 60, 'manual')`,
+         (id, user_id, local_date, meal, name, amount, unit, calories_kcal)
+       values (gen_random_uuid(), $1, '2026-11-01', 'snack', 'Кава з молоком', 1, 'serving', 60)`,
       [USER],
     );
     await expect(
       service.query(
         `insert into nutrition.food_entries
-           (id, user_id, local_date, meal, name, amount, calories_kcal, source)
-         values (gen_random_uuid(), $1, '2026-11-01', 'snack', 'Кава', 200, 60, 'manual')`,
+           (id, user_id, local_date, meal, name, calories_kcal)
+         values (gen_random_uuid(), $1, '2026-11-01', 'snack', 'Кава', 60)`,
+        [USER],
+      ),
+    ).rejects.toThrow(/null value in column "amount"/);
+    await expect(
+      service.query(
+        `insert into nutrition.food_entries
+           (id, user_id, local_date, meal, name, amount, unit, calories_kcal)
+         values (gen_random_uuid(), $1, '2026-11-01', 'snack', 'Кава', 0, 'g', 60)`,
         [USER],
       ),
     ).rejects.toThrow(/food_entries_amount_check/);
     await expect(
       service.query(
         `insert into nutrition.food_entries
-           (id, user_id, local_date, meal, name, calories_kcal, source)
-         values (gen_random_uuid(), $1, '2026-11-01', 'brunch', 'Кава', 60, 'manual')`,
+           (id, user_id, local_date, meal, name, amount, unit, calories_kcal)
+         values (gen_random_uuid(), $1, '2026-11-01', 'brunch', 'Кава', 1, 'g', 60)`,
         [USER],
       ),
     ).rejects.toThrow(/food_entries_meal_check/);
+    await expect(
+      service.query(
+        `insert into nutrition.food_entries
+           (id, user_id, local_date, meal, name, amount, unit, calories_kcal)
+         values (gen_random_uuid(), $1, '2026-11-01', 'snack', 'Кава', 1, 'oz', 60)`,
+        [USER],
+      ),
+    ).rejects.toThrow(/food_entries_unit_check/);
   });
 
-  it('removes a suggestion without touching the entries that used it', async () => {
+  it('removes a food without touching the entries that used it', async () => {
     const food = await service.query<{ id: string }>(
       `insert into nutrition.user_foods
-         (id, user_id, name, name_key, calories_kcal, last_used_at)
-       values (gen_random_uuid(), $1, 'Борщ', 'борщ', 250, now()) returning id`,
+         (id, user_id, name, name_key, unit, base_calories_kcal, last_used_at)
+       values (gen_random_uuid(), $1, 'Борщ', 'борщ', 'serving', 250, now()) returning id`,
       [USER],
     );
     const foodId = firstRow(food).id;
     const entry = await service.query<{ id: string }>(
       `insert into nutrition.food_entries
-         (id, user_id, local_date, meal, name, calories_kcal, source, user_food_id)
-       values (gen_random_uuid(), $1, '2026-11-02', 'lunch', 'Борщ', 250, 'manual', $2)
+         (id, user_id, local_date, meal, name, amount, unit, calories_kcal, user_food_id)
+       values (gen_random_uuid(), $1, '2026-11-02', 'lunch', 'Борщ', 1, 'serving', 250, $2)
        returning id`,
       [USER, foodId],
     );
