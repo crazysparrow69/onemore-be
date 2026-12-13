@@ -13,7 +13,35 @@ const valid = {
 
 describe('foodEntryInputSchema', () => {
   it('needs the date, the meal, the food and the amount', () => {
-    expect(foodEntryInputSchema.parse(valid)).toEqual(valid);
+    expect(foodEntryInputSchema.parse(valid)).toEqual({
+      ...valid,
+      locale: 'en',
+    });
+  });
+
+  it('takes a catalog food instead of a food of the caller', () => {
+    const rest = {
+      localDate: valid.localDate,
+      meal: valid.meal,
+      amount: valid.amount,
+    };
+    const catalogFoodId = '0197a3a0-0000-7000-8000-000000000002';
+    const parsed = foodEntryInputSchema.parse({
+      ...rest,
+      catalogFoodId,
+      locale: 'uk',
+    });
+    expect(parsed.catalogFoodId).toBe(catalogFoodId);
+    expect(parsed.locale).toBe('uk');
+  });
+
+  it('rejects both a food of the caller and a catalog food', () => {
+    expect(
+      foodEntryInputSchema.safeParse({
+        ...valid,
+        catalogFoodId: '0197a3a0-0000-7000-8000-000000000002',
+      }).success,
+    ).toBe(false);
   });
 
   it('rounds the amount to a tenth', () => {

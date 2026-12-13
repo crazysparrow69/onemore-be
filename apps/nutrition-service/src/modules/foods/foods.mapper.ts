@@ -7,6 +7,8 @@ export class FoodsMapper {
   toResponse(row: FoodRow): FoodResponse {
     return {
       id: row.id,
+      kind: 'user',
+      catalogFoodId: row.catalogFoodId,
       name: row.name,
       unit: row.unit,
       base: {

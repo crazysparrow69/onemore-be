@@ -11,6 +11,7 @@ import {
   unique,
   uuid,
 } from 'drizzle-orm/pg-core';
+import { catalogFoods } from './catalog';
 import { oneOf } from './checks';
 import { timestamps } from './columns';
 import { nutritionSchema } from './nutrition-schema';
@@ -40,6 +41,9 @@ export const userFoods = nutritionSchema.table(
     baseFatG: baseValue('base_fat_g'),
     baseCarbsG: baseValue('base_carbs_g'),
     note: text('note'),
+    catalogFoodId: uuid('catalog_food_id').references(() => catalogFoods.id, {
+      onDelete: 'set null',
+    }),
     recentAmounts: jsonb('recent_amounts')
       .$type<number[]>()
       .notNull()
@@ -101,10 +105,20 @@ export const foodEntries = nutritionSchema.table(
     userFoodId: uuid('user_food_id').references(() => userFoods.id, {
       onDelete: 'set null',
     }),
+    catalogFoodId: uuid('catalog_food_id').references(() => catalogFoods.id, {
+      onDelete: 'set null',
+    }),
     ...timestamps,
   },
   (table) => [
     index('food_entries_user_date_idx').on(table.userId, table.localDate),
+    index('food_entries_user_catalog_created_idx')
+      .on(table.userId, table.catalogFoodId, sql`${table.createdAt} desc`)
+      .where(sql`${table.catalogFoodId} is not null`),
+    check(
+      'food_entries_one_food_check',
+      sql`num_nonnulls(${table.userFoodId}, ${table.catalogFoodId}) <= 1`,
+    ),
     index('food_entries_food_created_idx').on(
       table.userFoodId,
       sql`${table.createdAt} desc`,

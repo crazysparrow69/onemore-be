@@ -1,5 +1,8 @@
 import type { AmountUnit } from '../../db/schema';
 
+export const FOOD_KINDS = ['user', 'catalog'] as const;
+export type FoodKind = (typeof FOOD_KINDS)[number];
+
 export const FOOD_NAME_MAX = 200;
 export const FOOD_NOTE_MAX = 2000;
 export const MAX_KCAL = 10000;
@@ -20,3 +23,7 @@ export const BASE_AMOUNTS: Record<AmountUnit, number> = {
   pcs: 1,
   serving: 1,
 };
+
+export const MY_FOODS_LIMIT_DEFAULT = 30;
+export const MY_FOODS_LIMIT_MAX = 100;
+export const DEFAULT_LOCALE = 'en';

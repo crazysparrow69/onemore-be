@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { requireRecordableDate, appError } from '../../common';
 import { lockXact, UnitOfWork, type Transaction } from '../../db';
-import { FoodsService, type Nutrients } from '../foods';
+import { CatalogService, FoodsService, type Nutrients } from '../foods';
 import { TargetsService } from '../targets';
 import { remainingOf, sumTotals } from './day-totals';
 import {
@@ -22,6 +22,7 @@ export class FoodLogService {
   constructor(
     private readonly foodLog: FoodLogRepository,
     private readonly foods: FoodsService,
+    private readonly catalog: CatalogService,
     private readonly targets: TargetsService,
     private readonly unitOfWork: UnitOfWork,
   ) {}
@@ -57,6 +58,12 @@ export class FoodLogService {
       if (row.userFoodId !== null) {
         await this.foods.recount(tx, row.userFoodId);
       }
+      if (existing === null && row.catalogFoodId !== null) {
+        await this.catalog.recordUse(tx, userId, row.catalogFoodId);
+      }
+      if (row.catalogFoodId !== null) {
+        await this.catalog.recount(tx, userId, row.catalogFoodId);
+      }
       return { created: existing === null, entry: toFoodEntryResponse(row) };
     });
   }
@@ -71,6 +78,9 @@ export class FoodLogService {
       if (removed.userFoodId !== null) {
         await this.foods.recount(tx, removed.userFoodId);
       }
+      if (removed.catalogFoodId !== null) {
+        await this.catalog.recount(tx, userId, removed.catalogFoodId);
+      }
     });
   }
 
@@ -83,6 +93,7 @@ export class FoodLogService {
       name: existing.name,
       unit: existing.unit,
       userFoodId: existing.userFoodId,
+      catalogFoodId: existing.catalogFoodId,
       amount: input.amount,
       ...totals,
     };
@@ -93,6 +104,9 @@ export class FoodLogService {
     userId: string,
     input: FoodEntryInput,
   ) {
+    if (input.catalogFoodId !== undefined) {
+      return this.valuesOfCatalogFood(tx, userId, input, input.catalogFoodId);
+    }
     if (input.foodId === undefined) {
       throw appError('FOOD_NOT_FOUND');
     }
@@ -114,6 +128,42 @@ export class FoodLogService {
       name: food.name,
       unit: food.unit,
       userFoodId: food.id,
+      catalogFoodId: null,
+      amount: input.amount,
+      ...totals,
+    };
+  }
+
+  private async valuesOfCatalogFood(
+    tx: Transaction,
+    userId: string,
+    input: FoodEntryInput,
+    catalogFoodId: string,
+  ) {
+    const { food, name } = await this.catalog.require(
+      tx,
+      userId,
+      catalogFoodId,
+      input.locale,
+    );
+    const totals = totalsFor(
+      {
+        caloriesKcal: food.baseCaloriesKcal,
+        proteinG: food.baseProteinG,
+        fatG: food.baseFatG,
+        carbsG: food.baseCarbsG,
+      },
+      input.amount,
+      food.unit,
+    );
+    this.requireWithinLimits(totals);
+    return {
+      localDate: input.localDate,
+      meal: input.meal,
+      name,
+      unit: food.unit,
+      userFoodId: null,
+      catalogFoodId: food.id,
       amount: input.amount,
       ...totals,
     };

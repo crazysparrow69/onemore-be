@@ -1,0 +1,7093 @@
+[
+  {
+    "source": "usda_sr",
+    "sourceId": "171688",
+    "category": "fruit",
+    "unit": "pcs",
+    "defaultAmount": 1.0,
+    "base": {
+      "caloriesKcal": 94.64,
+      "proteinG": 0.47,
+      "fatG": 0.31,
+      "carbsG": 25.13
+    },
+    "names": {
+      "uk": {
+        "name": "Яблуко",
+        "aliases": [
+          "яблука"
+        ]
+      },
+      "en": {
+        "name": "Apple",
+        "aliases": [
+          "apples"
+        ]
+      }
+    },
+    "featured": true
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "173944",
+    "category": "fruit",
+    "unit": "pcs",
+    "defaultAmount": 1.0,
+    "base": {
+      "caloriesKcal": 105.02,
+      "proteinG": 1.29,
+      "fatG": 0.39,
+      "carbsG": 26.95
+    },
+    "names": {
+      "uk": {
+        "name": "Банан",
+        "aliases": [
+          "банани"
+        ]
+      },
+      "en": {
+        "name": "Banana",
+        "aliases": [
+          "bananas"
+        ]
+      }
+    },
+    "featured": true
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "169097",
+    "category": "fruit",
+    "unit": "pcs",
+    "defaultAmount": 1.0,
+    "base": {
+      "caloriesKcal": 61.57,
+      "proteinG": 1.23,
+      "fatG": 0.16,
+      "carbsG": 15.39
+    },
+    "names": {
+      "uk": {
+        "name": "Апельсин",
+        "aliases": [
+          "апельсини"
+        ]
+      },
+      "en": {
+        "name": "Orange",
+        "aliases": [
+          "oranges"
+        ]
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "169105",
+    "category": "fruit",
+    "unit": "pcs",
+    "defaultAmount": 1.0,
+    "base": {
+      "caloriesKcal": 46.64,
+      "proteinG": 0.71,
+      "fatG": 0.27,
+      "carbsG": 11.74
+    },
+    "names": {
+      "uk": {
+        "name": "Мандарин",
+        "aliases": [
+          "мандарини",
+          "клементин"
+        ]
+      },
+      "en": {
+        "name": "Mandarin",
+        "aliases": [
+          "tangerine",
+          "clementine"
+        ]
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "167746",
+    "category": "fruit",
+    "unit": "pcs",
+    "defaultAmount": 0.5,
+    "base": {
+      "caloriesKcal": 16.82,
+      "proteinG": 0.64,
+      "fatG": 0.17,
+      "carbsG": 5.41
+    },
+    "names": {
+      "uk": {
+        "name": "Лимон",
+        "aliases": [
+          "лимони"
+        ]
+      },
+      "en": {
+        "name": "Lemon",
+        "aliases": [
+          "lemons"
+        ]
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "174683",
+    "category": "fruit",
+    "unit": "g",
+    "defaultAmount": 100.0,
+    "base": {
+      "caloriesKcal": 69.0,
+      "proteinG": 0.72,
+      "fatG": 0.16,
+      "carbsG": 18.1
+    },
+    "names": {
+      "uk": {
+        "name": "Виноград",
+        "aliases": [
+          "виноград червоний",
+          "виноград зелений"
+        ]
+      },
+      "en": {
+        "name": "Grapes",
+        "aliases": [
+          "grape"
+        ]
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "169118",
+    "category": "fruit",
+    "unit": "pcs",
+    "defaultAmount": 1.0,
+    "base": {
+      "caloriesKcal": 101.46,
+      "proteinG": 0.64,
+      "fatG": 0.25,
+      "carbsG": 27.11
+    },
+    "names": {
+      "uk": {
+        "name": "Груша",
+        "aliases": [
+          "груші"
+        ]
+      },
+      "en": {
+        "name": "Pear",
+        "aliases": [
+          "pears"
+        ]
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "169928",
+    "category": "fruit",
+    "unit": "pcs",
+    "defaultAmount": 1.0,
+    "base": {
+      "caloriesKcal": 58.5,
+      "proteinG": 1.36,
+      "fatG": 0.38,
+      "carbsG": 14.31
+    },
+    "names": {
+      "uk": {
+        "name": "Персик",
+        "aliases": [
+          "персики"
+        ]
+      },
+      "en": {
+        "name": "Peach",
+        "aliases": [
+          "peaches"
+        ]
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "171697",
+    "category": "fruit",
+    "unit": "pcs",
+    "defaultAmount": 2.0,
+    "base": {
+      "caloriesKcal": 16.8,
+      "proteinG": 0.49,
+      "fatG": 0.14,
+      "carbsG": 3.89
+    },
+    "names": {
+      "uk": {
+        "name": "Абрикос",
+        "aliases": [
+          "абрикоси"
+        ]
+      },
+      "en": {
+        "name": "Apricot",
+        "aliases": [
+          "apricots"
+        ]
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "169949",
+    "category": "fruit",
+    "unit": "pcs",
+    "defaultAmount": 2.0,
+    "base": {
+      "caloriesKcal": 30.36,
+      "proteinG": 0.46,
+      "fatG": 0.18,
+      "carbsG": 7.54
+    },
+    "names": {
+      "uk": {
+        "name": "Слива",
+        "aliases": [
+          "сливи"
+        ]
+      },
+      "en": {
+        "name": "Plum",
+        "aliases": [
+          "plums"
+        ]
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "171719",
+    "category": "fruit",
+    "unit": "g",
+    "defaultAmount": 100.0,
+    "base": {
+      "caloriesKcal": 63.0,
+      "proteinG": 1.06,
+      "fatG": 0.2,
+      "carbsG": 16.01
+    },
+    "names": {
+      "uk": {
+        "name": "Черешня",
+        "aliases": [
+          "черешні",
+          "вишня солодка"
+        ]
+      },
+      "en": {
+        "name": "Sweet cherries",
+        "aliases": [
+          "cherry"
+        ]
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "173954",
+    "category": "fruit",
+    "unit": "g",
+    "defaultAmount": 100.0,
+    "base": {
+      "caloriesKcal": 50.0,
+      "proteinG": 1.0,
+      "fatG": 0.3,
+      "carbsG": 12.18
+    },
+    "names": {
+      "uk": {
+        "name": "Вишня",
+        "aliases": [
+          "вишні"
+        ]
+      },
+      "en": {
+        "name": "Sour cherries",
+        "aliases": [
+          "cherry"
+        ]
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "167762",
+    "category": "fruit",
+    "unit": "g",
+    "defaultAmount": 150.0,
+    "base": {
+      "caloriesKcal": 32.0,
+      "proteinG": 0.67,
+      "fatG": 0.3,
+      "carbsG": 7.68
+    },
+    "names": {
+      "uk": {
+        "name": "Полуниця",
+        "aliases": [
+          "суниця",
+          "полуниці",
+          "клубніка"
+        ]
+      },
+      "en": {
+        "name": "Strawberries",
+        "aliases": [
+          "strawberry"
+        ]
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "167755",
+    "category": "fruit",
+    "unit": "g",
+    "defaultAmount": 100.0,
+    "base": {
+      "caloriesKcal": 52.0,
+      "proteinG": 1.2,
+      "fatG": 0.65,
+      "carbsG": 11.94
+    },
+    "names": {
+      "uk": {
+        "name": "Малина",
+        "aliases": [
+          "малина"
+        ]
+      },
+      "en": {
+        "name": "Raspberries",
+        "aliases": [
+          "raspberry"
+        ]
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "171711",
+    "category": "fruit",
+    "unit": "g",
+    "defaultAmount": 100.0,
+    "base": {
+      "caloriesKcal": 57.0,
+      "proteinG": 0.74,
+      "fatG": 0.33,
+      "carbsG": 14.49
+    },
+    "names": {
+      "uk": {
+        "name": "Чорниця",
+        "aliases": [
+          "лохина",
+          "чорниці"
+        ]
+      },
+      "en": {
+        "name": "Blueberries",
+        "aliases": [
+          "blueberry"
+        ]
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "173946",
+    "category": "fruit",
+    "unit": "g",
+    "defaultAmount": 100.0,
+    "base": {
+      "caloriesKcal": 43.0,
+      "proteinG": 1.39,
+      "fatG": 0.49,
+      "carbsG": 9.61
+    },
+    "names": {
+      "uk": {
+        "name": "Ожина",
+        "aliases": [
+          "ожина"
+        ]
+      },
+      "en": {
+        "name": "Blackberries",
+        "aliases": [
+          "blackberry"
+        ]
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "173964",
+    "category": "fruit",
+    "unit": "g",
+    "defaultAmount": 100.0,
+    "base": {
+      "caloriesKcal": 56.0,
+      "proteinG": 1.4,
+      "fatG": 0.2,
+      "carbsG": 13.8
+    },
+    "names": {
+      "uk": {
+        "name": "Смородина червона",
+        "aliases": [
+          "смородина",
+          "порічки"
+        ]
+      },
+      "en": {
+        "name": "Red currants",
+        "aliases": [
+          "currant"
+        ]
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "173963",
+    "category": "fruit",
+    "unit": "g",
+    "defaultAmount": 100.0,
+    "base": {
+      "caloriesKcal": 63.0,
+      "proteinG": 1.4,
+      "fatG": 0.41,
+      "carbsG": 15.38
+    },
+    "names": {
+      "uk": {
+        "name": "Смородина чорна",
+        "aliases": [
+          "смородина"
+        ]
+      },
+      "en": {
+        "name": "Black currants",
+        "aliases": [
+          "currant"
+        ]
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "167765",
+    "category": "fruit",
+    "unit": "g",
+    "defaultAmount": 200.0,
+    "base": {
+      "caloriesKcal": 30.0,
+      "proteinG": 0.61,
+      "fatG": 0.15,
+      "carbsG": 7.55
+    },
+    "names": {
+      "uk": {
+        "name": "Кавун",
+        "aliases": [
+          "кавуни"
+        ]
+      },
+      "en": {
+        "name": "Watermelon",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "169092",
+    "category": "fruit",
+    "unit": "g",
+    "defaultAmount": 200.0,
+    "base": {
+      "caloriesKcal": 34.0,
+      "proteinG": 0.84,
+      "fatG": 0.19,
+      "carbsG": 8.16
+    },
+    "names": {
+      "uk": {
+        "name": "Диня",
+        "aliases": [
+          "дині"
+        ]
+      },
+      "en": {
+        "name": "Melon",
+        "aliases": [
+          "cantaloupe"
+        ]
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "168153",
+    "category": "fruit",
+    "unit": "pcs",
+    "defaultAmount": 1.0,
+    "base": {
+      "caloriesKcal": 42.09,
+      "proteinG": 0.79,
+      "fatG": 0.36,
+      "carbsG": 10.12
+    },
+    "names": {
+      "uk": {
+        "name": "Ківі",
+        "aliases": [
+          "ківі зелене"
+        ]
+      },
+      "en": {
+        "name": "Kiwi",
+        "aliases": [
+          "kiwifruit"
+        ]
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "169124",
+    "category": "fruit",
+    "unit": "g",
+    "defaultAmount": 150.0,
+    "base": {
+      "caloriesKcal": 50.0,
+      "proteinG": 0.54,
+      "fatG": 0.12,
+      "carbsG": 13.12
+    },
+    "names": {
+      "uk": {
+        "name": "Ананас",
+        "aliases": [
+          "ананаси"
+        ]
+      },
+      "en": {
+        "name": "Pineapple",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "169910",
+    "category": "fruit",
+    "unit": "g",
+    "defaultAmount": 150.0,
+    "base": {
+      "caloriesKcal": 60.0,
+      "proteinG": 0.82,
+      "fatG": 0.38,
+      "carbsG": 14.98
+    },
+    "names": {
+      "uk": {
+        "name": "Манго",
+        "aliases": [
+          "манго"
+        ]
+      },
+      "en": {
+        "name": "Mango",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "171705",
+    "category": "fruit",
+    "unit": "pcs",
+    "defaultAmount": 0.5,
+    "base": {
+      "caloriesKcal": 217.6,
+      "proteinG": 2.72,
+      "fatG": 19.94,
+      "carbsG": 11.6
+    },
+    "names": {
+      "uk": {
+        "name": "Авокадо",
+        "aliases": [
+          "авокадо"
+        ]
+      },
+      "en": {
+        "name": "Avocado",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "169134",
+    "category": "fruit",
+    "unit": "g",
+    "defaultAmount": 100.0,
+    "base": {
+      "caloriesKcal": 83.0,
+      "proteinG": 1.67,
+      "fatG": 1.17,
+      "carbsG": 18.7
+    },
+    "names": {
+      "uk": {
+        "name": "Гранат",
+        "aliases": [
+          "гранати"
+        ]
+      },
+      "en": {
+        "name": "Pomegranate",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "173033",
+    "category": "fruit",
+    "unit": "g",
+    "defaultAmount": 150.0,
+    "base": {
+      "caloriesKcal": 32.0,
+      "proteinG": 0.63,
+      "fatG": 0.1,
+      "carbsG": 8.08
+    },
+    "names": {
+      "uk": {
+        "name": "Грейпфрут",
+        "aliases": [
+          "грейпфрути"
+        ]
+      },
+      "en": {
+        "name": "Grapefruit",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "168191",
+    "category": "fruit",
+    "unit": "pcs",
+    "defaultAmount": 3.0,
+    "base": {
+      "caloriesKcal": 66.48,
+      "proteinG": 0.43,
+      "fatG": 0.04,
+      "carbsG": 17.99
+    },
+    "names": {
+      "uk": {
+        "name": "Фініки",
+        "aliases": [
+          "фінік"
+        ]
+      },
+      "en": {
+        "name": "Dates",
+        "aliases": [
+          "date"
+        ]
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "173021",
+    "category": "fruit",
+    "unit": "pcs",
+    "defaultAmount": 2.0,
+    "base": {
+      "caloriesKcal": 37.0,
+      "proteinG": 0.38,
+      "fatG": 0.15,
+      "carbsG": 9.59
+    },
+    "names": {
+      "uk": {
+        "name": "Інжир",
+        "aliases": [
+          "інжир свіжий"
+        ]
+      },
+      "en": {
+        "name": "Fig",
+        "aliases": [
+          "figs"
+        ]
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "168165",
+    "category": "fruit",
+    "unit": "g",
+    "defaultAmount": 30.0,
+    "base": {
+      "caloriesKcal": 299.0,
+      "proteinG": 3.3,
+      "fatG": 0.25,
+      "carbsG": 79.32
+    },
+    "names": {
+      "uk": {
+        "name": "Родзинки",
+        "aliases": [
+          "ізюм"
+        ]
+      },
+      "en": {
+        "name": "Raisins",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "173941",
+    "category": "fruit",
+    "unit": "g",
+    "defaultAmount": 30.0,
+    "base": {
+      "caloriesKcal": 241.0,
+      "proteinG": 3.39,
+      "fatG": 0.51,
+      "carbsG": 62.64
+    },
+    "names": {
+      "uk": {
+        "name": "Курага",
+        "aliases": [
+          "курага сушена"
+        ]
+      },
+      "en": {
+        "name": "Dried apricots",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "168162",
+    "category": "fruit",
+    "unit": "g",
+    "defaultAmount": 30.0,
+    "base": {
+      "caloriesKcal": 240.0,
+      "proteinG": 2.18,
+      "fatG": 0.38,
+      "carbsG": 63.88
+    },
+    "names": {
+      "uk": {
+        "name": "Чорнослив",
+        "aliases": [
+          "чорнослив сушений"
+        ]
+      },
+      "en": {
+        "name": "Prunes",
+        "aliases": [
+          "dried plums"
+        ]
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "171722",
+    "category": "fruit",
+    "unit": "g",
+    "defaultAmount": 100.0,
+    "base": {
+      "caloriesKcal": 46.0,
+      "proteinG": 0.46,
+      "fatG": 0.13,
+      "carbsG": 11.97
+    },
+    "names": {
+      "uk": {
+        "name": "Журавлина",
+        "aliases": [
+          "журавлина"
+        ]
+      },
+      "en": {
+        "name": "Cranberries",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "173030",
+    "category": "fruit",
+    "unit": "g",
+    "defaultAmount": 100.0,
+    "base": {
+      "caloriesKcal": 44.0,
+      "proteinG": 0.88,
+      "fatG": 0.58,
+      "carbsG": 10.18
+    },
+    "names": {
+      "uk": {
+        "name": "Агрус",
+        "aliases": [
+          "аґрус",
+          "порічки"
+        ]
+      },
+      "en": {
+        "name": "Gooseberries",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "169941",
+    "category": "fruit",
+    "unit": "g",
+    "defaultAmount": 150.0,
+    "base": {
+      "caloriesKcal": 70.0,
+      "proteinG": 0.58,
+      "fatG": 0.19,
+      "carbsG": 18.59
+    },
+    "names": {
+      "uk": {
+        "name": "Хурма",
+        "aliases": [
+          "хурма"
+        ]
+      },
+      "en": {
+        "name": "Persimmon",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "169911",
+    "category": "fruit",
+    "unit": "g",
+    "defaultAmount": 200.0,
+    "base": {
+      "caloriesKcal": 36.0,
+      "proteinG": 0.54,
+      "fatG": 0.14,
+      "carbsG": 9.09
+    },
+    "names": {
+      "uk": {
+        "name": "Диня медова",
+        "aliases": [
+          "диня"
+        ]
+      },
+      "en": {
+        "name": "Honeydew melon",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "170026",
+    "category": "veg",
+    "unit": "pcs",
+    "defaultAmount": 2.0,
+    "base": {
+      "caloriesKcal": 164.01,
+      "proteinG": 4.37,
+      "fatG": 0.19,
+      "carbsG": 37.25
+    },
+    "names": {
+      "uk": {
+        "name": "Картопля сира",
+        "aliases": [
+          "картопля",
+          "картошка"
+        ]
+      },
+      "en": {
+        "name": "Potato, raw",
+        "aliases": [
+          "potatoes"
+        ]
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "170440",
+    "category": "veg",
+    "unit": "g",
+    "defaultAmount": 200.0,
+    "base": {
+      "caloriesKcal": 86.0,
+      "proteinG": 1.71,
+      "fatG": 0.1,
+      "carbsG": 20.01
+    },
+    "names": {
+      "uk": {
+        "name": "Картопля варена",
+        "aliases": [
+          "картопля",
+          "картошка варена"
+        ]
+      },
+      "en": {
+        "name": "Boiled potato",
+        "aliases": [
+          "potatoes boiled"
+        ]
+      }
+    },
+    "featured": true
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "170093",
+    "category": "veg",
+    "unit": "g",
+    "defaultAmount": 200.0,
+    "base": {
+      "caloriesKcal": 93.0,
+      "proteinG": 2.5,
+      "fatG": 0.13,
+      "carbsG": 21.15
+    },
+    "names": {
+      "uk": {
+        "name": "Картопля запечена",
+        "aliases": [
+          "картопля в мундирі",
+          "печена картопля"
+        ]
+      },
+      "en": {
+        "name": "Baked potato",
+        "aliases": [
+          "potatoes baked"
+        ]
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "170457",
+    "category": "veg",
+    "unit": "pcs",
+    "defaultAmount": 1.0,
+    "base": {
+      "caloriesKcal": 22.14,
+      "proteinG": 1.08,
+      "fatG": 0.25,
+      "carbsG": 4.78
+    },
+    "names": {
+      "uk": {
+        "name": "Помідор",
+        "aliases": [
+          "томат",
+          "помідори",
+          "томати"
+        ]
+      },
+      "en": {
+        "name": "Tomato",
+        "aliases": [
+          "tomatoes"
+        ]
+      }
+    },
+    "featured": true
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "168409",
+    "category": "veg",
+    "unit": "g",
+    "defaultAmount": 100.0,
+    "base": {
+      "caloriesKcal": 15.0,
+      "proteinG": 0.65,
+      "fatG": 0.11,
+      "carbsG": 3.63
+    },
+    "names": {
+      "uk": {
+        "name": "Огірок",
+        "aliases": [
+          "огірки"
+        ]
+      },
+      "en": {
+        "name": "Cucumber",
+        "aliases": [
+          "cucumbers"
+        ]
+      }
+    },
+    "featured": true
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "170393",
+    "category": "veg",
+    "unit": "pcs",
+    "defaultAmount": 1.0,
+    "base": {
+      "caloriesKcal": 25.01,
+      "proteinG": 0.57,
+      "fatG": 0.15,
+      "carbsG": 5.84
+    },
+    "names": {
+      "uk": {
+        "name": "Морква",
+        "aliases": [
+          "морква сира"
+        ]
+      },
+      "en": {
+        "name": "Carrot",
+        "aliases": [
+          "carrots"
+        ]
+      }
+    },
+    "featured": true
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "169975",
+    "category": "veg",
+    "unit": "g",
+    "defaultAmount": 100.0,
+    "base": {
+      "caloriesKcal": 25.0,
+      "proteinG": 1.28,
+      "fatG": 0.1,
+      "carbsG": 5.8
+    },
+    "names": {
+      "uk": {
+        "name": "Капуста білокачанна",
+        "aliases": [
+          "капуста"
+        ]
+      },
+      "en": {
+        "name": "Cabbage",
+        "aliases": []
+      }
+    },
+    "featured": true
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "169145",
+    "category": "veg",
+    "unit": "g",
+    "defaultAmount": 100.0,
+    "base": {
+      "caloriesKcal": 43.0,
+      "proteinG": 1.61,
+      "fatG": 0.17,
+      "carbsG": 9.56
+    },
+    "names": {
+      "uk": {
+        "name": "Буряк сирий",
+        "aliases": [
+          "буряк",
+          "свекла",
+          "бурак"
+        ]
+      },
+      "en": {
+        "name": "Beetroot, raw",
+        "aliases": [
+          "beets"
+        ]
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "170000",
+    "category": "veg",
+    "unit": "pcs",
+    "defaultAmount": 1.0,
+    "base": {
+      "caloriesKcal": 44.0,
+      "proteinG": 1.21,
+      "fatG": 0.11,
+      "carbsG": 10.27
+    },
+    "names": {
+      "uk": {
+        "name": "Цибуля",
+        "aliases": [
+          "цибуля ріпчаста"
+        ]
+      },
+      "en": {
+        "name": "Onion",
+        "aliases": [
+          "onions"
+        ]
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "169230",
+    "category": "veg",
+    "unit": "pcs",
+    "defaultAmount": 1.0,
+    "base": {
+      "caloriesKcal": 4.47,
+      "proteinG": 0.19,
+      "fatG": 0.01,
+      "carbsG": 0.99
+    },
+    "names": {
+      "uk": {
+        "name": "Часник (зубчик)",
+        "aliases": [
+          "часник"
+        ]
+      },
+      "en": {
+        "name": "Garlic clove",
+        "aliases": [
+          "garlic"
+        ]
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "170108",
+    "category": "veg",
+    "unit": "pcs",
+    "defaultAmount": 1.0,
+    "base": {
+      "caloriesKcal": 30.94,
+      "proteinG": 1.18,
+      "fatG": 0.36,
+      "carbsG": 7.18
+    },
+    "names": {
+      "uk": {
+        "name": "Перець болгарський червоний",
+        "aliases": [
+          "перець солодкий",
+          "паприка"
+        ]
+      },
+      "en": {
+        "name": "Red bell pepper",
+        "aliases": [
+          "sweet pepper"
+        ]
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "170427",
+    "category": "veg",
+    "unit": "pcs",
+    "defaultAmount": 1.0,
+    "base": {
+      "caloriesKcal": 23.8,
+      "proteinG": 1.02,
+      "fatG": 0.2,
+      "carbsG": 5.52
+    },
+    "names": {
+      "uk": {
+        "name": "Перець болгарський зелений",
+        "aliases": [
+          "перець солодкий"
+        ]
+      },
+      "en": {
+        "name": "Green bell pepper",
+        "aliases": [
+          "sweet pepper"
+        ]
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "169291",
+    "category": "veg",
+    "unit": "g",
+    "defaultAmount": 150.0,
+    "base": {
+      "caloriesKcal": 17.0,
+      "proteinG": 1.21,
+      "fatG": 0.32,
+      "carbsG": 3.11
+    },
+    "names": {
+      "uk": {
+        "name": "Кабачок",
+        "aliases": [
+          "цукіні",
+          "кабачки"
+        ]
+      },
+      "en": {
+        "name": "Zucchini",
+        "aliases": [
+          "courgette"
+        ]
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "169228",
+    "category": "veg",
+    "unit": "g",
+    "defaultAmount": 150.0,
+    "base": {
+      "caloriesKcal": 25.0,
+      "proteinG": 0.98,
+      "fatG": 0.18,
+      "carbsG": 5.88
+    },
+    "names": {
+      "uk": {
+        "name": "Баклажан",
+        "aliases": [
+          "баклажани"
+        ]
+      },
+      "en": {
+        "name": "Eggplant",
+        "aliases": [
+          "aubergine"
+        ]
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "170379",
+    "category": "veg",
+    "unit": "g",
+    "defaultAmount": 100.0,
+    "base": {
+      "caloriesKcal": 34.0,
+      "proteinG": 2.82,
+      "fatG": 0.37,
+      "carbsG": 6.64
+    },
+    "names": {
+      "uk": {
+        "name": "Броколі",
+        "aliases": [
+          "броколі"
+        ]
+      },
+      "en": {
+        "name": "Broccoli",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "169986",
+    "category": "veg",
+    "unit": "g",
+    "defaultAmount": 100.0,
+    "base": {
+      "caloriesKcal": 25.0,
+      "proteinG": 1.92,
+      "fatG": 0.28,
+      "carbsG": 4.97
+    },
+    "names": {
+      "uk": {
+        "name": "Цвітна капуста",
+        "aliases": [
+          "цвітна капуста"
+        ]
+      },
+      "en": {
+        "name": "Cauliflower",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "168462",
+    "category": "veg",
+    "unit": "g",
+    "defaultAmount": 50.0,
+    "base": {
+      "caloriesKcal": 23.0,
+      "proteinG": 2.86,
+      "fatG": 0.39,
+      "carbsG": 3.63
+    },
+    "names": {
+      "uk": {
+        "name": "Шпинат",
+        "aliases": [
+          "шпинат"
+        ]
+      },
+      "en": {
+        "name": "Spinach",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "169247",
+    "category": "veg",
+    "unit": "g",
+    "defaultAmount": 50.0,
+    "base": {
+      "caloriesKcal": 17.0,
+      "proteinG": 1.23,
+      "fatG": 0.3,
+      "carbsG": 3.29
+    },
+    "names": {
+      "uk": {
+        "name": "Салат романо",
+        "aliases": [
+          "салат",
+          "листя салату"
+        ]
+      },
+      "en": {
+        "name": "Romaine lettuce",
+        "aliases": [
+          "lettuce"
+        ]
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "169248",
+    "category": "veg",
+    "unit": "g",
+    "defaultAmount": 50.0,
+    "base": {
+      "caloriesKcal": 14.0,
+      "proteinG": 0.9,
+      "fatG": 0.14,
+      "carbsG": 2.97
+    },
+    "names": {
+      "uk": {
+        "name": "Салат айсберг",
+        "aliases": [
+          "салат",
+          "листя салату"
+        ]
+      },
+      "en": {
+        "name": "Iceberg lettuce",
+        "aliases": [
+          "lettuce"
+        ]
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "168448",
+    "category": "veg",
+    "unit": "g",
+    "defaultAmount": 150.0,
+    "base": {
+      "caloriesKcal": 26.0,
+      "proteinG": 1.0,
+      "fatG": 0.1,
+      "carbsG": 6.5
+    },
+    "names": {
+      "uk": {
+        "name": "Гарбуз",
+        "aliases": [
+          "гарбуз"
+        ]
+      },
+      "en": {
+        "name": "Pumpkin",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "169998",
+    "category": "veg",
+    "unit": "g",
+    "defaultAmount": 100.0,
+    "base": {
+      "caloriesKcal": 86.0,
+      "proteinG": 3.27,
+      "fatG": 1.35,
+      "carbsG": 18.7
+    },
+    "names": {
+      "uk": {
+        "name": "Кукурудза цукрова",
+        "aliases": [
+          "кукурудза"
+        ]
+      },
+      "en": {
+        "name": "Sweet corn",
+        "aliases": [
+          "corn"
+        ]
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "169216",
+    "category": "veg",
+    "unit": "g",
+    "defaultAmount": 100.0,
+    "base": {
+      "caloriesKcal": 79.0,
+      "proteinG": 2.41,
+      "fatG": 0.5,
+      "carbsG": 19.44
+    },
+    "names": {
+      "uk": {
+        "name": "Кукурудза консервована",
+        "aliases": [
+          "кукурудза з банки"
+        ]
+      },
+      "en": {
+        "name": "Canned corn",
+        "aliases": [
+          "corn"
+        ]
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "170419",
+    "category": "veg",
+    "unit": "g",
+    "defaultAmount": 100.0,
+    "base": {
+      "caloriesKcal": 81.0,
+      "proteinG": 5.42,
+      "fatG": 0.4,
+      "carbsG": 14.45
+    },
+    "names": {
+      "uk": {
+        "name": "Горошок зелений",
+        "aliases": [
+          "горох свіжий"
+        ]
+      },
+      "en": {
+        "name": "Green peas",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "170014",
+    "category": "veg",
+    "unit": "g",
+    "defaultAmount": 100.0,
+    "base": {
+      "caloriesKcal": 50.0,
+      "proteinG": 3.09,
+      "fatG": 0.27,
+      "carbsG": 9.25
+    },
+    "names": {
+      "uk": {
+        "name": "Горошок консервований",
+        "aliases": [
+          "горошок з банки"
+        ]
+      },
+      "en": {
+        "name": "Canned green peas",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "169961",
+    "category": "veg",
+    "unit": "g",
+    "defaultAmount": 100.0,
+    "base": {
+      "caloriesKcal": 31.0,
+      "proteinG": 1.83,
+      "fatG": 0.22,
+      "carbsG": 6.97
+    },
+    "names": {
+      "uk": {
+        "name": "Квасоля стручкова",
+        "aliases": [
+          "фасоль стручкова"
+        ]
+      },
+      "en": {
+        "name": "Green beans",
+        "aliases": [
+          "string beans"
+        ]
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "169251",
+    "category": "veg",
+    "unit": "g",
+    "defaultAmount": 100.0,
+    "base": {
+      "caloriesKcal": 22.0,
+      "proteinG": 3.09,
+      "fatG": 0.34,
+      "carbsG": 3.26
+    },
+    "names": {
+      "uk": {
+        "name": "Печериці",
+        "aliases": [
+          "гриби",
+          "шампіньйони"
+        ]
+      },
+      "en": {
+        "name": "Mushrooms",
+        "aliases": [
+          "champignon"
+        ]
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "169276",
+    "category": "veg",
+    "unit": "g",
+    "defaultAmount": 50.0,
+    "base": {
+      "caloriesKcal": 16.0,
+      "proteinG": 0.68,
+      "fatG": 0.1,
+      "carbsG": 3.4
+    },
+    "names": {
+      "uk": {
+        "name": "Редис",
+        "aliases": [
+          "редиска"
+        ]
+      },
+      "en": {
+        "name": "Radish",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "169988",
+    "category": "veg",
+    "unit": "g",
+    "defaultAmount": 50.0,
+    "base": {
+      "caloriesKcal": 14.0,
+      "proteinG": 0.69,
+      "fatG": 0.17,
+      "carbsG": 2.97
+    },
+    "names": {
+      "uk": {
+        "name": "Селера (стебла)",
+        "aliases": [
+          "селера"
+        ]
+      },
+      "en": {
+        "name": "Celery",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "172233",
+    "category": "veg",
+    "unit": "g",
+    "defaultAmount": 10.0,
+    "base": {
+      "caloriesKcal": 43.0,
+      "proteinG": 3.46,
+      "fatG": 1.12,
+      "carbsG": 7.02
+    },
+    "names": {
+      "uk": {
+        "name": "Кріп",
+        "aliases": [
+          "кріп"
+        ]
+      },
+      "en": {
+        "name": "Dill",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "170416",
+    "category": "veg",
+    "unit": "g",
+    "defaultAmount": 10.0,
+    "base": {
+      "caloriesKcal": 36.0,
+      "proteinG": 2.97,
+      "fatG": 0.79,
+      "carbsG": 6.33
+    },
+    "names": {
+      "uk": {
+        "name": "Петрушка",
+        "aliases": [
+          "петрушка зелень"
+        ]
+      },
+      "en": {
+        "name": "Parsley",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "169279",
+    "category": "veg",
+    "unit": "g",
+    "defaultAmount": 100.0,
+    "base": {
+      "caloriesKcal": 19.0,
+      "proteinG": 0.91,
+      "fatG": 0.14,
+      "carbsG": 4.28
+    },
+    "names": {
+      "uk": {
+        "name": "Квашена капуста",
+        "aliases": [
+          "капуста квашена"
+        ]
+      },
+      "en": {
+        "name": "Sauerkraut",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "168558",
+    "category": "veg",
+    "unit": "g",
+    "defaultAmount": 50.0,
+    "base": {
+      "caloriesKcal": 12.0,
+      "proteinG": 0.5,
+      "fatG": 0.3,
+      "carbsG": 2.41
+    },
+    "names": {
+      "uk": {
+        "name": "Огірки солоні",
+        "aliases": [
+          "огірки мариновані",
+          "солоні огірки"
+        ]
+      },
+      "en": {
+        "name": "Pickled cucumbers",
+        "aliases": [
+          "pickles"
+        ]
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "168482",
+    "category": "veg",
+    "unit": "g",
+    "defaultAmount": 150.0,
+    "base": {
+      "caloriesKcal": 86.0,
+      "proteinG": 1.57,
+      "fatG": 0.05,
+      "carbsG": 20.12
+    },
+    "names": {
+      "uk": {
+        "name": "Батат",
+        "aliases": [
+          "солодка картопля"
+        ]
+      },
+      "en": {
+        "name": "Sweet potato",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "168389",
+    "category": "veg",
+    "unit": "g",
+    "defaultAmount": 100.0,
+    "base": {
+      "caloriesKcal": 20.0,
+      "proteinG": 2.2,
+      "fatG": 0.12,
+      "carbsG": 3.88
+    },
+    "names": {
+      "uk": {
+        "name": "Спаржа",
+        "aliases": [
+          "спаржа"
+        ]
+      },
+      "en": {
+        "name": "Asparagus",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "169094",
+    "category": "veg",
+    "unit": "g",
+    "defaultAmount": 30.0,
+    "base": {
+      "caloriesKcal": 116.0,
+      "proteinG": 0.84,
+      "fatG": 10.9,
+      "carbsG": 6.04
+    },
+    "names": {
+      "uk": {
+        "name": "Оливки чорні",
+        "aliases": [
+          "маслини",
+          "оливки"
+        ]
+      },
+      "en": {
+        "name": "Black olives",
+        "aliases": [
+          "olives"
+        ]
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "169979",
+    "category": "veg",
+    "unit": "g",
+    "defaultAmount": 100.0,
+    "base": {
+      "caloriesKcal": 16.0,
+      "proteinG": 1.2,
+      "fatG": 0.2,
+      "carbsG": 3.23
+    },
+    "names": {
+      "uk": {
+        "name": "Пекінська капуста",
+        "aliases": [
+          "капуста пекінська"
+        ]
+      },
+      "en": {
+        "name": "Chinese cabbage",
+        "aliases": [
+          "napa cabbage"
+        ]
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "169977",
+    "category": "veg",
+    "unit": "g",
+    "defaultAmount": 100.0,
+    "base": {
+      "caloriesKcal": 31.0,
+      "proteinG": 1.43,
+      "fatG": 0.16,
+      "carbsG": 7.37
+    },
+    "names": {
+      "uk": {
+        "name": "Капуста червона",
+        "aliases": [
+          "капуста червонокачанна"
+        ]
+      },
+      "en": {
+        "name": "Red cabbage",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "168421",
+    "category": "veg",
+    "unit": "g",
+    "defaultAmount": 50.0,
+    "base": {
+      "caloriesKcal": 35.0,
+      "proteinG": 2.92,
+      "fatG": 1.49,
+      "carbsG": 4.42
+    },
+    "names": {
+      "uk": {
+        "name": "Кейл",
+        "aliases": [
+          "капуста кале",
+          "листова капуста"
+        ]
+      },
+      "en": {
+        "name": "Kale",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "169246",
+    "category": "veg",
+    "unit": "g",
+    "defaultAmount": 50.0,
+    "base": {
+      "caloriesKcal": 61.0,
+      "proteinG": 1.5,
+      "fatG": 0.3,
+      "carbsG": 14.15
+    },
+    "names": {
+      "uk": {
+        "name": "Цибуля-порей",
+        "aliases": [
+          "порей"
+        ]
+      },
+      "en": {
+        "name": "Leek",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "170465",
+    "category": "veg",
+    "unit": "g",
+    "defaultAmount": 100.0,
+    "base": {
+      "caloriesKcal": 28.0,
+      "proteinG": 0.9,
+      "fatG": 0.1,
+      "carbsG": 6.43
+    },
+    "names": {
+      "uk": {
+        "name": "Ріпа",
+        "aliases": [
+          "ріпа"
+        ]
+      },
+      "en": {
+        "name": "Turnip",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "169231",
+    "category": "veg",
+    "unit": "g",
+    "defaultAmount": 10.0,
+    "base": {
+      "caloriesKcal": 80.0,
+      "proteinG": 1.82,
+      "fatG": 0.75,
+      "carbsG": 17.77
+    },
+    "names": {
+      "uk": {
+        "name": "Імбир",
+        "aliases": [
+          "імбир"
+        ]
+      },
+      "en": {
+        "name": "Ginger",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "170106",
+    "category": "veg",
+    "unit": "g",
+    "defaultAmount": 10.0,
+    "base": {
+      "caloriesKcal": 40.0,
+      "proteinG": 1.87,
+      "fatG": 0.44,
+      "carbsG": 8.81
+    },
+    "names": {
+      "uk": {
+        "name": "Перець чилі",
+        "aliases": [
+          "гострий перець"
+        ]
+      },
+      "en": {
+        "name": "Chili pepper",
+        "aliases": [
+          "hot pepper"
+        ]
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "170685",
+    "category": "grain",
+    "unit": "g",
+    "defaultAmount": 60.0,
+    "base": {
+      "caloriesKcal": 346.0,
+      "proteinG": 11.73,
+      "fatG": 2.71,
+      "carbsG": 74.95
+    },
+    "names": {
+      "uk": {
+        "name": "Гречка суха",
+        "aliases": [
+          "гречана крупа",
+          "крупа гречана"
+        ]
+      },
+      "en": {
+        "name": "Buckwheat, dry",
+        "aliases": [
+          "groats"
+        ]
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "170686",
+    "category": "grain",
+    "unit": "g",
+    "defaultAmount": 200.0,
+    "base": {
+      "caloriesKcal": 92.0,
+      "proteinG": 3.38,
+      "fatG": 0.62,
+      "carbsG": 19.94
+    },
+    "names": {
+      "uk": {
+        "name": "Гречка варена",
+        "aliases": [
+          "каша гречана",
+          "гречана каша"
+        ]
+      },
+      "en": {
+        "name": "Buckwheat, cooked",
+        "aliases": [
+          "buckwheat porridge"
+        ]
+      }
+    },
+    "featured": true
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "168877",
+    "category": "grain",
+    "unit": "g",
+    "defaultAmount": 60.0,
+    "base": {
+      "caloriesKcal": 365.0,
+      "proteinG": 7.13,
+      "fatG": 0.66,
+      "carbsG": 79.95
+    },
+    "names": {
+      "uk": {
+        "name": "Рис білий сухий",
+        "aliases": [
+          "рис"
+        ]
+      },
+      "en": {
+        "name": "White rice, dry",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "169753",
+    "category": "grain",
+    "unit": "g",
+    "defaultAmount": 200.0,
+    "base": {
+      "caloriesKcal": 130.0,
+      "proteinG": 2.69,
+      "fatG": 0.28,
+      "carbsG": 28.17
+    },
+    "names": {
+      "uk": {
+        "name": "Рис білий варений",
+        "aliases": [
+          "рис варений"
+        ]
+      },
+      "en": {
+        "name": "White rice, cooked",
+        "aliases": []
+      }
+    },
+    "featured": true
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "169703",
+    "category": "grain",
+    "unit": "g",
+    "defaultAmount": 60.0,
+    "base": {
+      "caloriesKcal": 367.0,
+      "proteinG": 7.54,
+      "fatG": 3.2,
+      "carbsG": 76.25
+    },
+    "names": {
+      "uk": {
+        "name": "Рис бурий сухий",
+        "aliases": [
+          "рис коричневий"
+        ]
+      },
+      "en": {
+        "name": "Brown rice, dry",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "169704",
+    "category": "grain",
+    "unit": "g",
+    "defaultAmount": 200.0,
+    "base": {
+      "caloriesKcal": 123.0,
+      "proteinG": 2.74,
+      "fatG": 0.97,
+      "carbsG": 25.58
+    },
+    "names": {
+      "uk": {
+        "name": "Рис бурий варений",
+        "aliases": [
+          "рис коричневий варений"
+        ]
+      },
+      "en": {
+        "name": "Brown rice, cooked",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "173904",
+    "category": "grain",
+    "unit": "g",
+    "defaultAmount": 50.0,
+    "base": {
+      "caloriesKcal": 379.0,
+      "proteinG": 13.15,
+      "fatG": 6.52,
+      "carbsG": 67.7
+    },
+    "names": {
+      "uk": {
+        "name": "Вівсяні пластівці сухі",
+        "aliases": [
+          "вівсянка",
+          "геркулес",
+          "пластівці вівсяні"
+        ]
+      },
+      "en": {
+        "name": "Rolled oats, dry",
+        "aliases": [
+          "oatmeal"
+        ]
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "173905",
+    "category": "grain",
+    "unit": "g",
+    "defaultAmount": 250.0,
+    "base": {
+      "caloriesKcal": 71.0,
+      "proteinG": 2.54,
+      "fatG": 1.52,
+      "carbsG": 12.0
+    },
+    "names": {
+      "uk": {
+        "name": "Вівсянка на воді",
+        "aliases": [
+          "каша вівсяна",
+          "вівсяна каша"
+        ]
+      },
+      "en": {
+        "name": "Oatmeal cooked with water",
+        "aliases": [
+          "porridge"
+        ]
+      }
+    },
+    "featured": true
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "169736",
+    "category": "grain",
+    "unit": "g",
+    "defaultAmount": 80.0,
+    "base": {
+      "caloriesKcal": 371.0,
+      "proteinG": 13.04,
+      "fatG": 1.51,
+      "carbsG": 74.67
+    },
+    "names": {
+      "uk": {
+        "name": "Макарони сухі",
+        "aliases": [
+          "паста суха",
+          "спагеті сухі"
+        ]
+      },
+      "en": {
+        "name": "Pasta, dry",
+        "aliases": [
+          "spaghetti"
+        ]
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "169737",
+    "category": "grain",
+    "unit": "g",
+    "defaultAmount": 200.0,
+    "base": {
+      "caloriesKcal": 158.0,
+      "proteinG": 5.8,
+      "fatG": 0.93,
+      "carbsG": 30.86
+    },
+    "names": {
+      "uk": {
+        "name": "Макарони варені",
+        "aliases": [
+          "паста варена",
+          "спагеті варені"
+        ]
+      },
+      "en": {
+        "name": "Pasta, cooked",
+        "aliases": [
+          "spaghetti cooked"
+        ]
+      }
+    },
+    "featured": true
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "169702",
+    "category": "grain",
+    "unit": "g",
+    "defaultAmount": 60.0,
+    "base": {
+      "caloriesKcal": 378.0,
+      "proteinG": 11.02,
+      "fatG": 4.22,
+      "carbsG": 72.85
+    },
+    "names": {
+      "uk": {
+        "name": "Пшоно сухе",
+        "aliases": [
+          "пшоняна крупа",
+          "пшоно"
+        ]
+      },
+      "en": {
+        "name": "Millet, dry",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "168871",
+    "category": "grain",
+    "unit": "g",
+    "defaultAmount": 200.0,
+    "base": {
+      "caloriesKcal": 119.0,
+      "proteinG": 3.51,
+      "fatG": 1.0,
+      "carbsG": 23.67
+    },
+    "names": {
+      "uk": {
+        "name": "Пшоняна каша",
+        "aliases": [
+          "пшоно варене",
+          "каша пшоняна"
+        ]
+      },
+      "en": {
+        "name": "Millet, cooked",
+        "aliases": [
+          "millet porridge"
+        ]
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "170688",
+    "category": "grain",
+    "unit": "g",
+    "defaultAmount": 60.0,
+    "base": {
+      "caloriesKcal": 342.0,
+      "proteinG": 12.29,
+      "fatG": 1.33,
+      "carbsG": 75.87
+    },
+    "names": {
+      "uk": {
+        "name": "Булгур сухий",
+        "aliases": [
+          "булгур"
+        ]
+      },
+      "en": {
+        "name": "Bulgur, dry",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "170287",
+    "category": "grain",
+    "unit": "g",
+    "defaultAmount": 200.0,
+    "base": {
+      "caloriesKcal": 83.0,
+      "proteinG": 3.08,
+      "fatG": 0.24,
+      "carbsG": 18.58
+    },
+    "names": {
+      "uk": {
+        "name": "Булгур варений",
+        "aliases": [
+          "булгур варений"
+        ]
+      },
+      "en": {
+        "name": "Bulgur, cooked",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "169715",
+    "category": "grain",
+    "unit": "g",
+    "defaultAmount": 50.0,
+    "base": {
+      "caloriesKcal": 360.0,
+      "proteinG": 12.68,
+      "fatG": 1.05,
+      "carbsG": 72.83
+    },
+    "names": {
+      "uk": {
+        "name": "Манна крупа",
+        "aliases": [
+          "манка",
+          "манна каша суха"
+        ]
+      },
+      "en": {
+        "name": "Semolina",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "169699",
+    "category": "grain",
+    "unit": "g",
+    "defaultAmount": 60.0,
+    "base": {
+      "caloriesKcal": 376.0,
+      "proteinG": 12.76,
+      "fatG": 0.64,
+      "carbsG": 77.43
+    },
+    "names": {
+      "uk": {
+        "name": "Кускус сухий",
+        "aliases": [
+          "кускус"
+        ]
+      },
+      "en": {
+        "name": "Couscous, dry",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "169700",
+    "category": "grain",
+    "unit": "g",
+    "defaultAmount": 200.0,
+    "base": {
+      "caloriesKcal": 112.0,
+      "proteinG": 3.79,
+      "fatG": 0.16,
+      "carbsG": 23.22
+    },
+    "names": {
+      "uk": {
+        "name": "Кускус варений",
+        "aliases": [
+          "кускус варений"
+        ]
+      },
+      "en": {
+        "name": "Couscous, cooked",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "170284",
+    "category": "grain",
+    "unit": "g",
+    "defaultAmount": 60.0,
+    "base": {
+      "caloriesKcal": 352.0,
+      "proteinG": 9.91,
+      "fatG": 1.16,
+      "carbsG": 77.72
+    },
+    "names": {
+      "uk": {
+        "name": "Перлова крупа суха",
+        "aliases": [
+          "перловка"
+        ]
+      },
+      "en": {
+        "name": "Pearl barley, dry",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "170285",
+    "category": "grain",
+    "unit": "g",
+    "defaultAmount": 200.0,
+    "base": {
+      "caloriesKcal": 123.0,
+      "proteinG": 2.26,
+      "fatG": 0.44,
+      "carbsG": 28.22
+    },
+    "names": {
+      "uk": {
+        "name": "Перловка варена",
+        "aliases": [
+          "каша перлова"
+        ]
+      },
+      "en": {
+        "name": "Pearl barley, cooked",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "168894",
+    "category": "grain",
+    "unit": "g",
+    "defaultAmount": 100.0,
+    "base": {
+      "caloriesKcal": 364.0,
+      "proteinG": 10.33,
+      "fatG": 0.98,
+      "carbsG": 76.31
+    },
+    "names": {
+      "uk": {
+        "name": "Борошно пшеничне",
+        "aliases": [
+          "мука пшенична",
+          "борошно"
+        ]
+      },
+      "en": {
+        "name": "Wheat flour",
+        "aliases": [
+          "all-purpose flour"
+        ]
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "169697",
+    "category": "grain",
+    "unit": "g",
+    "defaultAmount": 100.0,
+    "base": {
+      "caloriesKcal": 362.0,
+      "proteinG": 8.12,
+      "fatG": 3.59,
+      "carbsG": 76.89
+    },
+    "names": {
+      "uk": {
+        "name": "Кукурудзяна крупа",
+        "aliases": [
+          "кукурудзяне борошно",
+          "мамалига суха"
+        ]
+      },
+      "en": {
+        "name": "Cornmeal",
+        "aliases": [
+          "polenta"
+        ]
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "168874",
+    "category": "grain",
+    "unit": "g",
+    "defaultAmount": 60.0,
+    "base": {
+      "caloriesKcal": 368.0,
+      "proteinG": 14.12,
+      "fatG": 6.07,
+      "carbsG": 64.16
+    },
+    "names": {
+      "uk": {
+        "name": "Кіноа суха",
+        "aliases": [
+          "кіноа"
+        ]
+      },
+      "en": {
+        "name": "Quinoa, dry",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "168917",
+    "category": "grain",
+    "unit": "g",
+    "defaultAmount": 200.0,
+    "base": {
+      "caloriesKcal": 120.0,
+      "proteinG": 4.4,
+      "fatG": 1.92,
+      "carbsG": 21.3
+    },
+    "names": {
+      "uk": {
+        "name": "Кіноа варена",
+        "aliases": [
+          "кіноа варена"
+        ]
+      },
+      "en": {
+        "name": "Quinoa, cooked",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "172684",
+    "category": "bread",
+    "unit": "pcs",
+    "defaultAmount": 2.0,
+    "base": {
+      "caloriesKcal": 82.88,
+      "proteinG": 2.72,
+      "fatG": 1.06,
+      "carbsG": 15.46
+    },
+    "names": {
+      "uk": {
+        "name": "Хліб житній",
+        "aliases": [
+          "чорний хліб",
+          "житній хліб"
+        ]
+      },
+      "en": {
+        "name": "Rye bread",
+        "aliases": [
+          "slice"
+        ]
+      }
+    },
+    "featured": true
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "167532",
+    "category": "bread",
+    "unit": "pcs",
+    "defaultAmount": 2.0,
+    "base": {
+      "caloriesKcal": 66.64,
+      "proteinG": 2.98,
+      "fatG": 0.6,
+      "carbsG": 12.29
+    },
+    "names": {
+      "uk": {
+        "name": "Хліб білий",
+        "aliases": [
+          "батон",
+          "білий хліб",
+          "нарізний батон"
+        ]
+      },
+      "en": {
+        "name": "White bread",
+        "aliases": [
+          "slice"
+        ]
+      }
+    },
+    "featured": true
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "172688",
+    "category": "bread",
+    "unit": "pcs",
+    "defaultAmount": 2.0,
+    "base": {
+      "caloriesKcal": 80.64,
+      "proteinG": 3.98,
+      "fatG": 1.12,
+      "carbsG": 13.67
+    },
+    "names": {
+      "uk": {
+        "name": "Хліб цільнозерновий",
+        "aliases": [
+          "цільнозерновий хліб"
+        ]
+      },
+      "en": {
+        "name": "Whole wheat bread",
+        "aliases": [
+          "wholegrain bread"
+        ]
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "174925",
+    "category": "bread",
+    "unit": "pcs",
+    "defaultAmount": 2.0,
+    "base": {
+      "caloriesKcal": 78.3,
+      "proteinG": 2.43,
+      "fatG": 1.08,
+      "carbsG": 14.72
+    },
+    "names": {
+      "uk": {
+        "name": "Тост білий",
+        "aliases": [
+          "грінки",
+          "тост"
+        ]
+      },
+      "en": {
+        "name": "White toast",
+        "aliases": [
+          "toast"
+        ]
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "174915",
+    "category": "bread",
+    "unit": "pcs",
+    "defaultAmount": 1.0,
+    "base": {
+      "caloriesKcal": 165.0,
+      "proteinG": 5.46,
+      "fatG": 0.72,
+      "carbsG": 33.42
+    },
+    "names": {
+      "uk": {
+        "name": "Лаваш (піта)",
+        "aliases": [
+          "піта",
+          "лаваш"
+        ]
+      },
+      "en": {
+        "name": "Pita bread",
+        "aliases": [
+          "pita"
+        ]
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "172796",
+    "category": "bread",
+    "unit": "pcs",
+    "defaultAmount": 1.0,
+    "base": {
+      "caloriesKcal": 122.76,
+      "proteinG": 4.3,
+      "fatG": 1.72,
+      "carbsG": 22.05
+    },
+    "names": {
+      "uk": {
+        "name": "Булочка для бургера",
+        "aliases": [
+          "булочка"
+        ]
+      },
+      "en": {
+        "name": "Hamburger bun",
+        "aliases": [
+          "bun"
+        ]
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "174899",
+    "category": "bread",
+    "unit": "pcs",
+    "defaultAmount": 1.0,
+    "base": {
+      "caloriesKcal": 261.36,
+      "proteinG": 10.45,
+      "fatG": 1.31,
+      "carbsG": 51.86
+    },
+    "names": {
+      "uk": {
+        "name": "Бейгл",
+        "aliases": [
+          "бейгл",
+          "бублик"
+        ]
+      },
+      "en": {
+        "name": "Bagel",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "172746",
+    "category": "bread",
+    "unit": "g",
+    "defaultAmount": 20.0,
+    "base": {
+      "caloriesKcal": 418.0,
+      "proteinG": 9.46,
+      "fatG": 8.64,
+      "carbsG": 74.05
+    },
+    "names": {
+      "uk": {
+        "name": "Крекер солоний",
+        "aliases": [
+          "крекери"
+        ]
+      },
+      "en": {
+        "name": "Saltine crackers",
+        "aliases": [
+          "crackers"
+        ]
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "172744",
+    "category": "bread",
+    "unit": "g",
+    "defaultAmount": 20.0,
+    "base": {
+      "caloriesKcal": 334.0,
+      "proteinG": 9.6,
+      "fatG": 0.9,
+      "carbsG": 80.4
+    },
+    "names": {
+      "uk": {
+        "name": "Хлібці житні",
+        "aliases": [
+          "сухарики житні"
+        ]
+      },
+      "en": {
+        "name": "Rye crispbread",
+        "aliases": [
+          "crispbread"
+        ]
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "174648",
+    "category": "grain",
+    "unit": "g",
+    "defaultAmount": 40.0,
+    "base": {
+      "caloriesKcal": 384.0,
+      "proteinG": 5.9,
+      "fatG": 0.91,
+      "carbsG": 88.01
+    },
+    "names": {
+      "uk": {
+        "name": "Кукурудзяні пластівці",
+        "aliases": [
+          "сухий сніданок",
+          "пластівці кукурудзяні"
+        ]
+      },
+      "en": {
+        "name": "Corn flakes",
+        "aliases": [
+          "cereal"
+        ]
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "171646",
+    "category": "grain",
+    "unit": "g",
+    "defaultAmount": 50.0,
+    "base": {
+      "caloriesKcal": 489.0,
+      "proteinG": 13.67,
+      "fatG": 24.31,
+      "carbsG": 53.88
+    },
+    "names": {
+      "uk": {
+        "name": "Гранола",
+        "aliases": [
+          "мюслі",
+          "гранола"
+        ]
+      },
+      "en": {
+        "name": "Granola",
+        "aliases": [
+          "muesli"
+        ]
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "175036",
+    "category": "bread",
+    "unit": "pcs",
+    "defaultAmount": 1.0,
+    "base": {
+      "caloriesKcal": 52.32,
+      "proteinG": 1.37,
+      "fatG": 0.68,
+      "carbsG": 10.71
+    },
+    "names": {
+      "uk": {
+        "name": "Тортилья кукурудзяна",
+        "aliases": [
+          "тортилья"
+        ]
+      },
+      "en": {
+        "name": "Corn tortilla",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "167535",
+    "category": "bread",
+    "unit": "pcs",
+    "defaultAmount": 1.0,
+    "base": {
+      "caloriesKcal": 145.53,
+      "proteinG": 3.92,
+      "fatG": 3.71,
+      "carbsG": 24.14
+    },
+    "names": {
+      "uk": {
+        "name": "Тортилья пшенична",
+        "aliases": [
+          "тортилья"
+        ]
+      },
+      "en": {
+        "name": "Flour tortilla",
+        "aliases": [
+          "wrap"
+        ]
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "171265",
+    "category": "dairy",
+    "unit": "ml",
+    "defaultAmount": 200.0,
+    "base": {
+      "caloriesKcal": 61.0,
+      "proteinG": 3.15,
+      "fatG": 3.25,
+      "carbsG": 4.8
+    },
+    "names": {
+      "uk": {
+        "name": "Молоко 3,2%",
+        "aliases": [
+          "молоко цільне",
+          "молоко"
+        ]
+      },
+      "en": {
+        "name": "Whole milk 3.25%",
+        "aliases": [
+          "milk"
+        ]
+      }
+    },
+    "featured": true
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "171267",
+    "category": "dairy",
+    "unit": "ml",
+    "defaultAmount": 200.0,
+    "base": {
+      "caloriesKcal": 50.0,
+      "proteinG": 3.3,
+      "fatG": 1.98,
+      "carbsG": 4.8
+    },
+    "names": {
+      "uk": {
+        "name": "Молоко 2%",
+        "aliases": [
+          "молоко 2,5%",
+          "молоко знежирене частково"
+        ]
+      },
+      "en": {
+        "name": "Reduced fat milk 2%",
+        "aliases": [
+          "milk"
+        ]
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "171269",
+    "category": "dairy",
+    "unit": "ml",
+    "defaultAmount": 200.0,
+    "base": {
+      "caloriesKcal": 34.0,
+      "proteinG": 3.37,
+      "fatG": 0.08,
+      "carbsG": 4.96
+    },
+    "names": {
+      "uk": {
+        "name": "Молоко знежирене",
+        "aliases": [
+          "молоко 0%"
+        ]
+      },
+      "en": {
+        "name": "Skim milk",
+        "aliases": [
+          "nonfat milk"
+        ]
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "170904",
+    "category": "dairy",
+    "unit": "ml",
+    "defaultAmount": 200.0,
+    "base": {
+      "caloriesKcal": 43.0,
+      "proteinG": 3.79,
+      "fatG": 1.02,
+      "carbsG": 4.77
+    },
+    "names": {
+      "uk": {
+        "name": "Кефір",
+        "aliases": [
+          "кефір 1%",
+          "кефір нежирний"
+        ]
+      },
+      "en": {
+        "name": "Kefir",
+        "aliases": []
+      }
+    },
+    "featured": true
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "171284",
+    "category": "dairy",
+    "unit": "g",
+    "defaultAmount": 150.0,
+    "base": {
+      "caloriesKcal": 61.0,
+      "proteinG": 3.47,
+      "fatG": 3.25,
+      "carbsG": 4.66
+    },
+    "names": {
+      "uk": {
+        "name": "Йогурт натуральний",
+        "aliases": [
+          "йогурт без добавок",
+          "йогурт"
+        ]
+      },
+      "en": {
+        "name": "Plain whole milk yogurt",
+        "aliases": [
+          "yogurt"
+        ]
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "170886",
+    "category": "dairy",
+    "unit": "g",
+    "defaultAmount": 150.0,
+    "base": {
+      "caloriesKcal": 63.0,
+      "proteinG": 5.25,
+      "fatG": 1.55,
+      "carbsG": 7.04
+    },
+    "names": {
+      "uk": {
+        "name": "Йогурт нежирний",
+        "aliases": [
+          "йогурт 1,5%",
+          "йогурт натуральний"
+        ]
+      },
+      "en": {
+        "name": "Plain low-fat yogurt",
+        "aliases": [
+          "yogurt"
+        ]
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "170903",
+    "category": "dairy",
+    "unit": "g",
+    "defaultAmount": 150.0,
+    "base": {
+      "caloriesKcal": 73.0,
+      "proteinG": 9.95,
+      "fatG": 1.92,
+      "carbsG": 3.94
+    },
+    "names": {
+      "uk": {
+        "name": "Грецький йогурт",
+        "aliases": [
+          "йогурт грецький"
+        ]
+      },
+      "en": {
+        "name": "Greek yogurt",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "173417",
+    "category": "dairy",
+    "unit": "g",
+    "defaultAmount": 100.0,
+    "base": {
+      "caloriesKcal": 72.0,
+      "proteinG": 12.39,
+      "fatG": 1.02,
+      "carbsG": 2.72
+    },
+    "names": {
+      "uk": {
+        "name": "Сир кисломолочний 1%",
+        "aliases": [
+          "творог",
+          "творог 1%",
+          "сир кисломолочний"
+        ]
+      },
+      "en": {
+        "name": "Cottage cheese 1%",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "172182",
+    "category": "dairy",
+    "unit": "g",
+    "defaultAmount": 100.0,
+    "base": {
+      "caloriesKcal": 81.0,
+      "proteinG": 10.45,
+      "fatG": 2.27,
+      "carbsG": 4.76
+    },
+    "names": {
+      "uk": {
+        "name": "Сир кисломолочний 2%",
+        "aliases": [
+          "творог 2%",
+          "сир кисломолочний"
+        ]
+      },
+      "en": {
+        "name": "Cottage cheese 2%",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "172179",
+    "category": "dairy",
+    "unit": "g",
+    "defaultAmount": 100.0,
+    "base": {
+      "caloriesKcal": 98.0,
+      "proteinG": 11.12,
+      "fatG": 4.3,
+      "carbsG": 3.38
+    },
+    "names": {
+      "uk": {
+        "name": "Сир кисломолочний 4%",
+        "aliases": [
+          "творог 5%",
+          "творог жирний",
+          "сир кисломолочний"
+        ]
+      },
+      "en": {
+        "name": "Cottage cheese 4%",
+        "aliases": []
+      }
+    },
+    "featured": true
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "171257",
+    "category": "dairy",
+    "unit": "g",
+    "defaultAmount": 20.0,
+    "base": {
+      "caloriesKcal": 198.0,
+      "proteinG": 2.44,
+      "fatG": 19.35,
+      "carbsG": 4.63
+    },
+    "names": {
+      "uk": {
+        "name": "Сметана жирна",
+        "aliases": [
+          "сметана 20%",
+          "сметана"
+        ]
+      },
+      "en": {
+        "name": "Sour cream",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "171256",
+    "category": "dairy",
+    "unit": "g",
+    "defaultAmount": 20.0,
+    "base": {
+      "caloriesKcal": 135.0,
+      "proteinG": 2.94,
+      "fatG": 12.0,
+      "carbsG": 4.26
+    },
+    "names": {
+      "uk": {
+        "name": "Сметана нежирна",
+        "aliases": [
+          "сметана 10%",
+          "сметана"
+        ]
+      },
+      "en": {
+        "name": "Light sour cream",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "170859",
+    "category": "dairy",
+    "unit": "g",
+    "defaultAmount": 30.0,
+    "base": {
+      "caloriesKcal": 340.0,
+      "proteinG": 2.84,
+      "fatG": 36.08,
+      "carbsG": 2.84
+    },
+    "names": {
+      "uk": {
+        "name": "Вершки 33%",
+        "aliases": [
+          "вершки жирні"
+        ]
+      },
+      "en": {
+        "name": "Heavy cream",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "171255",
+    "category": "dairy",
+    "unit": "g",
+    "defaultAmount": 30.0,
+    "base": {
+      "caloriesKcal": 131.0,
+      "proteinG": 3.13,
+      "fatG": 11.5,
+      "carbsG": 4.3
+    },
+    "names": {
+      "uk": {
+        "name": "Вершки 10%",
+        "aliases": [
+          "вершки",
+          "вершки легкі"
+        ]
+      },
+      "en": {
+        "name": "Half and half",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "173410",
+    "category": "dairy",
+    "unit": "g",
+    "defaultAmount": 10.0,
+    "base": {
+      "caloriesKcal": 717.0,
+      "proteinG": 0.85,
+      "fatG": 81.11,
+      "carbsG": 0.06
+    },
+    "names": {
+      "uk": {
+        "name": "Масло вершкове",
+        "aliases": [
+          "масло вершкове 82%",
+          "масло"
+        ]
+      },
+      "en": {
+        "name": "Butter",
+        "aliases": []
+      }
+    },
+    "featured": true
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "170899",
+    "category": "dairy",
+    "unit": "g",
+    "defaultAmount": 30.0,
+    "base": {
+      "caloriesKcal": 410.0,
+      "proteinG": 24.25,
+      "fatG": 33.82,
+      "carbsG": 2.13
+    },
+    "names": {
+      "uk": {
+        "name": "Сир чеддер",
+        "aliases": [
+          "сир твердий",
+          "чеддер"
+        ]
+      },
+      "en": {
+        "name": "Cheddar cheese",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "170845",
+    "category": "dairy",
+    "unit": "g",
+    "defaultAmount": 30.0,
+    "base": {
+      "caloriesKcal": 299.0,
+      "proteinG": 22.17,
+      "fatG": 22.14,
+      "carbsG": 2.4
+    },
+    "names": {
+      "uk": {
+        "name": "Моцарела",
+        "aliases": [
+          "моцарела",
+          "сир моцарела"
+        ]
+      },
+      "en": {
+        "name": "Mozzarella",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "170848",
+    "category": "dairy",
+    "unit": "g",
+    "defaultAmount": 20.0,
+    "base": {
+      "caloriesKcal": 392.0,
+      "proteinG": 35.75,
+      "fatG": 25.0,
+      "carbsG": 3.22
+    },
+    "names": {
+      "uk": {
+        "name": "Пармезан",
+        "aliases": [
+          "сир пармезан",
+          "сир твердий"
+        ]
+      },
+      "en": {
+        "name": "Parmesan",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "173420",
+    "category": "dairy",
+    "unit": "g",
+    "defaultAmount": 30.0,
+    "base": {
+      "caloriesKcal": 265.0,
+      "proteinG": 14.21,
+      "fatG": 21.49,
+      "carbsG": 3.88
+    },
+    "names": {
+      "uk": {
+        "name": "Бринза (фета)",
+        "aliases": [
+          "фета",
+          "бринза",
+          "сир фета"
+        ]
+      },
+      "en": {
+        "name": "Feta",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "171251",
+    "category": "dairy",
+    "unit": "g",
+    "defaultAmount": 30.0,
+    "base": {
+      "caloriesKcal": 393.0,
+      "proteinG": 26.96,
+      "fatG": 30.99,
+      "carbsG": 1.44
+    },
+    "names": {
+      "uk": {
+        "name": "Сир швейцарський",
+        "aliases": [
+          "сир твердий",
+          "сир"
+        ]
+      },
+      "en": {
+        "name": "Swiss cheese",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "171241",
+    "category": "dairy",
+    "unit": "g",
+    "defaultAmount": 30.0,
+    "base": {
+      "caloriesKcal": 356.0,
+      "proteinG": 24.94,
+      "fatG": 27.44,
+      "carbsG": 2.22
+    },
+    "names": {
+      "uk": {
+        "name": "Сир гауда",
+        "aliases": [
+          "гауда",
+          "сир"
+        ]
+      },
+      "en": {
+        "name": "Gouda",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "173419",
+    "category": "dairy",
+    "unit": "g",
+    "defaultAmount": 30.0,
+    "base": {
+      "caloriesKcal": 357.0,
+      "proteinG": 24.99,
+      "fatG": 28.57,
+      "carbsG": 1.43
+    },
+    "names": {
+      "uk": {
+        "name": "Сир едам",
+        "aliases": [
+          "едам",
+          "сир"
+        ]
+      },
+      "en": {
+        "name": "Edam",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "172177",
+    "category": "dairy",
+    "unit": "g",
+    "defaultAmount": 30.0,
+    "base": {
+      "caloriesKcal": 334.0,
+      "proteinG": 20.75,
+      "fatG": 27.68,
+      "carbsG": 0.45
+    },
+    "names": {
+      "uk": {
+        "name": "Бри",
+        "aliases": [
+          "сир бри",
+          "сир"
+        ]
+      },
+      "en": {
+        "name": "Brie",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "173418",
+    "category": "dairy",
+    "unit": "g",
+    "defaultAmount": 20.0,
+    "base": {
+      "caloriesKcal": 350.0,
+      "proteinG": 6.15,
+      "fatG": 34.44,
+      "carbsG": 5.52
+    },
+    "names": {
+      "uk": {
+        "name": "Вершковий сир",
+        "aliases": [
+          "сир вершковий",
+          "крем-чіз"
+        ]
+      },
+      "en": {
+        "name": "Cream cheese",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "170851",
+    "category": "dairy",
+    "unit": "g",
+    "defaultAmount": 50.0,
+    "base": {
+      "caloriesKcal": 150.0,
+      "proteinG": 7.54,
+      "fatG": 10.18,
+      "carbsG": 7.27
+    },
+    "names": {
+      "uk": {
+        "name": "Рикота",
+        "aliases": [
+          "сир рикота"
+        ]
+      },
+      "en": {
+        "name": "Ricotta",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "167575",
+    "category": "dairy",
+    "unit": "g",
+    "defaultAmount": 70.0,
+    "base": {
+      "caloriesKcal": 207.0,
+      "proteinG": 3.5,
+      "fatG": 11.0,
+      "carbsG": 23.6
+    },
+    "names": {
+      "uk": {
+        "name": "Морозиво пломбір",
+        "aliases": [
+          "морозиво",
+          "морозиво ванільне"
+        ]
+      },
+      "en": {
+        "name": "Vanilla ice cream",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "170881",
+    "category": "dairy",
+    "unit": "ml",
+    "defaultAmount": 200.0,
+    "base": {
+      "caloriesKcal": 64.0,
+      "proteinG": 3.46,
+      "fatG": 1.11,
+      "carbsG": 10.15
+    },
+    "names": {
+      "uk": {
+        "name": "Шоколадне молоко",
+        "aliases": [
+          "какао з молоком",
+          "молоко шоколадне"
+        ]
+      },
+      "en": {
+        "name": "Chocolate milk",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "171287",
+    "category": "egg",
+    "unit": "pcs",
+    "defaultAmount": 2.0,
+    "base": {
+      "caloriesKcal": 71.5,
+      "proteinG": 6.28,
+      "fatG": 4.75,
+      "carbsG": 0.36
+    },
+    "names": {
+      "uk": {
+        "name": "Яйце куряче сире",
+        "aliases": [
+          "яйце",
+          "яйця",
+          "яйця курячі"
+        ]
+      },
+      "en": {
+        "name": "Chicken egg, raw",
+        "aliases": [
+          "eggs"
+        ]
+      }
+    },
+    "featured": true
+  },
+  {
+    "source": "usda_fndds",
+    "sourceId": "2707154",
+    "category": "egg",
+    "unit": "pcs",
+    "defaultAmount": 2.0,
+    "base": {
+      "caloriesKcal": 71.5,
+      "proteinG": 6.2,
+      "fatG": 4.98,
+      "carbsG": 0.48
+    },
+    "names": {
+      "uk": {
+        "name": "Яйце варене",
+        "aliases": [
+          "яйця варені",
+          "яйце круто",
+          "яйце всмятку"
+        ]
+      },
+      "en": {
+        "name": "Boiled egg",
+        "aliases": [
+          "hard-boiled egg"
+        ]
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_fndds",
+    "sourceId": "2707158",
+    "category": "egg",
+    "unit": "pcs",
+    "defaultAmount": 2.0,
+    "base": {
+      "caloriesKcal": 105.6,
+      "proteinG": 6.36,
+      "fatG": 8.7,
+      "carbsG": 0.5
+    },
+    "names": {
+      "uk": {
+        "name": "Яєчня",
+        "aliases": [
+          "яйця смажені",
+          "яєшня",
+          "глазунья"
+        ]
+      },
+      "en": {
+        "name": "Fried eggs",
+        "aliases": [
+          "egg fried",
+          "sunny side up"
+        ]
+      }
+    },
+    "featured": true
+  },
+  {
+    "source": "usda_fndds",
+    "sourceId": "2707200",
+    "category": "egg",
+    "unit": "pcs",
+    "defaultAmount": 2.0,
+    "base": {
+      "caloriesKcal": 105.6,
+      "proteinG": 6.36,
+      "fatG": 8.7,
+      "carbsG": 0.5
+    },
+    "names": {
+      "uk": {
+        "name": "Омлет",
+        "aliases": [
+          "яєчня-болтанка",
+          "омлет",
+          "яйця болтанка"
+        ]
+      },
+      "en": {
+        "name": "Omelet or scrambled eggs",
+        "aliases": [
+          "omelette",
+          "scrambled"
+        ]
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "172183",
+    "category": "egg",
+    "unit": "pcs",
+    "defaultAmount": 2.0,
+    "base": {
+      "caloriesKcal": 17.16,
+      "proteinG": 3.6,
+      "fatG": 0.06,
+      "carbsG": 0.24
+    },
+    "names": {
+      "uk": {
+        "name": "Яєчний білок",
+        "aliases": [
+          "білок яйця"
+        ]
+      },
+      "en": {
+        "name": "Egg white",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "172184",
+    "category": "egg",
+    "unit": "pcs",
+    "defaultAmount": 2.0,
+    "base": {
+      "caloriesKcal": 54.74,
+      "proteinG": 2.7,
+      "fatG": 4.51,
+      "carbsG": 0.61
+    },
+    "names": {
+      "uk": {
+        "name": "Яєчний жовток",
+        "aliases": [
+          "жовток яйця"
+        ]
+      },
+      "en": {
+        "name": "Egg yolk",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "172191",
+    "category": "egg",
+    "unit": "pcs",
+    "defaultAmount": 5.0,
+    "base": {
+      "caloriesKcal": 14.22,
+      "proteinG": 1.17,
+      "fatG": 1.0,
+      "carbsG": 0.04
+    },
+    "names": {
+      "uk": {
+        "name": "Перепелине яйце",
+        "aliases": [
+          "яйця перепелині"
+        ]
+      },
+      "en": {
+        "name": "Quail egg",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "171077",
+    "category": "meat",
+    "unit": "g",
+    "defaultAmount": 150.0,
+    "base": {
+      "caloriesKcal": 120.0,
+      "proteinG": 22.5,
+      "fatG": 2.62,
+      "carbsG": 0
+    },
+    "names": {
+      "uk": {
+        "name": "Куряча грудка сира",
+        "aliases": [
+          "куряче філе",
+          "грудка куряча",
+          "філе курячої грудки"
+        ]
+      },
+      "en": {
+        "name": "Chicken breast, raw",
+        "aliases": [
+          "chicken fillet"
+        ]
+      }
+    },
+    "featured": true
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "171477",
+    "category": "meat",
+    "unit": "g",
+    "defaultAmount": 150.0,
+    "base": {
+      "caloriesKcal": 165.0,
+      "proteinG": 31.02,
+      "fatG": 3.57,
+      "carbsG": 0
+    },
+    "names": {
+      "uk": {
+        "name": "Куряча грудка варена",
+        "aliases": [
+          "курка варена",
+          "куряче філе варене",
+          "запечена курка"
+        ]
+      },
+      "en": {
+        "name": "Chicken breast, cooked",
+        "aliases": [
+          "roasted chicken breast"
+        ]
+      }
+    },
+    "featured": true
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "171078",
+    "category": "meat",
+    "unit": "g",
+    "defaultAmount": 150.0,
+    "base": {
+      "caloriesKcal": 187.0,
+      "proteinG": 33.44,
+      "fatG": 4.71,
+      "carbsG": 0.51
+    },
+    "names": {
+      "uk": {
+        "name": "Куряча грудка смажена",
+        "aliases": [
+          "курка смажена",
+          "куряче філе смажене"
+        ]
+      },
+      "en": {
+        "name": "Chicken breast, fried",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "173619",
+    "category": "meat",
+    "unit": "g",
+    "defaultAmount": 150.0,
+    "base": {
+      "caloriesKcal": 120.0,
+      "proteinG": 19.16,
+      "fatG": 4.22,
+      "carbsG": 0
+    },
+    "names": {
+      "uk": {
+        "name": "Куряче стегно сире",
+        "aliases": [
+          "стегно куряче",
+          "куряча гомілка"
+        ]
+      },
+      "en": {
+        "name": "Chicken leg, raw",
+        "aliases": [
+          "thigh drumstick"
+        ]
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "172388",
+    "category": "meat",
+    "unit": "g",
+    "defaultAmount": 150.0,
+    "base": {
+      "caloriesKcal": 179.0,
+      "proteinG": 24.76,
+      "fatG": 8.15,
+      "carbsG": 0
+    },
+    "names": {
+      "uk": {
+        "name": "Куряче стегно запечене",
+        "aliases": [
+          "стегно куряче",
+          "курка запечена"
+        ]
+      },
+      "en": {
+        "name": "Chicken thigh, roasted",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "171450",
+    "category": "meat",
+    "unit": "g",
+    "defaultAmount": 150.0,
+    "base": {
+      "caloriesKcal": 239.0,
+      "proteinG": 27.3,
+      "fatG": 13.6,
+      "carbsG": 0
+    },
+    "names": {
+      "uk": {
+        "name": "Курка запечена зі шкіркою",
+        "aliases": [
+          "курка гриль",
+          "курка запечена"
+        ]
+      },
+      "en": {
+        "name": "Roast chicken with skin",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "171447",
+    "category": "meat",
+    "unit": "g",
+    "defaultAmount": 150.0,
+    "base": {
+      "caloriesKcal": 215.0,
+      "proteinG": 18.6,
+      "fatG": 15.06,
+      "carbsG": 0
+    },
+    "names": {
+      "uk": {
+        "name": "Курка зі шкіркою сира",
+        "aliases": [
+          "курка",
+          "тушка курки"
+        ]
+      },
+      "en": {
+        "name": "Chicken with skin, raw",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "171098",
+    "category": "meat",
+    "unit": "g",
+    "defaultAmount": 150.0,
+    "base": {
+      "caloriesKcal": 114.0,
+      "proteinG": 23.66,
+      "fatG": 1.48,
+      "carbsG": 0.14
+    },
+    "names": {
+      "uk": {
+        "name": "Грудка індички сира",
+        "aliases": [
+          "індичка",
+          "філе індички"
+        ]
+      },
+      "en": {
+        "name": "Turkey breast, raw",
+        "aliases": [
+          "turkey"
+        ]
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_fndds",
+    "sourceId": "2706133",
+    "category": "meat",
+    "unit": "g",
+    "defaultAmount": 150.0,
+    "base": {
+      "caloriesKcal": 211.0,
+      "proteinG": 26.87,
+      "fatG": 11.5,
+      "carbsG": 0
+    },
+    "names": {
+      "uk": {
+        "name": "Фарш індички",
+        "aliases": [
+          "індичка фарш"
+        ]
+      },
+      "en": {
+        "name": "Ground turkey",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "174036",
+    "category": "meat",
+    "unit": "g",
+    "defaultAmount": 150.0,
+    "base": {
+      "caloriesKcal": 254.0,
+      "proteinG": 17.17,
+      "fatG": 20.0,
+      "carbsG": 0
+    },
+    "names": {
+      "uk": {
+        "name": "Яловичий фарш 20%",
+        "aliases": [
+          "фарш",
+          "фарш яловичий"
+        ]
+      },
+      "en": {
+        "name": "Ground beef 20% fat, raw",
+        "aliases": [
+          "minced beef"
+        ]
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "171796",
+    "category": "meat",
+    "unit": "g",
+    "defaultAmount": 150.0,
+    "base": {
+      "caloriesKcal": 215.0,
+      "proteinG": 18.59,
+      "fatG": 15.0,
+      "carbsG": 0
+    },
+    "names": {
+      "uk": {
+        "name": "Яловичий фарш 15%",
+        "aliases": [
+          "фарш",
+          "фарш яловичий"
+        ]
+      },
+      "en": {
+        "name": "Ground beef 15% fat, raw",
+        "aliases": [
+          "minced beef"
+        ]
+      }
+    },
+    "featured": true
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "174030",
+    "category": "meat",
+    "unit": "g",
+    "defaultAmount": 150.0,
+    "base": {
+      "caloriesKcal": 176.0,
+      "proteinG": 20.0,
+      "fatG": 10.0,
+      "carbsG": 0
+    },
+    "names": {
+      "uk": {
+        "name": "Яловичий фарш 10%",
+        "aliases": [
+          "фарш",
+          "фарш яловичий пісний"
+        ]
+      },
+      "en": {
+        "name": "Ground beef 10% fat, raw",
+        "aliases": [
+          "lean minced beef"
+        ]
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "174033",
+    "category": "meat",
+    "unit": "g",
+    "defaultAmount": 150.0,
+    "base": {
+      "caloriesKcal": 232.0,
+      "proteinG": 24.62,
+      "fatG": 14.02,
+      "carbsG": 0
+    },
+    "names": {
+      "uk": {
+        "name": "Яловича котлета смажена",
+        "aliases": [
+          "котлета",
+          "бургер",
+          "котлета яловича"
+        ]
+      },
+      "en": {
+        "name": "Beef patty, cooked",
+        "aliases": [
+          "burger patty"
+        ]
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "170235",
+    "category": "meat",
+    "unit": "g",
+    "defaultAmount": 150.0,
+    "base": {
+      "caloriesKcal": 207.0,
+      "proteinG": 36.12,
+      "fatG": 5.8,
+      "carbsG": 0
+    },
+    "names": {
+      "uk": {
+        "name": "Яловичина варена (пісна)",
+        "aliases": [
+          "яловичина тушкована",
+          "м'ясо яловичине",
+          "яловичина"
+        ]
+      },
+      "en": {
+        "name": "Lean beef, cooked",
+        "aliases": [
+          "braised beef"
+        ]
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "168230",
+    "category": "meat",
+    "unit": "g",
+    "defaultAmount": 150.0,
+    "base": {
+      "caloriesKcal": 143.0,
+      "proteinG": 21.43,
+      "fatG": 5.66,
+      "carbsG": 0
+    },
+    "names": {
+      "uk": {
+        "name": "Свинина пісна сира",
+        "aliases": [
+          "свинина",
+          "карбонад"
+        ]
+      },
+      "en": {
+        "name": "Lean pork loin, raw",
+        "aliases": [
+          "pork"
+        ]
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "168233",
+    "category": "meat",
+    "unit": "g",
+    "defaultAmount": 150.0,
+    "base": {
+      "caloriesKcal": 209.0,
+      "proteinG": 28.62,
+      "fatG": 9.63,
+      "carbsG": 0
+    },
+    "names": {
+      "uk": {
+        "name": "Свинина запечена (пісна)",
+        "aliases": [
+          "свинина запечена",
+          "свинина"
+        ]
+      },
+      "en": {
+        "name": "Lean pork loin, roasted",
+        "aliases": [
+          "roast pork"
+        ]
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "168249",
+    "category": "meat",
+    "unit": "g",
+    "defaultAmount": 150.0,
+    "base": {
+      "caloriesKcal": 109.0,
+      "proteinG": 20.95,
+      "fatG": 2.17,
+      "carbsG": 0
+    },
+    "names": {
+      "uk": {
+        "name": "Свинина вирізка",
+        "aliases": [
+          "вирізка свиняча",
+          "свинина"
+        ]
+      },
+      "en": {
+        "name": "Pork tenderloin, raw",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "168250",
+    "category": "meat",
+    "unit": "g",
+    "defaultAmount": 150.0,
+    "base": {
+      "caloriesKcal": 143.0,
+      "proteinG": 26.17,
+      "fatG": 3.51,
+      "carbsG": 0
+    },
+    "names": {
+      "uk": {
+        "name": "Свинина вирізка запечена",
+        "aliases": [
+          "вирізка запечена",
+          "свинина"
+        ]
+      },
+      "en": {
+        "name": "Pork tenderloin, roasted",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "167902",
+    "category": "meat",
+    "unit": "g",
+    "defaultAmount": 150.0,
+    "base": {
+      "caloriesKcal": 263.0,
+      "proteinG": 16.88,
+      "fatG": 21.19,
+      "carbsG": 0
+    },
+    "names": {
+      "uk": {
+        "name": "Свинячий фарш",
+        "aliases": [
+          "фарш свинячий",
+          "фарш"
+        ]
+      },
+      "en": {
+        "name": "Ground pork, raw",
+        "aliases": [
+          "minced pork"
+        ]
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "167903",
+    "category": "meat",
+    "unit": "g",
+    "defaultAmount": 150.0,
+    "base": {
+      "caloriesKcal": 297.0,
+      "proteinG": 25.69,
+      "fatG": 20.77,
+      "carbsG": 0
+    },
+    "names": {
+      "uk": {
+        "name": "Свинячий фарш смажений",
+        "aliases": [
+          "фарш смажений"
+        ]
+      },
+      "en": {
+        "name": "Ground pork, cooked",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "167914",
+    "category": "meat",
+    "unit": "g",
+    "defaultAmount": 30.0,
+    "base": {
+      "caloriesKcal": 548.0,
+      "proteinG": 35.73,
+      "fatG": 43.27,
+      "carbsG": 1.35
+    },
+    "names": {
+      "uk": {
+        "name": "Бекон смажений",
+        "aliases": [
+          "бекон",
+          "беконі"
+        ]
+      },
+      "en": {
+        "name": "Bacon, cooked",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "173864",
+    "category": "meat",
+    "unit": "g",
+    "defaultAmount": 40.0,
+    "base": {
+      "caloriesKcal": 164.0,
+      "proteinG": 16.6,
+      "fatG": 8.8,
+      "carbsG": 3.63
+    },
+    "names": {
+      "uk": {
+        "name": "Шинка",
+        "aliases": [
+          "шинка варена",
+          "шинка нарізка"
+        ]
+      },
+      "en": {
+        "name": "Ham",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "172653",
+    "category": "meat",
+    "unit": "g",
+    "defaultAmount": 150.0,
+    "base": {
+      "caloriesKcal": 136.0,
+      "proteinG": 22.28,
+      "fatG": 5.24,
+      "carbsG": 0
+    },
+    "names": {
+      "uk": {
+        "name": "Баранина (пісна)",
+        "aliases": [
+          "баранина",
+          "м'ясо баранини"
+        ]
+      },
+      "en": {
+        "name": "Lean lamb",
+        "aliases": [
+          "mutton"
+        ]
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "172968",
+    "category": "meat",
+    "unit": "pcs",
+    "defaultAmount": 2.0,
+    "base": {
+      "caloriesKcal": 150.8,
+      "proteinG": 5.34,
+      "fatG": 13.4,
+      "carbsG": 2.17
+    },
+    "names": {
+      "uk": {
+        "name": "Сосиски",
+        "aliases": [
+          "сосиска",
+          "сардельки",
+          "ковбаска"
+        ]
+      },
+      "en": {
+        "name": "Frankfurters",
+        "aliases": [
+          "hot dog",
+          "sausage"
+        ]
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "173856",
+    "category": "meat",
+    "unit": "g",
+    "defaultAmount": 40.0,
+    "base": {
+      "caloriesKcal": 247.0,
+      "proteinG": 15.3,
+      "fatG": 19.87,
+      "carbsG": 0.73
+    },
+    "names": {
+      "uk": {
+        "name": "Варена ковбаса свиняча",
+        "aliases": [
+          "ковбаса варена",
+          "лікарська ковбаса"
+        ]
+      },
+      "en": {
+        "name": "Pork bologna",
+        "aliases": [
+          "boiled sausage"
+        ]
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "171060",
+    "category": "meat",
+    "unit": "g",
+    "defaultAmount": 100.0,
+    "base": {
+      "caloriesKcal": 119.0,
+      "proteinG": 16.92,
+      "fatG": 4.83,
+      "carbsG": 0.73
+    },
+    "names": {
+      "uk": {
+        "name": "Куряча печінка сира",
+        "aliases": [
+          "печінка куряча"
+        ]
+      },
+      "en": {
+        "name": "Chicken liver, raw",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "171061",
+    "category": "meat",
+    "unit": "g",
+    "defaultAmount": 100.0,
+    "base": {
+      "caloriesKcal": 167.0,
+      "proteinG": 24.46,
+      "fatG": 6.51,
+      "carbsG": 0.87
+    },
+    "names": {
+      "uk": {
+        "name": "Куряча печінка варена",
+        "aliases": [
+          "печінка куряча варена"
+        ]
+      },
+      "en": {
+        "name": "Chicken liver, cooked",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "169451",
+    "category": "meat",
+    "unit": "g",
+    "defaultAmount": 100.0,
+    "base": {
+      "caloriesKcal": 135.0,
+      "proteinG": 20.36,
+      "fatG": 3.63,
+      "carbsG": 3.89
+    },
+    "names": {
+      "uk": {
+        "name": "Яловича печінка сира",
+        "aliases": [
+          "печінка яловича"
+        ]
+      },
+      "en": {
+        "name": "Beef liver, raw",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "173686",
+    "category": "fish",
+    "unit": "g",
+    "defaultAmount": 150.0,
+    "base": {
+      "caloriesKcal": 142.0,
+      "proteinG": 19.84,
+      "fatG": 6.34,
+      "carbsG": 0
+    },
+    "names": {
+      "uk": {
+        "name": "Лосось сирий",
+        "aliases": [
+          "сьомга",
+          "лосось",
+          "сьомга сира"
+        ]
+      },
+      "en": {
+        "name": "Salmon, raw",
+        "aliases": []
+      }
+    },
+    "featured": true
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "173717",
+    "category": "fish",
+    "unit": "g",
+    "defaultAmount": 150.0,
+    "base": {
+      "caloriesKcal": 141.0,
+      "proteinG": 19.94,
+      "fatG": 6.18,
+      "carbsG": 0
+    },
+    "names": {
+      "uk": {
+        "name": "Форель",
+        "aliases": [
+          "форель райдужна"
+        ]
+      },
+      "en": {
+        "name": "Rainbow trout, raw",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "173691",
+    "category": "fish",
+    "unit": "g",
+    "defaultAmount": 150.0,
+    "base": {
+      "caloriesKcal": 131.0,
+      "proteinG": 22.25,
+      "fatG": 4.69,
+      "carbsG": 0
+    },
+    "names": {
+      "uk": {
+        "name": "Нерка сира",
+        "aliases": [
+          "червона риба"
+        ]
+      },
+      "en": {
+        "name": "Sockeye salmon, raw",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "173690",
+    "category": "fish",
+    "unit": "g",
+    "defaultAmount": 100.0,
+    "base": {
+      "caloriesKcal": 129.0,
+      "proteinG": 19.68,
+      "fatG": 4.97,
+      "carbsG": 0
+    },
+    "names": {
+      "uk": {
+        "name": "Лосось консервований",
+        "aliases": [
+          "консерви з лосося"
+        ]
+      },
+      "en": {
+        "name": "Canned pink salmon",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "171955",
+    "category": "fish",
+    "unit": "g",
+    "defaultAmount": 150.0,
+    "base": {
+      "caloriesKcal": 82.0,
+      "proteinG": 17.81,
+      "fatG": 0.67,
+      "carbsG": 0
+    },
+    "names": {
+      "uk": {
+        "name": "Тріска сира",
+        "aliases": [
+          "тріска"
+        ]
+      },
+      "en": {
+        "name": "Cod, raw",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "173725",
+    "category": "fish",
+    "unit": "g",
+    "defaultAmount": 150.0,
+    "base": {
+      "caloriesKcal": 76.0,
+      "proteinG": 17.17,
+      "fatG": 0.82,
+      "carbsG": 0
+    },
+    "names": {
+      "uk": {
+        "name": "Минтай сирий",
+        "aliases": [
+          "минтай"
+        ]
+      },
+      "en": {
+        "name": "Pollock, raw",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "175116",
+    "category": "fish",
+    "unit": "g",
+    "defaultAmount": 100.0,
+    "base": {
+      "caloriesKcal": 158.0,
+      "proteinG": 17.96,
+      "fatG": 9.04,
+      "carbsG": 0
+    },
+    "names": {
+      "uk": {
+        "name": "Оселедець атлантичний",
+        "aliases": [
+          "оселедець"
+        ]
+      },
+      "en": {
+        "name": "Atlantic herring",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "173672",
+    "category": "fish",
+    "unit": "g",
+    "defaultAmount": 150.0,
+    "base": {
+      "caloriesKcal": 158.0,
+      "proteinG": 20.07,
+      "fatG": 7.89,
+      "carbsG": 0
+    },
+    "names": {
+      "uk": {
+        "name": "Скумбрія сира",
+        "aliases": [
+          "макрель",
+          "скумбрія"
+        ]
+      },
+      "en": {
+        "name": "Mackerel, raw",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "171952",
+    "category": "fish",
+    "unit": "g",
+    "defaultAmount": 150.0,
+    "base": {
+      "caloriesKcal": 127.0,
+      "proteinG": 17.83,
+      "fatG": 5.6,
+      "carbsG": 0
+    },
+    "names": {
+      "uk": {
+        "name": "Короп сирий",
+        "aliases": [
+          "короп"
+        ]
+      },
+      "en": {
+        "name": "Carp, raw",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "171986",
+    "category": "fish",
+    "unit": "g",
+    "defaultAmount": 100.0,
+    "base": {
+      "caloriesKcal": 116.0,
+      "proteinG": 25.51,
+      "fatG": 0.82,
+      "carbsG": 0
+    },
+    "names": {
+      "uk": {
+        "name": "Тунець консервований у воді",
+        "aliases": [
+          "тунець консервований",
+          "тунець у власному соку"
+        ]
+      },
+      "en": {
+        "name": "Canned tuna in water",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "173708",
+    "category": "fish",
+    "unit": "g",
+    "defaultAmount": 100.0,
+    "base": {
+      "caloriesKcal": 198.0,
+      "proteinG": 29.13,
+      "fatG": 8.21,
+      "carbsG": 0
+    },
+    "names": {
+      "uk": {
+        "name": "Тунець консервований в олії",
+        "aliases": [
+          "тунець в олії"
+        ]
+      },
+      "en": {
+        "name": "Canned tuna in oil",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "173706",
+    "category": "fish",
+    "unit": "g",
+    "defaultAmount": 150.0,
+    "base": {
+      "caloriesKcal": 144.0,
+      "proteinG": 23.33,
+      "fatG": 4.9,
+      "carbsG": 0
+    },
+    "names": {
+      "uk": {
+        "name": "Тунець сирий",
+        "aliases": [
+          "тунець"
+        ]
+      },
+      "en": {
+        "name": "Bluefin tuna, raw",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "171972",
+    "category": "fish",
+    "unit": "g",
+    "defaultAmount": 100.0,
+    "base": {
+      "caloriesKcal": 100.0,
+      "proteinG": 20.42,
+      "fatG": 1.36,
+      "carbsG": 0
+    },
+    "names": {
+      "uk": {
+        "name": "Креветки консервовані",
+        "aliases": [
+          "креветки"
+        ]
+      },
+      "en": {
+        "name": "Canned shrimp",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_fndds",
+    "sourceId": "2706360",
+    "category": "fish",
+    "unit": "g",
+    "defaultAmount": 100.0,
+    "base": {
+      "caloriesKcal": 146.0,
+      "proteinG": 15.46,
+      "fatG": 6.67,
+      "carbsG": 4.9
+    },
+    "names": {
+      "uk": {
+        "name": "Креветки варені",
+        "aliases": [
+          "креветки"
+        ]
+      },
+      "en": {
+        "name": "Cooked shrimp",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "171968",
+    "category": "fish",
+    "unit": "g",
+    "defaultAmount": 100.0,
+    "base": {
+      "caloriesKcal": 86.0,
+      "proteinG": 17.41,
+      "fatG": 0.97,
+      "carbsG": 0.74
+    },
+    "names": {
+      "uk": {
+        "name": "Краб сирий",
+        "aliases": [
+          "краб"
+        ]
+      },
+      "en": {
+        "name": "Crab, raw",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "174223",
+    "category": "fish",
+    "unit": "g",
+    "defaultAmount": 100.0,
+    "base": {
+      "caloriesKcal": 92.0,
+      "proteinG": 15.58,
+      "fatG": 1.38,
+      "carbsG": 3.08
+    },
+    "names": {
+      "uk": {
+        "name": "Кальмар сирий",
+        "aliases": [
+          "кальмар"
+        ]
+      },
+      "en": {
+        "name": "Squid, raw",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "172421",
+    "category": "legume",
+    "unit": "g",
+    "defaultAmount": 200.0,
+    "base": {
+      "caloriesKcal": 116.0,
+      "proteinG": 9.02,
+      "fatG": 0.38,
+      "carbsG": 20.13
+    },
+    "names": {
+      "uk": {
+        "name": "Сочевиця варена",
+        "aliases": [
+          "сочевиця"
+        ]
+      },
+      "en": {
+        "name": "Lentils, cooked",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "172420",
+    "category": "legume",
+    "unit": "g",
+    "defaultAmount": 60.0,
+    "base": {
+      "caloriesKcal": 352.0,
+      "proteinG": 24.63,
+      "fatG": 1.06,
+      "carbsG": 63.35
+    },
+    "names": {
+      "uk": {
+        "name": "Сочевиця суха",
+        "aliases": [
+          "сочевиця"
+        ]
+      },
+      "en": {
+        "name": "Lentils, dry",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "173757",
+    "category": "legume",
+    "unit": "g",
+    "defaultAmount": 150.0,
+    "base": {
+      "caloriesKcal": 164.0,
+      "proteinG": 8.86,
+      "fatG": 2.59,
+      "carbsG": 27.42
+    },
+    "names": {
+      "uk": {
+        "name": "Нут варений",
+        "aliases": [
+          "нут",
+          "турецький горох"
+        ]
+      },
+      "en": {
+        "name": "Chickpeas, cooked",
+        "aliases": [
+          "garbanzo"
+        ]
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "173756",
+    "category": "legume",
+    "unit": "g",
+    "defaultAmount": 60.0,
+    "base": {
+      "caloriesKcal": 378.0,
+      "proteinG": 20.47,
+      "fatG": 6.04,
+      "carbsG": 62.95
+    },
+    "names": {
+      "uk": {
+        "name": "Нут сухий",
+        "aliases": [
+          "нут"
+        ]
+      },
+      "en": {
+        "name": "Chickpeas, dry",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "173740",
+    "category": "legume",
+    "unit": "g",
+    "defaultAmount": 150.0,
+    "base": {
+      "caloriesKcal": 127.0,
+      "proteinG": 8.67,
+      "fatG": 0.5,
+      "carbsG": 22.8
+    },
+    "names": {
+      "uk": {
+        "name": "Квасоля червона варена",
+        "aliases": [
+          "квасоля",
+          "фасоль"
+        ]
+      },
+      "en": {
+        "name": "Red kidney beans, cooked",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "175193",
+    "category": "legume",
+    "unit": "g",
+    "defaultAmount": 60.0,
+    "base": {
+      "caloriesKcal": 333.0,
+      "proteinG": 23.58,
+      "fatG": 0.83,
+      "carbsG": 60.01
+    },
+    "names": {
+      "uk": {
+        "name": "Квасоля червона суха",
+        "aliases": [
+          "квасоля",
+          "фасоль"
+        ]
+      },
+      "en": {
+        "name": "Red kidney beans, dry",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "175203",
+    "category": "legume",
+    "unit": "g",
+    "defaultAmount": 150.0,
+    "base": {
+      "caloriesKcal": 139.0,
+      "proteinG": 9.73,
+      "fatG": 0.35,
+      "carbsG": 25.09
+    },
+    "names": {
+      "uk": {
+        "name": "Квасоля біла варена",
+        "aliases": [
+          "квасоля",
+          "фасоль"
+        ]
+      },
+      "en": {
+        "name": "White beans, cooked",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "173735",
+    "category": "legume",
+    "unit": "g",
+    "defaultAmount": 150.0,
+    "base": {
+      "caloriesKcal": 132.0,
+      "proteinG": 8.86,
+      "fatG": 0.54,
+      "carbsG": 23.71
+    },
+    "names": {
+      "uk": {
+        "name": "Квасоля чорна варена",
+        "aliases": [
+          "квасоля",
+          "фасоль"
+        ]
+      },
+      "en": {
+        "name": "Black beans, cooked",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "172429",
+    "category": "legume",
+    "unit": "g",
+    "defaultAmount": 200.0,
+    "base": {
+      "caloriesKcal": 118.0,
+      "proteinG": 8.34,
+      "fatG": 0.39,
+      "carbsG": 21.1
+    },
+    "names": {
+      "uk": {
+        "name": "Горох колотий варений",
+        "aliases": [
+          "горох",
+          "гороховий пюре"
+        ]
+      },
+      "en": {
+        "name": "Split peas, cooked",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "172448",
+    "category": "legume",
+    "unit": "g",
+    "defaultAmount": 100.0,
+    "base": {
+      "caloriesKcal": 78.0,
+      "proteinG": 9.04,
+      "fatG": 4.17,
+      "carbsG": 2.85
+    },
+    "names": {
+      "uk": {
+        "name": "Тофу",
+        "aliases": [
+          "сир тофу"
+        ]
+      },
+      "en": {
+        "name": "Tofu",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "170567",
+    "category": "nut",
+    "unit": "g",
+    "defaultAmount": 30.0,
+    "base": {
+      "caloriesKcal": 579.0,
+      "proteinG": 21.15,
+      "fatG": 49.93,
+      "carbsG": 21.55
+    },
+    "names": {
+      "uk": {
+        "name": "Мигдаль",
+        "aliases": [
+          "мигдаль горіхи"
+        ]
+      },
+      "en": {
+        "name": "Almonds",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "170187",
+    "category": "nut",
+    "unit": "g",
+    "defaultAmount": 30.0,
+    "base": {
+      "caloriesKcal": 654.0,
+      "proteinG": 15.23,
+      "fatG": 65.21,
+      "carbsG": 13.71
+    },
+    "names": {
+      "uk": {
+        "name": "Волоський горіх",
+        "aliases": [
+          "горіхи волоські",
+          "горіхи"
+        ]
+      },
+      "en": {
+        "name": "Walnuts",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "170162",
+    "category": "nut",
+    "unit": "g",
+    "defaultAmount": 30.0,
+    "base": {
+      "caloriesKcal": 553.0,
+      "proteinG": 18.22,
+      "fatG": 43.85,
+      "carbsG": 30.19
+    },
+    "names": {
+      "uk": {
+        "name": "Кешю",
+        "aliases": [
+          "кешью",
+          "горіхи"
+        ]
+      },
+      "en": {
+        "name": "Cashews",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "170581",
+    "category": "nut",
+    "unit": "g",
+    "defaultAmount": 30.0,
+    "base": {
+      "caloriesKcal": 628.0,
+      "proteinG": 14.95,
+      "fatG": 60.75,
+      "carbsG": 16.7
+    },
+    "names": {
+      "uk": {
+        "name": "Фундук",
+        "aliases": [
+          "ліщина",
+          "горіхи"
+        ]
+      },
+      "en": {
+        "name": "Hazelnuts",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "172430",
+    "category": "nut",
+    "unit": "g",
+    "defaultAmount": 30.0,
+    "base": {
+      "caloriesKcal": 567.0,
+      "proteinG": 25.8,
+      "fatG": 49.24,
+      "carbsG": 16.13
+    },
+    "names": {
+      "uk": {
+        "name": "Арахіс",
+        "aliases": [
+          "арахіс сирий"
+        ]
+      },
+      "en": {
+        "name": "Peanuts",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "174266",
+    "category": "nut",
+    "unit": "g",
+    "defaultAmount": 15.0,
+    "base": {
+      "caloriesKcal": 598.0,
+      "proteinG": 22.21,
+      "fatG": 51.36,
+      "carbsG": 22.31
+    },
+    "names": {
+      "uk": {
+        "name": "Арахісова паста",
+        "aliases": [
+          "арахісове масло"
+        ]
+      },
+      "en": {
+        "name": "Peanut butter",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "170562",
+    "category": "nut",
+    "unit": "g",
+    "defaultAmount": 20.0,
+    "base": {
+      "caloriesKcal": 584.0,
+      "proteinG": 20.78,
+      "fatG": 51.46,
+      "carbsG": 20.0
+    },
+    "names": {
+      "uk": {
+        "name": "Насіння соняшника",
+        "aliases": [
+          "соняшникове насіння",
+          "насіння"
+        ]
+      },
+      "en": {
+        "name": "Sunflower seeds",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "170556",
+    "category": "nut",
+    "unit": "g",
+    "defaultAmount": 20.0,
+    "base": {
+      "caloriesKcal": 559.0,
+      "proteinG": 30.23,
+      "fatG": 49.05,
+      "carbsG": 10.71
+    },
+    "names": {
+      "uk": {
+        "name": "Гарбузове насіння",
+        "aliases": [
+          "гарбузове насіння"
+        ]
+      },
+      "en": {
+        "name": "Pumpkin seeds",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "170150",
+    "category": "nut",
+    "unit": "g",
+    "defaultAmount": 10.0,
+    "base": {
+      "caloriesKcal": 573.0,
+      "proteinG": 17.73,
+      "fatG": 49.67,
+      "carbsG": 23.45
+    },
+    "names": {
+      "uk": {
+        "name": "Кунжут",
+        "aliases": [
+          "кунжут",
+          "кунжутне насіння"
+        ]
+      },
+      "en": {
+        "name": "Sesame seeds",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "169414",
+    "category": "nut",
+    "unit": "g",
+    "defaultAmount": 10.0,
+    "base": {
+      "caloriesKcal": 534.0,
+      "proteinG": 18.29,
+      "fatG": 42.16,
+      "carbsG": 28.88
+    },
+    "names": {
+      "uk": {
+        "name": "Льон (насіння)",
+        "aliases": [
+          "насіння льону",
+          "льон"
+        ]
+      },
+      "en": {
+        "name": "Flaxseed",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "170554",
+    "category": "nut",
+    "unit": "g",
+    "defaultAmount": 10.0,
+    "base": {
+      "caloriesKcal": 486.0,
+      "proteinG": 16.54,
+      "fatG": 30.74,
+      "carbsG": 42.12
+    },
+    "names": {
+      "uk": {
+        "name": "Чіа (насіння)",
+        "aliases": [
+          "насіння чіа"
+        ]
+      },
+      "en": {
+        "name": "Chia seeds",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "171025",
+    "category": "fat",
+    "unit": "g",
+    "defaultAmount": 10.0,
+    "base": {
+      "caloriesKcal": 884.0,
+      "proteinG": 0,
+      "fatG": 100.0,
+      "carbsG": 0
+    },
+    "names": {
+      "uk": {
+        "name": "Олія соняшникова",
+        "aliases": [
+          "олія",
+          "олія рослинна"
+        ]
+      },
+      "en": {
+        "name": "Sunflower oil",
+        "aliases": [
+          "vegetable oil"
+        ]
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "171413",
+    "category": "fat",
+    "unit": "g",
+    "defaultAmount": 10.0,
+    "base": {
+      "caloriesKcal": 884.0,
+      "proteinG": 0,
+      "fatG": 100.0,
+      "carbsG": 0
+    },
+    "names": {
+      "uk": {
+        "name": "Олія оливкова",
+        "aliases": [
+          "оливкова олія"
+        ]
+      },
+      "en": {
+        "name": "Olive oil",
+        "aliases": []
+      }
+    },
+    "featured": true
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "171412",
+    "category": "fat",
+    "unit": "g",
+    "defaultAmount": 10.0,
+    "base": {
+      "caloriesKcal": 892.0,
+      "proteinG": 0,
+      "fatG": 99.06,
+      "carbsG": 0
+    },
+    "names": {
+      "uk": {
+        "name": "Олія кокосова",
+        "aliases": [
+          "кокосова олія"
+        ]
+      },
+      "en": {
+        "name": "Coconut oil",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "171009",
+    "category": "fat",
+    "unit": "g",
+    "defaultAmount": 15.0,
+    "base": {
+      "caloriesKcal": 680.0,
+      "proteinG": 0.96,
+      "fatG": 74.85,
+      "carbsG": 0.57
+    },
+    "names": {
+      "uk": {
+        "name": "Майонез",
+        "aliases": [
+          "майонез"
+        ]
+      },
+      "en": {
+        "name": "Mayonnaise",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "172347",
+    "category": "fat",
+    "unit": "g",
+    "defaultAmount": 10.0,
+    "base": {
+      "caloriesKcal": 713.0,
+      "proteinG": 0.22,
+      "fatG": 80.17,
+      "carbsG": 0.75
+    },
+    "names": {
+      "uk": {
+        "name": "Маргарин",
+        "aliases": [
+          "маргарин"
+        ]
+      },
+      "en": {
+        "name": "Margarine",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "171401",
+    "category": "fat",
+    "unit": "g",
+    "defaultAmount": 10.0,
+    "base": {
+      "caloriesKcal": 902.0,
+      "proteinG": 0,
+      "fatG": 100.0,
+      "carbsG": 0
+    },
+    "names": {
+      "uk": {
+        "name": "Сало топлене",
+        "aliases": [
+          "смалець",
+          "жир свинячий"
+        ]
+      },
+      "en": {
+        "name": "Lard",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "169655",
+    "category": "sweet",
+    "unit": "g",
+    "defaultAmount": 10.0,
+    "base": {
+      "caloriesKcal": 387.0,
+      "proteinG": 0,
+      "fatG": 0,
+      "carbsG": 99.98
+    },
+    "names": {
+      "uk": {
+        "name": "Цукор",
+        "aliases": [
+          "цукор білий"
+        ]
+      },
+      "en": {
+        "name": "Sugar",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "169640",
+    "category": "sweet",
+    "unit": "g",
+    "defaultAmount": 20.0,
+    "base": {
+      "caloriesKcal": 304.0,
+      "proteinG": 0.3,
+      "fatG": 0,
+      "carbsG": 82.4
+    },
+    "names": {
+      "uk": {
+        "name": "Мед",
+        "aliases": [
+          "мед натуральний"
+        ]
+      },
+      "en": {
+        "name": "Honey",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "167587",
+    "category": "sweet",
+    "unit": "g",
+    "defaultAmount": 25.0,
+    "base": {
+      "caloriesKcal": 535.0,
+      "proteinG": 7.65,
+      "fatG": 29.66,
+      "carbsG": 59.4
+    },
+    "names": {
+      "uk": {
+        "name": "Шоколад молочний",
+        "aliases": [
+          "шоколад"
+        ]
+      },
+      "en": {
+        "name": "Milk chocolate",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "170272",
+    "category": "sweet",
+    "unit": "g",
+    "defaultAmount": 25.0,
+    "base": {
+      "caloriesKcal": 579.0,
+      "proteinG": 6.12,
+      "fatG": 38.31,
+      "carbsG": 52.42
+    },
+    "names": {
+      "uk": {
+        "name": "Шоколад чорний 60-69%",
+        "aliases": [
+          "чорний шоколад",
+          "шоколад"
+        ]
+      },
+      "en": {
+        "name": "Dark chocolate 60-69%",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "170273",
+    "category": "sweet",
+    "unit": "g",
+    "defaultAmount": 25.0,
+    "base": {
+      "caloriesKcal": 598.0,
+      "proteinG": 7.79,
+      "fatG": 42.63,
+      "carbsG": 45.9
+    },
+    "names": {
+      "uk": {
+        "name": "Шоколад чорний 70-85%",
+        "aliases": [
+          "чорний шоколад",
+          "шоколад гіркий"
+        ]
+      },
+      "en": {
+        "name": "Dark chocolate 70-85%",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "169641",
+    "category": "sweet",
+    "unit": "g",
+    "defaultAmount": 20.0,
+    "base": {
+      "caloriesKcal": 278.0,
+      "proteinG": 0.37,
+      "fatG": 0.07,
+      "carbsG": 68.86
+    },
+    "names": {
+      "uk": {
+        "name": "Джем",
+        "aliases": [
+          "варення",
+          "конфітюр",
+          "джем"
+        ]
+      },
+      "en": {
+        "name": "Jam",
+        "aliases": [
+          "preserves"
+        ]
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "169661",
+    "category": "sweet",
+    "unit": "g",
+    "defaultAmount": 20.0,
+    "base": {
+      "caloriesKcal": 260.0,
+      "proteinG": 0.04,
+      "fatG": 0.06,
+      "carbsG": 67.04
+    },
+    "names": {
+      "uk": {
+        "name": "Кленовий сироп",
+        "aliases": [
+          "сироп"
+        ]
+      },
+      "en": {
+        "name": "Maple syrup",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "167974",
+    "category": "sweet",
+    "unit": "g",
+    "defaultAmount": 20.0,
+    "base": {
+      "caloriesKcal": 382.0,
+      "proteinG": 4.6,
+      "fatG": 8.1,
+      "carbsG": 77.0
+    },
+    "names": {
+      "uk": {
+        "name": "Карамель",
+        "aliases": [
+          "цукерки карамельні"
+        ]
+      },
+      "en": {
+        "name": "Caramel candy",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "167990",
+    "category": "sweet",
+    "unit": "g",
+    "defaultAmount": 10.0,
+    "base": {
+      "caloriesKcal": 394.0,
+      "proteinG": 0,
+      "fatG": 0.2,
+      "carbsG": 98.0
+    },
+    "names": {
+      "uk": {
+        "name": "Льодяники",
+        "aliases": [
+          "льодяник",
+          "цукерки"
+        ]
+      },
+      "en": {
+        "name": "Hard candy",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "174963",
+    "category": "sweet",
+    "unit": "g",
+    "defaultAmount": 30.0,
+    "base": {
+      "caloriesKcal": 441.0,
+      "proteinG": 5.86,
+      "fatG": 15.76,
+      "carbsG": 68.95
+    },
+    "names": {
+      "uk": {
+        "name": "Печиво вівсяне",
+        "aliases": [
+          "печиво",
+          "вівсяне печиво"
+        ]
+      },
+      "en": {
+        "name": "Oatmeal cookies",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "172707",
+    "category": "sweet",
+    "unit": "g",
+    "defaultAmount": 80.0,
+    "base": {
+      "caloriesKcal": 297.0,
+      "proteinG": 7.3,
+      "fatG": 4.3,
+      "carbsG": 57.7
+    },
+    "names": {
+      "uk": {
+        "name": "Бісквіт",
+        "aliases": [
+          "торт бісквітний",
+          "бісквітний корж"
+        ]
+      },
+      "en": {
+        "name": "Sponge cake",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "174987",
+    "category": "sweet",
+    "unit": "pcs",
+    "defaultAmount": 1.0,
+    "base": {
+      "caloriesKcal": 231.42,
+      "proteinG": 4.67,
+      "fatG": 11.97,
+      "carbsG": 26.11
+    },
+    "names": {
+      "uk": {
+        "name": "Круасан",
+        "aliases": [
+          "круасан вершковий"
+        ]
+      },
+      "en": {
+        "name": "Croissant",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "174992",
+    "category": "sweet",
+    "unit": "pcs",
+    "defaultAmount": 1.0,
+    "base": {
+      "caloriesKcal": 191.7,
+      "proteinG": 2.34,
+      "fatG": 10.3,
+      "carbsG": 22.86
+    },
+    "names": {
+      "uk": {
+        "name": "Пончик",
+        "aliases": [
+          "пончик",
+          "пончики"
+        ]
+      },
+      "en": {
+        "name": "Doughnut",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "169593",
+    "category": "sweet",
+    "unit": "g",
+    "defaultAmount": 10.0,
+    "base": {
+      "caloriesKcal": 228.0,
+      "proteinG": 19.6,
+      "fatG": 13.7,
+      "carbsG": 57.9
+    },
+    "names": {
+      "uk": {
+        "name": "Какао-порошок",
+        "aliases": [
+          "какао"
+        ]
+      },
+      "en": {
+        "name": "Cocoa powder",
+        "aliases": []
+      }
+    },
+    "featured": false,
+    "energyCheck": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "167959",
+    "category": "sweet",
+    "unit": "g",
+    "defaultAmount": 30.0,
+    "base": {
+      "caloriesKcal": 387.0,
+      "proteinG": 12.94,
+      "fatG": 4.54,
+      "carbsG": 77.78
+    },
+    "names": {
+      "uk": {
+        "name": "Попкорн",
+        "aliases": [
+          "попкорн повітряний"
+        ]
+      },
+      "en": {
+        "name": "Popcorn",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "169683",
+    "category": "sweet",
+    "unit": "g",
+    "defaultAmount": 30.0,
+    "base": {
+      "caloriesKcal": 471.0,
+      "proteinG": 7.1,
+      "fatG": 20.8,
+      "carbsG": 66.9
+    },
+    "names": {
+      "uk": {
+        "name": "Чипси",
+        "aliases": [
+          "чипси картопляні"
+        ]
+      },
+      "en": {
+        "name": "Potato chips",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "174852",
+    "category": "drink",
+    "unit": "ml",
+    "defaultAmount": 330.0,
+    "base": {
+      "caloriesKcal": 42.0,
+      "proteinG": 0.0,
+      "fatG": 0.25,
+      "carbsG": 10.36
+    },
+    "names": {
+      "uk": {
+        "name": "Кола",
+        "aliases": [
+          "кока-кола",
+          "газована вода",
+          "газування"
+        ]
+      },
+      "en": {
+        "name": "Cola",
+        "aliases": [
+          "soda"
+        ]
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "169098",
+    "category": "drink",
+    "unit": "ml",
+    "defaultAmount": 200.0,
+    "base": {
+      "caloriesKcal": 45.0,
+      "proteinG": 0.7,
+      "fatG": 0.2,
+      "carbsG": 10.4
+    },
+    "names": {
+      "uk": {
+        "name": "Сік апельсиновий",
+        "aliases": [
+          "апельсиновий сік",
+          "сік"
+        ]
+      },
+      "en": {
+        "name": "Orange juice",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "173933",
+    "category": "drink",
+    "unit": "ml",
+    "defaultAmount": 200.0,
+    "base": {
+      "caloriesKcal": 46.0,
+      "proteinG": 0.1,
+      "fatG": 0.13,
+      "carbsG": 11.3
+    },
+    "names": {
+      "uk": {
+        "name": "Сік яблучний",
+        "aliases": [
+          "яблучний сік",
+          "сік"
+        ]
+      },
+      "en": {
+        "name": "Apple juice",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "170545",
+    "category": "drink",
+    "unit": "ml",
+    "defaultAmount": 200.0,
+    "base": {
+      "caloriesKcal": 17.0,
+      "proteinG": 0.85,
+      "fatG": 0.29,
+      "carbsG": 3.53
+    },
+    "names": {
+      "uk": {
+        "name": "Сік томатний",
+        "aliases": [
+          "томатний сік",
+          "сік"
+        ]
+      },
+      "en": {
+        "name": "Tomato juice",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "168746",
+    "category": "drink",
+    "unit": "ml",
+    "defaultAmount": 500.0,
+    "base": {
+      "caloriesKcal": 43.0,
+      "proteinG": 0.46,
+      "fatG": 0.0,
+      "carbsG": 3.55
+    },
+    "names": {
+      "uk": {
+        "name": "Пиво",
+        "aliases": [
+          "пиво світле"
+        ]
+      },
+      "en": {
+        "name": "Beer",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "173190",
+    "category": "drink",
+    "unit": "ml",
+    "defaultAmount": 150.0,
+    "base": {
+      "caloriesKcal": 85.0,
+      "proteinG": 0.07,
+      "fatG": 0.0,
+      "carbsG": 2.61
+    },
+    "names": {
+      "uk": {
+        "name": "Вино червоне",
+        "aliases": [
+          "вино"
+        ]
+      },
+      "en": {
+        "name": "Red wine",
+        "aliases": []
+      }
+    },
+    "featured": false,
+    "energyCheck": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "174832",
+    "category": "drink",
+    "unit": "ml",
+    "defaultAmount": 200.0,
+    "base": {
+      "caloriesKcal": 15.0,
+      "proteinG": 0.4,
+      "fatG": 0.96,
+      "carbsG": 1.31
+    },
+    "names": {
+      "uk": {
+        "name": "Мигдальне молоко",
+        "aliases": [
+          "молоко мигдальне",
+          "рослинне молоко"
+        ]
+      },
+      "en": {
+        "name": "Almond milk",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_fndds",
+    "sourceId": "2710386",
+    "category": "drink",
+    "unit": "ml",
+    "defaultAmount": 200.0,
+    "base": {
+      "caloriesKcal": 43.0,
+      "proteinG": 2.81,
+      "fatG": 1.61,
+      "carbsG": 4.35
+    },
+    "names": {
+      "uk": {
+        "name": "Латте",
+        "aliases": [
+          "кава з молоком",
+          "лате"
+        ]
+      },
+      "en": {
+        "name": "Latte",
+        "aliases": [
+          "coffee with milk"
+        ]
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_fndds",
+    "sourceId": "2709492",
+    "category": "dish",
+    "unit": "g",
+    "defaultAmount": 200.0,
+    "base": {
+      "caloriesKcal": 114.0,
+      "proteinG": 2.15,
+      "fatG": 4.07,
+      "carbsG": 17.6
+    },
+    "names": {
+      "uk": {
+        "name": "Картопляне пюре",
+        "aliases": [
+          "пюре",
+          "картопля товчена"
+        ]
+      },
+      "en": {
+        "name": "Mashed potatoes",
+        "aliases": [
+          "mashed potato"
+        ]
+      }
+    },
+    "featured": true
+  },
+  {
+    "source": "usda_fndds",
+    "sourceId": "2709456",
+    "category": "dish",
+    "unit": "g",
+    "defaultAmount": 150.0,
+    "base": {
+      "caloriesKcal": 225.0,
+      "proteinG": 2.5,
+      "fatG": 14.07,
+      "carbsG": 23.23
+    },
+    "names": {
+      "uk": {
+        "name": "Картопля фрі",
+        "aliases": [
+          "фрі",
+          "картопля смажена фрі"
+        ]
+      },
+      "en": {
+        "name": "French fries",
+        "aliases": [
+          "chips"
+        ]
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_fndds",
+    "sourceId": "2709472",
+    "category": "dish",
+    "unit": "g",
+    "defaultAmount": 200.0,
+    "base": {
+      "caloriesKcal": 197.0,
+      "proteinG": 1.92,
+      "fatG": 13.03,
+      "carbsG": 18.4
+    },
+    "names": {
+      "uk": {
+        "name": "Смажена картопля",
+        "aliases": [
+          "картопля смажена"
+        ]
+      },
+      "en": {
+        "name": "Fried potatoes",
+        "aliases": [
+          "home fries"
+        ]
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_fndds",
+    "sourceId": "2708304",
+    "category": "dish",
+    "unit": "pcs",
+    "defaultAmount": 3.0,
+    "base": {
+      "caloriesKcal": 169.2,
+      "proteinG": 4.45,
+      "fatG": 7.24,
+      "carbsG": 21.19
+    },
+    "names": {
+      "uk": {
+        "name": "Оладки",
+        "aliases": [
+          "оладьї",
+          "панкейки",
+          "млинці товсті"
+        ]
+      },
+      "en": {
+        "name": "Pancakes",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_sr",
+    "sourceId": "175009",
+    "category": "dish",
+    "unit": "pcs",
+    "defaultAmount": 3.0,
+    "base": {
+      "caloriesKcal": 113.5,
+      "proteinG": 3.2,
+      "fatG": 4.85,
+      "carbsG": 14.15
+    },
+    "names": {
+      "uk": {
+        "name": "Млинці",
+        "aliases": [
+          "млинці",
+          "налисники"
+        ]
+      },
+      "en": {
+        "name": "Crepes",
+        "aliases": [
+          "thin pancakes"
+        ]
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_fndds",
+    "sourceId": "2706920",
+    "category": "dish",
+    "unit": "pcs",
+    "defaultAmount": 1.0,
+    "base": {
+      "caloriesKcal": 417.6,
+      "proteinG": 25.39,
+      "fatG": 20.85,
+      "carbsG": 29.99
+    },
+    "names": {
+      "uk": {
+        "name": "Гамбургер",
+        "aliases": [
+          "бургер",
+          "гамбургер"
+        ]
+      },
+      "en": {
+        "name": "Hamburger",
+        "aliases": [
+          "burger"
+        ]
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_fndds",
+    "sourceId": "2706888",
+    "category": "dish",
+    "unit": "pcs",
+    "defaultAmount": 1.0,
+    "base": {
+      "caloriesKcal": 488.4,
+      "proteinG": 29.49,
+      "fatG": 26.65,
+      "carbsG": 30.87
+    },
+    "names": {
+      "uk": {
+        "name": "Чизбургер",
+        "aliases": [
+          "чізбургер",
+          "бургер з сиром"
+        ]
+      },
+      "en": {
+        "name": "Cheeseburger",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_fndds",
+    "sourceId": "2708615",
+    "category": "dish",
+    "unit": "g",
+    "defaultAmount": 150.0,
+    "base": {
+      "caloriesKcal": 266.0,
+      "proteinG": 11.39,
+      "fatG": 9.69,
+      "carbsG": 33.33
+    },
+    "names": {
+      "uk": {
+        "name": "Піца з сиром",
+        "aliases": [
+          "піца"
+        ]
+      },
+      "en": {
+        "name": "Cheese pizza",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_fndds",
+    "sourceId": "2707134",
+    "category": "dish",
+    "unit": "g",
+    "defaultAmount": 300.0,
+    "base": {
+      "caloriesKcal": 40.0,
+      "proteinG": 3.44,
+      "fatG": 1.14,
+      "carbsG": 4.04
+    },
+    "names": {
+      "uk": {
+        "name": "Курячий суп",
+        "aliases": [
+          "суп курячий",
+          "бульйон курячий"
+        ]
+      },
+      "en": {
+        "name": "Chicken soup",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_fndds",
+    "sourceId": "2709149",
+    "category": "dish",
+    "unit": "g",
+    "defaultAmount": 300.0,
+    "base": {
+      "caloriesKcal": 53.0,
+      "proteinG": 3.84,
+      "fatG": 1.4,
+      "carbsG": 6.21
+    },
+    "names": {
+      "uk": {
+        "name": "Суп курячий з локшиною",
+        "aliases": [
+          "суп з локшиною",
+          "лапша"
+        ]
+      },
+      "en": {
+        "name": "Chicken noodle soup",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_fndds",
+    "sourceId": "2710113",
+    "category": "dish",
+    "unit": "g",
+    "defaultAmount": 300.0,
+    "base": {
+      "caloriesKcal": 27.0,
+      "proteinG": 0.84,
+      "fatG": 0.45,
+      "carbsG": 5.08
+    },
+    "names": {
+      "uk": {
+        "name": "Овочевий суп",
+        "aliases": [
+          "суп овочевий"
+        ]
+      },
+      "en": {
+        "name": "Vegetable soup",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_fndds",
+    "sourceId": "2709757",
+    "category": "dish",
+    "unit": "g",
+    "defaultAmount": 300.0,
+    "base": {
+      "caloriesKcal": 19.0,
+      "proteinG": 0.65,
+      "fatG": 0.41,
+      "carbsG": 3.64
+    },
+    "names": {
+      "uk": {
+        "name": "Томатний суп",
+        "aliases": [
+          "суп томатний",
+          "суп-пюре томатний"
+        ]
+      },
+      "en": {
+        "name": "Tomato soup",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_fndds",
+    "sourceId": "2706620",
+    "category": "dish",
+    "unit": "g",
+    "defaultAmount": 200.0,
+    "base": {
+      "caloriesKcal": 114.0,
+      "proteinG": 8.3,
+      "fatG": 5.06,
+      "carbsG": 8.83
+    },
+    "names": {
+      "uk": {
+        "name": "Голубці",
+        "aliases": [
+          "голубці з яловичиною і рисом"
+        ]
+      },
+      "en": {
+        "name": "Stuffed cabbage rolls",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_fndds",
+    "sourceId": "2706499",
+    "category": "dish",
+    "unit": "g",
+    "defaultAmount": 150.0,
+    "base": {
+      "caloriesKcal": 199.0,
+      "proteinG": 17.48,
+      "fatG": 10.72,
+      "carbsG": 7.2
+    },
+    "names": {
+      "uk": {
+        "name": "М'ясний рулет",
+        "aliases": [
+          "м'ясний хліб",
+          "мясний рулет"
+        ]
+      },
+      "en": {
+        "name": "Meat loaf",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_fndds",
+    "sourceId": "2706092",
+    "category": "dish",
+    "unit": "g",
+    "defaultAmount": 100.0,
+    "base": {
+      "caloriesKcal": 307.0,
+      "proteinG": 15.92,
+      "fatG": 20.36,
+      "carbsG": 14.93
+    },
+    "names": {
+      "uk": {
+        "name": "Курячі нагетси",
+        "aliases": [
+          "нагетси"
+        ]
+      },
+      "en": {
+        "name": "Chicken nuggets",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_fndds",
+    "sourceId": "2708335",
+    "category": "dish",
+    "unit": "pcs",
+    "defaultAmount": 2.0,
+    "base": {
+      "caloriesKcal": 177.45,
+      "proteinG": 6.73,
+      "fatG": 7.4,
+      "carbsG": 21.02
+    },
+    "names": {
+      "uk": {
+        "name": "Французький тост",
+        "aliases": [
+          "тост з яйцем",
+          "гренки"
+        ]
+      },
+      "en": {
+        "name": "French toast",
+        "aliases": []
+      }
+    },
+    "featured": false
+  },
+  {
+    "source": "usda_fndds",
+    "sourceId": "2708811",
+    "category": "dish",
+    "unit": "g",
+    "defaultAmount": 200.0,
+    "base": {
+      "caloriesKcal": 223.0,
+      "proteinG": 8.68,
+      "fatG": 10.5,
+      "carbsG": 23.08
+    },
+    "names": {
+      "uk": {
+        "name": "Макарони з сиром",
+        "aliases": [
+          "макарони з сиром",
+          "mac and cheese"
+        ]
+      },
+      "en": {
+        "name": "Macaroni and cheese",
+        "aliases": []
+      }
+    },
+    "featured": false
+  }
+]

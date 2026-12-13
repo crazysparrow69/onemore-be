@@ -5,6 +5,7 @@ export { ageOn, daysBetween, notBefore } from './dates';
 export { appError } from './errors';
 export { dateResponse, instantResponse } from './response';
 export { ApiUpsertResponse, setUpsertStatus } from './upsert-response';
+export { formatUuid } from './uuid-format';
 export { uuidV7 } from './uuid-v7';
 export {
   cleanText,

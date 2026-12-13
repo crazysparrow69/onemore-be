@@ -22,15 +22,39 @@ import { CurrentUser, type AuthUser } from '../auth';
 import {
   FoodIdParamsDto,
   FoodInputDto,
+  MyFoodsQueryDto,
   SearchFoodsQueryDto,
 } from './food-input.schema';
 import {
   FoodListResponseDto,
   FoodResponseDto,
+  MyFoodListResponseDto,
   type FoodListResponse,
   type FoodResponse,
+  type MyFoodListResponse,
 } from './food.response';
 import { FoodsService } from './foods.service';
+
+@ApiTags('nutrition')
+@ApiBearerAuth()
+@Controller('nutrition/my-foods')
+export class MyFoodsController {
+  constructor(private readonly foods: FoodsService) {}
+
+  @Get()
+  @ZodResponse({
+    status: 200,
+    description: 'Foods of the caller only, by name, with the total for paging',
+    type: MyFoodListResponseDto,
+  })
+  @ApiErrorResponses(400, 401)
+  list(
+    @CurrentUser() user: AuthUser,
+    @Query() query: MyFoodsQueryDto,
+  ): Promise<MyFoodListResponse> {
+    return this.foods.listMine(user.id, query.q, query.offset, query.limit);
+  }
+}
 
 @ApiTags('nutrition')
 @ApiBearerAuth()
@@ -42,7 +66,7 @@ export class FoodsController {
   @ZodResponse({
     status: 200,
     description:
-      'Foods of the caller whose name contains the query, names that start with it first. Empty query returns the most recently used foods',
+      'Foods of the caller and standard foods of the catalog whose name contains the query, names that start with it first. Empty query returns the most recently used foods, then the featured standard foods',
     type: FoodListResponseDto,
   })
   @ApiErrorResponses(400, 401)
@@ -50,7 +74,7 @@ export class FoodsController {
     @CurrentUser() user: AuthUser,
     @Query() query: SearchFoodsQueryDto,
   ): Promise<FoodListResponse> {
-    return this.foods.search(user.id, query.q, query.limit);
+    return this.foods.search(user.id, query.q, query.limit, query.locale);
   }
 
   @Get(':id')

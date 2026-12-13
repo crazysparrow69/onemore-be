@@ -11,6 +11,7 @@ import {
   type Caller,
   type TestApp,
 } from '../support/nutrition-app';
+import { catalogIdOf, seedCatalog } from '../support/catalog';
 import { firstRow } from '../support/rows';
 
 const TODAY = utcDateOf(new Date());
@@ -23,6 +24,7 @@ const TABLES = [
   'target_snapshots',
   'food_entries',
   'user_foods',
+  'user_catalog_food_usage',
 ] as const;
 
 describe('removing the data of a user (real Postgres)', () => {
@@ -32,6 +34,7 @@ describe('removing the data of a user (real Postgres)', () => {
 
   beforeAll(async () => {
     harness = await startApp();
+    await seedCatalog(harness);
     alice = callerOf(harness.app, await harness.tokenOf('alice'));
     bob = callerOf(harness.app, await harness.tokenOf('bob'));
   });
@@ -43,6 +46,7 @@ describe('removing the data of a user (real Postgres)', () => {
   beforeEach(async () => {
     await harness.admin.query(
       `truncate nutrition.food_entries, nutrition.user_foods,
+         nutrition.user_catalog_food_usage,
          nutrition.target_snapshots, nutrition.goals,
          nutrition.weight_entries, nutrition.body_profiles cascade`,
     );
@@ -85,6 +89,14 @@ describe('removing the data of a user (real Postgres)', () => {
         meal: 'breakfast',
         foodId,
         amount: 150,
+      })
+      .expect(201);
+    await caller
+      .put(`/api/nutrition/entries/${uuidV7()}`, {
+        localDate: TODAY,
+        meal: 'lunch',
+        catalogFoodId: await catalogIdOf(harness, '173944'),
+        amount: 1,
       })
       .expect(201);
   }
@@ -151,7 +163,7 @@ describe('removing the data of a user (real Postgres)', () => {
 
     await fill(alice);
 
-    expect((await countsOf('alice')).food_entries).toBe(1);
+    expect((await countsOf('alice')).food_entries).toBe(2);
   });
 
   it('rejects a call without an ID token', async () => {
@@ -159,7 +171,7 @@ describe('removing the data of a user (real Postgres)', () => {
 
     await removeAs('alice').expect(401);
 
-    expect((await countsOf('alice')).food_entries).toBe(1);
+    expect((await countsOf('alice')).food_entries).toBe(2);
   });
 
   it('rejects the user token of the owner', async () => {
@@ -168,7 +180,7 @@ describe('removing the data of a user (real Postgres)', () => {
 
     await removeAs('alice', userToken).expect(403);
 
-    expect((await countsOf('alice')).food_entries).toBe(1);
+    expect((await countsOf('alice')).food_entries).toBe(2);
   });
 
   it('rejects a service outside the allow-list', async () => {
@@ -180,7 +192,7 @@ describe('removing the data of a user (real Postgres)', () => {
 
     await removeAs('alice', stranger).expect(403);
 
-    expect((await countsOf('alice')).food_entries).toBe(1);
+    expect((await countsOf('alice')).food_entries).toBe(2);
   });
 
   it('is not served under the public /api prefix', async () => {

@@ -1,9 +1,0 @@
-# Food diary rework (foods per base unit, entry = food x amount). Remove these lines after the change is on main.
-GET /api/nutrition/days/{date} removed the required property `entries/items/source` from the response with the `200` status
-PUT /api/nutrition/entries/{id} the request property `amount` became not nullable
-PUT /api/nutrition/entries/{id} the request property `amount` became required
-PUT /api/nutrition/entries/{id} the `amount` request property's min was set to `0.10`
-PUT /api/nutrition/entries/{id} removed the required property `source` from the response with the `200` status
-PUT /api/nutrition/entries/{id} removed the required property `source` from the response with the `201` status
-GET /api/nutrition/suggestions API path removed without deprecation
-DELETE /api/nutrition/suggestions/{id} API path removed without deprecation

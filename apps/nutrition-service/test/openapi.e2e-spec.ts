@@ -41,11 +41,13 @@ describe('openapi.json', () => {
     expect(Object.keys(document.paths).sort()).toEqual([
       '/api/body',
       '/api/goals/current',
+      '/api/nutrition/catalog-foods/{id}',
       '/api/nutrition/days',
       '/api/nutrition/days/{date}',
       '/api/nutrition/entries/{id}',
       '/api/nutrition/foods',
       '/api/nutrition/foods/{id}',
+      '/api/nutrition/my-foods',
       '/api/nutrition/target',
       '/api/nutrition/target/auto',
       '/api/nutrition/target/manual',

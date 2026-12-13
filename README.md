@@ -137,7 +137,9 @@ Schema `nutrition`, role `nutrition_svc`, same Neon database as core. It has no 
 - `/api/weight`: one weight entry per date; the latest one drives the norm
 - `/api/nutrition/target`: daily norm. `PUT /target/auto` recalculates (Mifflin-St Jeor, rounded to 10 kcal), `PUT /target/manual` sets calories and optional macros by hand. A new norm applies from the given day; earlier days keep theirs
 - `/api/nutrition/days`, `/api/nutrition/entries/:id`: food diary with the remainder for the day (macros are optional and independent)
-- `/api/nutrition/foods`: the user's own foods (values per 100 g / 100 ml / 1 pcs / 1 serving, note, usual portion); `PUT /api/nutrition/entries/{id}` takes a food and an amount and the service computes the totals
+- `/api/nutrition/foods`: search over the user's own foods and the standard foods of the catalog (each item has `kind` user or catalog; values per 100 g / 100 ml / 1 pcs / 1 serving, note, usual portion). `PUT /api/nutrition/foods/{id}` saves a food of the user; with `basedOnCatalogFoodId` it is a changed copy of a catalog food. `/api/nutrition/my-foods` lists only the foods of the user. `/api/nutrition/catalog-foods/{id}` is one standard food. `PUT /api/nutrition/entries/{id}` takes `foodId` or `catalogFoodId` and an amount and the service computes the totals
+
+`pnpm seed:catalog` writes the catalog of standard foods (`catalog_foods`, `catalog_food_translations`) from `apps/nutrition-service/src/seeds/catalog-foods/catalog-foods.json`: values from USDA FoodData Central (CC0), names in Ukrainian and English. It needs the migrations applied first, runs in one transaction and upserts by `(source, source_id)`, so running it again changes only what changed. It is not part of the deploy: run it by hand after the data changes. The ids are derived from `CATALOG_ID_NAMESPACE` and must not change.
 
 Local database: the init script `infra/local/postgres-init/02-nutrition.sh` runs only on an empty volume. On an existing volume run `docker compose down -v && docker compose up -d db`, or apply `infra/db/nutrition.sql` by hand. Then `pnpm migrate:nutrition`.
 

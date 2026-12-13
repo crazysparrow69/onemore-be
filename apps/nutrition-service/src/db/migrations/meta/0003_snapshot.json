@@ -1,0 +1,1142 @@
+{
+  "id": "f1a4bea6-721d-436b-8c43-fef866f99248",
+  "prevId": "5c2db38b-c923-4344-b8f3-7ab31db5fb47",
+  "version": "7",
+  "dialect": "postgresql",
+  "tables": {
+    "nutrition.body_profiles": {
+      "name": "body_profiles",
+      "schema": "nutrition",
+      "columns": {
+        "user_id": {
+          "name": "user_id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "sex": {
+          "name": "sex",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "birth_date": {
+          "name": "birth_date",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "height_cm": {
+          "name": "height_cm",
+          "type": "numeric(4, 1)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "activity_level": {
+          "name": "activity_level",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "protein_g_per_kg": {
+          "name": "protein_g_per_kg",
+          "type": "numeric(2, 1)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "fat_share_percent": {
+          "name": "fat_share_percent",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "body_profiles_sex_check": {
+          "name": "body_profiles_sex_check",
+          "value": "sex in ('male', 'female')"
+        },
+        "body_profiles_activity_check": {
+          "name": "body_profiles_activity_check",
+          "value": "activity_level in ('sedentary', 'light', 'moderate', 'active', 'very_active')"
+        },
+        "body_profiles_height_check": {
+          "name": "body_profiles_height_check",
+          "value": "\"nutrition\".\"body_profiles\".\"height_cm\" between 100 and 250"
+        },
+        "body_profiles_protein_check": {
+          "name": "body_profiles_protein_check",
+          "value": "\"nutrition\".\"body_profiles\".\"protein_g_per_kg\" is null or \"nutrition\".\"body_profiles\".\"protein_g_per_kg\" between 0.8 and 3"
+        },
+        "body_profiles_fat_share_check": {
+          "name": "body_profiles_fat_share_check",
+          "value": "\"nutrition\".\"body_profiles\".\"fat_share_percent\" is null or \"nutrition\".\"body_profiles\".\"fat_share_percent\" between 15 and 45"
+        },
+        "body_profiles_birth_date_check": {
+          "name": "body_profiles_birth_date_check",
+          "value": "\"nutrition\".\"body_profiles\".\"birth_date\" >= '1900-01-01'"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "nutrition.catalog_food_translations": {
+      "name": "catalog_food_translations",
+      "schema": "nutrition",
+      "columns": {
+        "catalog_food_id": {
+          "name": "catalog_food_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "locale": {
+          "name": "locale",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "name_key": {
+          "name": "name_key",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "search_key": {
+          "name": "search_key",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "catalog_food_translations_catalog_food_id_catalog_foods_id_fk": {
+          "name": "catalog_food_translations_catalog_food_id_catalog_foods_id_fk",
+          "tableFrom": "catalog_food_translations",
+          "tableTo": "catalog_foods",
+          "schemaTo": "nutrition",
+          "columnsFrom": [
+            "catalog_food_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "catalog_food_translations_pk": {
+          "name": "catalog_food_translations_pk",
+          "columns": [
+            "catalog_food_id",
+            "locale"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "catalog_food_translations_locale_check": {
+          "name": "catalog_food_translations_locale_check",
+          "value": "locale in ('uk', 'en')"
+        },
+        "catalog_food_translations_name_check": {
+          "name": "catalog_food_translations_name_check",
+          "value": "char_length(\"nutrition\".\"catalog_food_translations\".\"name\") between 1 and 200"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "nutrition.catalog_foods": {
+      "name": "catalog_foods",
+      "schema": "nutrition",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "source": {
+          "name": "source",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "source_id": {
+          "name": "source_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "category": {
+          "name": "category",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "unit": {
+          "name": "unit",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "base_calories_kcal": {
+          "name": "base_calories_kcal",
+          "type": "numeric(8, 2)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "base_protein_g": {
+          "name": "base_protein_g",
+          "type": "numeric(8, 2)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "base_fat_g": {
+          "name": "base_fat_g",
+          "type": "numeric(8, 2)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "base_carbs_g": {
+          "name": "base_carbs_g",
+          "type": "numeric(8, 2)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "default_amount": {
+          "name": "default_amount",
+          "type": "numeric(7, 1)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "featured": {
+          "name": "featured",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "catalog_foods_source_unique": {
+          "name": "catalog_foods_source_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "source",
+            "source_id"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "catalog_foods_source_check": {
+          "name": "catalog_foods_source_check",
+          "value": "source in ('usda_sr', 'usda_foundation', 'usda_fndds', 'ciqual')"
+        },
+        "catalog_foods_category_check": {
+          "name": "catalog_foods_category_check",
+          "value": "category in ('fruit', 'veg', 'grain', 'bread', 'dairy', 'egg', 'meat', 'fish', 'legume', 'nut', 'fat', 'sweet', 'drink', 'dish')"
+        },
+        "catalog_foods_unit_check": {
+          "name": "catalog_foods_unit_check",
+          "value": "unit in ('g', 'ml', 'pcs', 'serving')"
+        },
+        "catalog_foods_values_check": {
+          "name": "catalog_foods_values_check",
+          "value": "\"nutrition\".\"catalog_foods\".\"base_calories_kcal\" between 0 and 10000 and \"nutrition\".\"catalog_foods\".\"base_protein_g\" between 0 and 1000 and \"nutrition\".\"catalog_foods\".\"base_fat_g\" between 0 and 1000 and \"nutrition\".\"catalog_foods\".\"base_carbs_g\" between 0 and 1000"
+        },
+        "catalog_foods_default_amount_check": {
+          "name": "catalog_foods_default_amount_check",
+          "value": "\"nutrition\".\"catalog_foods\".\"default_amount\" > 0"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "nutrition.user_catalog_food_usage": {
+      "name": "user_catalog_food_usage",
+      "schema": "nutrition",
+      "columns": {
+        "user_id": {
+          "name": "user_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "catalog_food_id": {
+          "name": "catalog_food_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "recent_amounts": {
+          "name": "recent_amounts",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'[]'::jsonb"
+        },
+        "usual_amount": {
+          "name": "usual_amount",
+          "type": "numeric(7, 1)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "use_count": {
+          "name": "use_count",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "last_used_at": {
+          "name": "last_used_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "user_catalog_food_usage_user_last_used_idx": {
+          "name": "user_catalog_food_usage_user_last_used_idx",
+          "columns": [
+            {
+              "expression": "user_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "\"last_used_at\" desc",
+              "asc": true,
+              "isExpression": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "user_catalog_food_usage_catalog_food_id_catalog_foods_id_fk": {
+          "name": "user_catalog_food_usage_catalog_food_id_catalog_foods_id_fk",
+          "tableFrom": "user_catalog_food_usage",
+          "tableTo": "catalog_foods",
+          "schemaTo": "nutrition",
+          "columnsFrom": [
+            "catalog_food_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "user_catalog_food_usage_pk": {
+          "name": "user_catalog_food_usage_pk",
+          "columns": [
+            "user_id",
+            "catalog_food_id"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "user_catalog_food_usage_usual_amount_check": {
+          "name": "user_catalog_food_usage_usual_amount_check",
+          "value": "\"nutrition\".\"user_catalog_food_usage\".\"usual_amount\" is null or \"nutrition\".\"user_catalog_food_usage\".\"usual_amount\" > 0"
+        },
+        "user_catalog_food_usage_use_count_check": {
+          "name": "user_catalog_food_usage_use_count_check",
+          "value": "\"nutrition\".\"user_catalog_food_usage\".\"use_count\" >= 0"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "nutrition.food_entries": {
+      "name": "food_entries",
+      "schema": "nutrition",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "user_id": {
+          "name": "user_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "local_date": {
+          "name": "local_date",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "meal": {
+          "name": "meal",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "amount": {
+          "name": "amount",
+          "type": "numeric(7, 1)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "unit": {
+          "name": "unit",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "calories_kcal": {
+          "name": "calories_kcal",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "protein_g": {
+          "name": "protein_g",
+          "type": "numeric(5, 1)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "fat_g": {
+          "name": "fat_g",
+          "type": "numeric(5, 1)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "carbs_g": {
+          "name": "carbs_g",
+          "type": "numeric(5, 1)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "user_food_id": {
+          "name": "user_food_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "catalog_food_id": {
+          "name": "catalog_food_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "food_entries_user_date_idx": {
+          "name": "food_entries_user_date_idx",
+          "columns": [
+            {
+              "expression": "user_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "local_date",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "food_entries_user_catalog_created_idx": {
+          "name": "food_entries_user_catalog_created_idx",
+          "columns": [
+            {
+              "expression": "user_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "catalog_food_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "\"created_at\" desc",
+              "asc": true,
+              "isExpression": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "where": "\"nutrition\".\"food_entries\".\"catalog_food_id\" is not null",
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "food_entries_food_created_idx": {
+          "name": "food_entries_food_created_idx",
+          "columns": [
+            {
+              "expression": "user_food_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "\"created_at\" desc",
+              "asc": true,
+              "isExpression": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "food_entries_user_food_id_user_foods_id_fk": {
+          "name": "food_entries_user_food_id_user_foods_id_fk",
+          "tableFrom": "food_entries",
+          "tableTo": "user_foods",
+          "schemaTo": "nutrition",
+          "columnsFrom": [
+            "user_food_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        },
+        "food_entries_catalog_food_id_catalog_foods_id_fk": {
+          "name": "food_entries_catalog_food_id_catalog_foods_id_fk",
+          "tableFrom": "food_entries",
+          "tableTo": "catalog_foods",
+          "schemaTo": "nutrition",
+          "columnsFrom": [
+            "catalog_food_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "food_entries_one_food_check": {
+          "name": "food_entries_one_food_check",
+          "value": "num_nonnulls(\"nutrition\".\"food_entries\".\"user_food_id\", \"nutrition\".\"food_entries\".\"catalog_food_id\") <= 1"
+        },
+        "food_entries_meal_check": {
+          "name": "food_entries_meal_check",
+          "value": "meal in ('breakfast', 'lunch', 'dinner', 'snack')"
+        },
+        "food_entries_unit_check": {
+          "name": "food_entries_unit_check",
+          "value": "unit in ('g', 'ml', 'pcs', 'serving')"
+        },
+        "food_entries_name_check": {
+          "name": "food_entries_name_check",
+          "value": "char_length(\"nutrition\".\"food_entries\".\"name\") between 1 and 200"
+        },
+        "food_entries_amount_check": {
+          "name": "food_entries_amount_check",
+          "value": "\"nutrition\".\"food_entries\".\"amount\" > 0"
+        },
+        "food_entries_values_check": {
+          "name": "food_entries_values_check",
+          "value": "\"nutrition\".\"food_entries\".\"calories_kcal\" between 0 and 10000 and (\"nutrition\".\"food_entries\".\"protein_g\" is null or \"nutrition\".\"food_entries\".\"protein_g\" between 0 and 1000) and (\"nutrition\".\"food_entries\".\"fat_g\" is null or \"nutrition\".\"food_entries\".\"fat_g\" between 0 and 1000) and (\"nutrition\".\"food_entries\".\"carbs_g\" is null or \"nutrition\".\"food_entries\".\"carbs_g\" between 0 and 1000)"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "nutrition.user_foods": {
+      "name": "user_foods",
+      "schema": "nutrition",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "user_id": {
+          "name": "user_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "name_key": {
+          "name": "name_key",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "unit": {
+          "name": "unit",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "base_calories_kcal": {
+          "name": "base_calories_kcal",
+          "type": "numeric(8, 2)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "base_protein_g": {
+          "name": "base_protein_g",
+          "type": "numeric(8, 2)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "base_fat_g": {
+          "name": "base_fat_g",
+          "type": "numeric(8, 2)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "base_carbs_g": {
+          "name": "base_carbs_g",
+          "type": "numeric(8, 2)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "note": {
+          "name": "note",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "catalog_food_id": {
+          "name": "catalog_food_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "recent_amounts": {
+          "name": "recent_amounts",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'[]'::jsonb"
+        },
+        "usual_amount": {
+          "name": "usual_amount",
+          "type": "numeric(7, 1)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "use_count": {
+          "name": "use_count",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "last_used_at": {
+          "name": "last_used_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "user_foods_user_last_used_idx": {
+          "name": "user_foods_user_last_used_idx",
+          "columns": [
+            {
+              "expression": "user_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "\"last_used_at\" desc",
+              "asc": true,
+              "isExpression": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "user_foods_catalog_food_id_catalog_foods_id_fk": {
+          "name": "user_foods_catalog_food_id_catalog_foods_id_fk",
+          "tableFrom": "user_foods",
+          "tableTo": "catalog_foods",
+          "schemaTo": "nutrition",
+          "columnsFrom": [
+            "catalog_food_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "user_foods_user_name_key_unique": {
+          "name": "user_foods_user_name_key_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "user_id",
+            "name_key"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "user_foods_name_check": {
+          "name": "user_foods_name_check",
+          "value": "char_length(\"nutrition\".\"user_foods\".\"name\") between 1 and 200 and char_length(\"nutrition\".\"user_foods\".\"name_key\") between 1 and 200"
+        },
+        "user_foods_unit_check": {
+          "name": "user_foods_unit_check",
+          "value": "unit in ('g', 'ml', 'pcs', 'serving')"
+        },
+        "user_foods_note_check": {
+          "name": "user_foods_note_check",
+          "value": "\"nutrition\".\"user_foods\".\"note\" is null or char_length(\"nutrition\".\"user_foods\".\"note\") between 1 and 2000"
+        },
+        "user_foods_values_check": {
+          "name": "user_foods_values_check",
+          "value": "\"nutrition\".\"user_foods\".\"base_calories_kcal\" between 0 and 10000 and (\"nutrition\".\"user_foods\".\"base_protein_g\" is null or \"nutrition\".\"user_foods\".\"base_protein_g\" between 0 and 1000) and (\"nutrition\".\"user_foods\".\"base_fat_g\" is null or \"nutrition\".\"user_foods\".\"base_fat_g\" between 0 and 1000) and (\"nutrition\".\"user_foods\".\"base_carbs_g\" is null or \"nutrition\".\"user_foods\".\"base_carbs_g\" between 0 and 1000)"
+        },
+        "user_foods_usual_amount_check": {
+          "name": "user_foods_usual_amount_check",
+          "value": "\"nutrition\".\"user_foods\".\"usual_amount\" is null or \"nutrition\".\"user_foods\".\"usual_amount\" > 0"
+        },
+        "user_foods_use_count_check": {
+          "name": "user_foods_use_count_check",
+          "value": "\"nutrition\".\"user_foods\".\"use_count\" >= 0"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "nutrition.goals": {
+      "name": "goals",
+      "schema": "nutrition",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "user_id": {
+          "name": "user_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "type": {
+          "name": "type",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "rate_kg_per_week": {
+          "name": "rate_kg_per_week",
+          "type": "numeric(3, 2)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "target_weight_kg": {
+          "name": "target_weight_kg",
+          "type": "numeric(7, 3)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "effective_from": {
+          "name": "effective_from",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "goals_user_effective_from_unique": {
+          "name": "goals_user_effective_from_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "user_id",
+            "effective_from"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "goals_type_check": {
+          "name": "goals_type_check",
+          "value": "type in ('lose', 'maintain', 'gain', 'recomp')"
+        },
+        "goals_rate_presence_check": {
+          "name": "goals_rate_presence_check",
+          "value": "(\"nutrition\".\"goals\".\"type\" in ('lose', 'gain')) = (\"nutrition\".\"goals\".\"rate_kg_per_week\" is not null)"
+        },
+        "goals_rate_range_check": {
+          "name": "goals_rate_range_check",
+          "value": "\"nutrition\".\"goals\".\"rate_kg_per_week\" is null or \"nutrition\".\"goals\".\"rate_kg_per_week\" between 0.10 and 1.00"
+        },
+        "goals_target_weight_check": {
+          "name": "goals_target_weight_check",
+          "value": "\"nutrition\".\"goals\".\"target_weight_kg\" is null or \"nutrition\".\"goals\".\"target_weight_kg\" between 20 and 400"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "nutrition.target_snapshots": {
+      "name": "target_snapshots",
+      "schema": "nutrition",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "user_id": {
+          "name": "user_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "effective_from": {
+          "name": "effective_from",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "source": {
+          "name": "source",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "goal_id": {
+          "name": "goal_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "calories_kcal": {
+          "name": "calories_kcal",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "protein_g": {
+          "name": "protein_g",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "fat_g": {
+          "name": "fat_g",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "carbs_g": {
+          "name": "carbs_g",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "bmr_kcal": {
+          "name": "bmr_kcal",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "tdee_kcal": {
+          "name": "tdee_kcal",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "floor_applied": {
+          "name": "floor_applied",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "formula_version": {
+          "name": "formula_version",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "inputs": {
+          "name": "inputs",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "target_snapshots_goal_id_goals_id_fk": {
+          "name": "target_snapshots_goal_id_goals_id_fk",
+          "tableFrom": "target_snapshots",
+          "tableTo": "goals",
+          "schemaTo": "nutrition",
+          "columnsFrom": [
+            "goal_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "target_snapshots_user_effective_from_unique": {
+          "name": "target_snapshots_user_effective_from_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "user_id",
+            "effective_from"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "target_snapshots_source_check": {
+          "name": "target_snapshots_source_check",
+          "value": "source in ('auto', 'manual')"
+        },
+        "target_snapshots_source_shape_check": {
+          "name": "target_snapshots_source_shape_check",
+          "value": "(\"nutrition\".\"target_snapshots\".\"source\" = 'auto') = (\"nutrition\".\"target_snapshots\".\"formula_version\" is not null and \"nutrition\".\"target_snapshots\".\"inputs\" is not null)"
+        },
+        "target_snapshots_calories_check": {
+          "name": "target_snapshots_calories_check",
+          "value": "\"nutrition\".\"target_snapshots\".\"calories_kcal\" between 800 and 8000"
+        },
+        "target_snapshots_macros_check": {
+          "name": "target_snapshots_macros_check",
+          "value": "\"nutrition\".\"target_snapshots\".\"protein_g\" >= 0 and \"nutrition\".\"target_snapshots\".\"fat_g\" >= 0 and \"nutrition\".\"target_snapshots\".\"carbs_g\" >= 0"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "nutrition.weight_entries": {
+      "name": "weight_entries",
+      "schema": "nutrition",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "user_id": {
+          "name": "user_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "local_date": {
+          "name": "local_date",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "weight_kg": {
+          "name": "weight_kg",
+          "type": "numeric(7, 3)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "note": {
+          "name": "note",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "weight_entries_user_date_unique": {
+          "name": "weight_entries_user_date_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "user_id",
+            "local_date"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "weight_entries_weight_check": {
+          "name": "weight_entries_weight_check",
+          "value": "\"nutrition\".\"weight_entries\".\"weight_kg\" between 20 and 400"
+        },
+        "weight_entries_note_check": {
+          "name": "weight_entries_note_check",
+          "value": "\"nutrition\".\"weight_entries\".\"note\" is null or char_length(\"nutrition\".\"weight_entries\".\"note\") <= 200"
+        }
+      },
+      "isRLSEnabled": false
+    }
+  },
+  "enums": {},
+  "schemas": {
+    "nutrition": "nutrition"
+  },
+  "sequences": {},
+  "roles": {},
+  "policies": {},
+  "views": {},
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  }
+}

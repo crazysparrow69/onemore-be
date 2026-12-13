@@ -24,6 +24,7 @@ const CATALOG = {
     'Too many food entries for one day',
   ],
   FOOD_NOT_FOUND: [HttpStatus.NOT_FOUND, 'Food not found'],
+  CATALOG_FOOD_NOT_FOUND: [HttpStatus.NOT_FOUND, 'Catalog food not found'],
   FOOD_NAME_TAKEN: [
     HttpStatus.CONFLICT,
     'A food with this name already exists',

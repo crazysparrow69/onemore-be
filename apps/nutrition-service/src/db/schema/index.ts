@@ -22,3 +22,16 @@ export {
   type AmountUnit,
   type Meal,
 } from './food';
+export {
+  CATALOG_CATEGORIES,
+  CATALOG_LOCALES,
+  CATALOG_SOURCES,
+  CATALOG_UNITS,
+  catalogFoodTranslations,
+  catalogFoods,
+  userCatalogFoodUsage,
+  type CatalogCategory,
+  type CatalogLocale,
+  type CatalogSource,
+  type CatalogUnit,
+} from './catalog';

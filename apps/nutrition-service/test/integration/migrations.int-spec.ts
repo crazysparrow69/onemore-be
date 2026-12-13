@@ -40,7 +40,7 @@ describe('nutrition schema, role and migrations (real Postgres)', () => {
     const journal = await service.query<{ n: number }>(
       'select count(*)::int as n from nutrition.__drizzle_migrations',
     );
-    expect(firstRow(journal).n).toBe(3);
+    expect(firstRow(journal).n).toBe(4);
   });
 
   it('is idempotent: running again changes nothing', async () => {
@@ -49,10 +49,10 @@ describe('nutrition schema, role and migrations (real Postgres)', () => {
     const journal = await service.query<{ n: number }>(
       'select count(*)::int as n from nutrition.__drizzle_migrations',
     );
-    expect(firstRow(journal).n).toBe(3);
+    expect(firstRow(journal).n).toBe(4);
   });
 
-  it('creates the six tables of the schema', async () => {
+  it('creates the nine tables of the schema', async () => {
     const tables = await service.query<{ table_name: string }>(
       `select table_name from information_schema.tables
        where table_schema = 'nutrition' and table_name not like '\\_\\_%'
@@ -61,9 +61,12 @@ describe('nutrition schema, role and migrations (real Postgres)', () => {
 
     expect(tables.rows.map((row) => row.table_name)).toEqual([
       'body_profiles',
+      'catalog_food_translations',
+      'catalog_foods',
       'food_entries',
       'goals',
       'target_snapshots',
+      'user_catalog_food_usage',
       'user_foods',
       'weight_entries',
     ]);

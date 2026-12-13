@@ -6,6 +6,7 @@ import {
   foodEntries,
   goals,
   targetSnapshots,
+  userCatalogFoodUsage,
   userFoods,
   weightEntries,
 } from '../../db/schema';
@@ -15,6 +16,9 @@ export class AccountDataRepository {
   async removeAll(exec: Executor, userId: string): Promise<void> {
     await exec.delete(foodEntries).where(eq(foodEntries.userId, userId));
     await exec.delete(userFoods).where(eq(userFoods.userId, userId));
+    await exec
+      .delete(userCatalogFoodUsage)
+      .where(eq(userCatalogFoodUsage.userId, userId));
     await exec
       .delete(targetSnapshots)
       .where(eq(targetSnapshots.userId, userId));

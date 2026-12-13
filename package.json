@@ -14,6 +14,7 @@
     "migrate": "pnpm --filter core-service migrate",
     "migrate:nutrition": "pnpm --filter nutrition-service migrate",
     "seed": "pnpm --filter core-service seed",
+    "seed:catalog": "pnpm --filter nutrition-service seed",
     "seed:translations": "pnpm --filter core-service seed:translations",
     "media:setup": "pnpm --filter core-service media:setup",
     "admin:role": "pnpm --filter core-service admin:role",

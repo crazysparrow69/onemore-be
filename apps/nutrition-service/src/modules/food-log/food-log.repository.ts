@@ -73,11 +73,14 @@ export class FoodLogRepository {
     exec: Executor,
     userId: string,
     id: string,
-  ): Promise<Pick<EntryRow, 'userFoodId'> | null> {
+  ): Promise<Pick<EntryRow, 'userFoodId' | 'catalogFoodId'> | null> {
     const [row] = await exec
       .delete(foodEntries)
       .where(and(eq(foodEntries.userId, userId), eq(foodEntries.id, id)))
-      .returning({ userFoodId: foodEntries.userFoodId });
+      .returning({
+        userFoodId: foodEntries.userFoodId,
+        catalogFoodId: foodEntries.catalogFoodId,
+      });
     return row ?? null;
   }
 

@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { foodInputSchema, searchFoodsQuerySchema } from './food-input.schema';
+import {
+  foodInputSchema,
+  myFoodsQuerySchema,
+  searchFoodsQuerySchema,
+} from './food-input.schema';
 
 const valid = { name: 'Курка', unit: 'g', caloriesKcal: 165 };
 
@@ -10,7 +14,20 @@ describe('foodInputSchema', () => {
       unit: 'g',
       base: { caloriesKcal: 165, proteinG: null, fatG: null, carbsG: null },
       note: null,
+      basedOnCatalogFoodId: null,
     });
+  });
+
+  it('takes the catalog food the copy is based on', () => {
+    const id = '0197a3a0-0000-7000-8000-000000000001';
+    expect(
+      foodInputSchema.parse({ ...valid, basedOnCatalogFoodId: id })
+        .basedOnCatalogFoodId,
+    ).toBe(id);
+    expect(
+      foodInputSchema.safeParse({ ...valid, basedOnCatalogFoodId: 'x' })
+        .success,
+    ).toBe(false);
   });
 
   it('converts values given for another amount to the base', () => {
@@ -67,6 +84,32 @@ describe('foodInputSchema', () => {
 
 describe('searchFoodsQuerySchema', () => {
   it('defaults to an empty query and ten items', () => {
-    expect(searchFoodsQuerySchema.parse({})).toEqual({ q: '', limit: 10 });
+    expect(searchFoodsQuerySchema.parse({})).toEqual({
+      q: '',
+      limit: 10,
+      locale: 'en',
+    });
+  });
+
+  it('accepts only the languages of the catalog', () => {
+    expect(searchFoodsQuerySchema.parse({ locale: 'uk' }).locale).toBe('uk');
+    expect(searchFoodsQuerySchema.safeParse({ locale: 'ru' }).success).toBe(
+      false,
+    );
+  });
+});
+
+describe('myFoodsQuerySchema', () => {
+  it('pages from the start by default', () => {
+    expect(myFoodsQuerySchema.parse({})).toEqual({
+      q: '',
+      offset: 0,
+      limit: 30,
+    });
+  });
+
+  it('rejects a negative offset and a page that is too big', () => {
+    expect(myFoodsQuerySchema.safeParse({ offset: -1 }).success).toBe(false);
+    expect(myFoodsQuerySchema.safeParse({ limit: 101 }).success).toBe(false);
   });
 });

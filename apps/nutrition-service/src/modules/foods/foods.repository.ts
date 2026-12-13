@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { and, asc, desc, eq, like, sql } from 'drizzle-orm';
+import { and, asc, count, desc, eq, like, sql } from 'drizzle-orm';
 import type { Executor } from '../../db';
 import { foodEntries, userFoods } from '../../db/schema';
 import { RECENT_AMOUNTS_LIMIT } from './foods.constants';
@@ -35,11 +35,12 @@ export class FoodsRepository {
     userId: string,
     id: string,
     values: FoodValues,
+    catalogFoodId: string | null,
   ): Promise<FoodRow> {
     const now = new Date();
     const [row] = await exec
       .insert(userFoods)
-      .values({ id, userId, ...values, lastUsedAt: now })
+      .values({ id, userId, ...values, catalogFoodId, lastUsedAt: now })
       .onConflictDoUpdate({
         target: userFoods.id,
         set: { ...values, updatedAt: now },
@@ -123,6 +124,43 @@ export class FoodsRepository {
         asc(userFoods.id),
       )
       .limit(limit);
+  }
+
+  listMine(
+    exec: Executor,
+    userId: string,
+    nameKey: string,
+    offset: number,
+    limit: number,
+  ): Promise<FoodRow[]> {
+    return exec
+      .select()
+      .from(userFoods)
+      .where(this.mineWhere(userId, nameKey))
+      .orderBy(asc(userFoods.nameKey), asc(userFoods.id))
+      .offset(offset)
+      .limit(limit);
+  }
+
+  async countMine(
+    exec: Executor,
+    userId: string,
+    nameKey: string,
+  ): Promise<number> {
+    const [row] = await exec
+      .select({ value: count() })
+      .from(userFoods)
+      .where(this.mineWhere(userId, nameKey));
+    return row?.value ?? 0;
+  }
+
+  private mineWhere(userId: string, nameKey: string) {
+    return nameKey === ''
+      ? eq(userFoods.userId, userId)
+      : and(
+          eq(userFoods.userId, userId),
+          like(userFoods.nameKey, `%${escapeLike(nameKey)}%`),
+        );
   }
 
   async remove(exec: Executor, userId: string, id: string): Promise<boolean> {
