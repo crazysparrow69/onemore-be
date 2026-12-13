@@ -17,7 +17,9 @@
             }
           }
         },
-        "tags": ["health"]
+        "tags": [
+          "health"
+        ]
       }
     },
     "/health/ready": {
@@ -46,7 +48,9 @@
             }
           }
         },
-        "tags": ["health"]
+        "tags": [
+          "health"
+        ]
       }
     },
     "/api/body": {
@@ -90,7 +94,9 @@
             "bearer": []
           }
         ],
-        "tags": ["body"]
+        "tags": [
+          "body"
+        ]
       },
       "put": {
         "operationId": "BodyController_save",
@@ -142,7 +148,9 @@
             "bearer": []
           }
         ],
-        "tags": ["body"]
+        "tags": [
+          "body"
+        ]
       }
     },
     "/api/nutrition/target": {
@@ -207,7 +215,9 @@
             "bearer": []
           }
         ],
-        "tags": ["nutrition"]
+        "tags": [
+          "nutrition"
+        ]
       }
     },
     "/api/nutrition/target/manual": {
@@ -261,7 +271,9 @@
             "bearer": []
           }
         ],
-        "tags": ["nutrition"]
+        "tags": [
+          "nutrition"
+        ]
       }
     },
     "/api/nutrition/target/auto": {
@@ -325,7 +337,9 @@
             "bearer": []
           }
         ],
-        "tags": ["nutrition"]
+        "tags": [
+          "nutrition"
+        ]
       }
     },
     "/api/goals/current": {
@@ -369,7 +383,9 @@
             "bearer": []
           }
         ],
-        "tags": ["goals"]
+        "tags": [
+          "goals"
+        ]
       },
       "put": {
         "operationId": "GoalsController_save",
@@ -421,7 +437,9 @@
             "bearer": []
           }
         ],
-        "tags": ["goals"]
+        "tags": [
+          "goals"
+        ]
       }
     },
     "/api/weight": {
@@ -497,7 +515,9 @@
             "bearer": []
           }
         ],
-        "tags": ["weight"]
+        "tags": [
+          "weight"
+        ]
       }
     },
     "/api/weight/latest": {
@@ -541,7 +561,9 @@
             "bearer": []
           }
         ],
-        "tags": ["weight"]
+        "tags": [
+          "weight"
+        ]
       }
     },
     "/api/weight/{date}": {
@@ -616,7 +638,9 @@
             "bearer": []
           }
         ],
-        "tags": ["weight"]
+        "tags": [
+          "weight"
+        ]
       },
       "delete": {
         "operationId": "WeightController_remove",
@@ -683,7 +707,9 @@
             "bearer": []
           }
         ],
-        "tags": ["weight"]
+        "tags": [
+          "weight"
+        ]
       }
     },
     "/api/nutrition/entries/{id}": {
@@ -778,7 +804,9 @@
             "bearer": []
           }
         ],
-        "tags": ["nutrition"]
+        "tags": [
+          "nutrition"
+        ]
       },
       "delete": {
         "operationId": "FoodLogController_remove",
@@ -834,7 +862,9 @@
             "bearer": []
           }
         ],
-        "tags": ["nutrition"]
+        "tags": [
+          "nutrition"
+        ]
       }
     },
     "/api/nutrition/days/{date}": {
@@ -889,7 +919,9 @@
             "bearer": []
           }
         ],
-        "tags": ["nutrition"]
+        "tags": [
+          "nutrition"
+        ]
       }
     },
     "/api/nutrition/days": {
@@ -954,7 +986,9 @@
             "bearer": []
           }
         ],
-        "tags": ["nutrition"]
+        "tags": [
+          "nutrition"
+        ]
       }
     },
     "/api/nutrition/foods": {
@@ -991,7 +1025,10 @@
             "schema": {
               "default": "en",
               "type": "string",
-              "enum": ["uk", "en"]
+              "enum": [
+                "uk",
+                "en"
+              ]
             }
           }
         ],
@@ -1032,7 +1069,9 @@
             "bearer": []
           }
         ],
-        "tags": ["nutrition"]
+        "tags": [
+          "nutrition"
+        ]
       }
     },
     "/api/nutrition/foods/{id}": {
@@ -1097,7 +1136,9 @@
             "bearer": []
           }
         ],
-        "tags": ["nutrition"]
+        "tags": [
+          "nutrition"
+        ]
       },
       "put": {
         "operationId": "FoodsController_save",
@@ -1190,7 +1231,9 @@
             "bearer": []
           }
         ],
-        "tags": ["nutrition"]
+        "tags": [
+          "nutrition"
+        ]
       },
       "delete": {
         "operationId": "FoodsController_remove",
@@ -1246,7 +1289,9 @@
             "bearer": []
           }
         ],
-        "tags": ["nutrition"]
+        "tags": [
+          "nutrition"
+        ]
       }
     },
     "/api/nutrition/my-foods": {
@@ -1323,7 +1368,9 @@
             "bearer": []
           }
         ],
-        "tags": ["nutrition"]
+        "tags": [
+          "nutrition"
+        ]
       }
     },
     "/api/nutrition/catalog-foods/{id}": {
@@ -1348,7 +1395,10 @@
             "schema": {
               "default": "en",
               "type": "string",
-              "enum": ["uk", "en"]
+              "enum": [
+                "uk",
+                "en"
+              ]
             }
           }
         ],
@@ -1399,7 +1449,9 @@
             "bearer": []
           }
         ],
-        "tags": ["nutrition"]
+        "tags": [
+          "nutrition"
+        ]
       }
     }
   },
@@ -1425,13 +1477,18 @@
         "properties": {
           "status": {
             "type": "string",
-            "enum": ["ok"]
+            "enum": [
+              "ok"
+            ]
           },
           "version": {
             "type": "string"
           }
         },
-        "required": ["status", "version"],
+        "required": [
+          "status",
+          "version"
+        ],
         "additionalProperties": false
       },
       "ErrorResponse": {
@@ -1450,14 +1507,21 @@
           },
           "details": {}
         },
-        "required": ["statusCode", "code", "message"]
+        "required": [
+          "statusCode",
+          "code",
+          "message"
+        ]
       },
       "BodyResponse_Output": {
         "type": "object",
         "properties": {
           "sex": {
             "type": "string",
-            "enum": ["male", "female"]
+            "enum": [
+              "male",
+              "female"
+            ]
           },
           "birthDate": {
             "type": "string",
@@ -1468,7 +1532,13 @@
           },
           "activityLevel": {
             "type": "string",
-            "enum": ["sedentary", "light", "moderate", "active", "very_active"]
+            "enum": [
+              "sedentary",
+              "light",
+              "moderate",
+              "active",
+              "very_active"
+            ]
           },
           "proteinGPerKg": {
             "type": "number",
@@ -1501,7 +1571,10 @@
         "properties": {
           "sex": {
             "type": "string",
-            "enum": ["male", "female"]
+            "enum": [
+              "male",
+              "female"
+            ]
           },
           "birthDate": {
             "type": "string",
@@ -1515,7 +1588,13 @@
           },
           "activityLevel": {
             "type": "string",
-            "enum": ["sedentary", "light", "moderate", "active", "very_active"]
+            "enum": [
+              "sedentary",
+              "light",
+              "moderate",
+              "active",
+              "very_active"
+            ]
           },
           "proteinGPerKg": {
             "type": "number",
@@ -1538,7 +1617,13 @@
             "description": "The date today in the time zone of the user"
           }
         },
-        "required": ["sex", "birthDate", "heightCm", "activityLevel", "today"],
+        "required": [
+          "sex",
+          "birthDate",
+          "heightCm",
+          "activityLevel",
+          "today"
+        ],
         "additionalProperties": false
       },
       "TargetInputs_Output": {
@@ -1546,7 +1631,10 @@
         "properties": {
           "sex": {
             "type": "string",
-            "enum": ["male", "female"]
+            "enum": [
+              "male",
+              "female"
+            ]
           },
           "age": {
             "type": "integer",
@@ -1561,11 +1649,22 @@
           },
           "activityLevel": {
             "type": "string",
-            "enum": ["sedentary", "light", "moderate", "active", "very_active"]
+            "enum": [
+              "sedentary",
+              "light",
+              "moderate",
+              "active",
+              "very_active"
+            ]
           },
           "goalType": {
             "type": "string",
-            "enum": ["lose", "maintain", "gain", "recomp"]
+            "enum": [
+              "lose",
+              "maintain",
+              "gain",
+              "recomp"
+            ]
           },
           "rateKgPerWeek": {
             "type": "number",
@@ -1600,7 +1699,10 @@
           },
           "source": {
             "type": "string",
-            "enum": ["auto", "manual"]
+            "enum": [
+              "auto",
+              "manual"
+            ]
           },
           "caloriesKcal": {
             "type": "integer",
@@ -1675,7 +1777,10 @@
             "description": "The date today in the time zone of the user"
           }
         },
-        "required": ["caloriesKcal", "today"],
+        "required": [
+          "caloriesKcal",
+          "today"
+        ],
         "additionalProperties": false
       },
       "AutoTargetInput": {
@@ -1688,7 +1793,9 @@
             "description": "The date today in the time zone of the user"
           }
         },
-        "required": ["today"],
+        "required": [
+          "today"
+        ],
         "additionalProperties": false
       },
       "GoalResponse_Output": {
@@ -1696,7 +1803,12 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": ["lose", "maintain", "gain", "recomp"]
+            "enum": [
+              "lose",
+              "maintain",
+              "gain",
+              "recomp"
+            ]
           },
           "rateKgPerWeek": {
             "type": "number",
@@ -1724,7 +1836,12 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": ["lose", "maintain", "gain", "recomp"]
+            "enum": [
+              "lose",
+              "maintain",
+              "gain",
+              "recomp"
+            ]
           },
           "rateKgPerWeek": {
             "type": "number",
@@ -1746,7 +1863,10 @@
             "description": "The date today in the time zone of the user"
           }
         },
-        "required": ["type", "today"],
+        "required": [
+          "type",
+          "today"
+        ],
         "additionalProperties": false
       },
       "WeightResponse_Output": {
@@ -1768,7 +1888,12 @@
             "format": "date-time"
           }
         },
-        "required": ["localDate", "weightKg", "note", "updatedAt"],
+        "required": [
+          "localDate",
+          "weightKg",
+          "note",
+          "updatedAt"
+        ],
         "additionalProperties": false
       },
       "WeightListResponse_Output": {
@@ -1781,7 +1906,9 @@
             }
           }
         },
-        "required": ["items"],
+        "required": [
+          "items"
+        ],
         "additionalProperties": false
       },
       "WeightInput": {
@@ -1804,7 +1931,10 @@
             "description": "The date today in the time zone of the user"
           }
         },
-        "required": ["weightKg", "today"],
+        "required": [
+          "weightKg",
+          "today"
+        ],
         "additionalProperties": false
       },
       "WeightResponse": {
@@ -1826,7 +1956,12 @@
             "format": "date-time"
           }
         },
-        "required": ["localDate", "weightKg", "note", "updatedAt"]
+        "required": [
+          "localDate",
+          "weightKg",
+          "note",
+          "updatedAt"
+        ]
       },
       "FoodEntryInput": {
         "type": "object",
@@ -1838,7 +1973,12 @@
           },
           "meal": {
             "type": "string",
-            "enum": ["breakfast", "lunch", "dinner", "snack"]
+            "enum": [
+              "breakfast",
+              "lunch",
+              "dinner",
+              "snack"
+            ]
           },
           "foodId": {
             "description": "The food to eat, required for a new entry. For an entry that already exists it is ignored: the entry keeps its own food and values, so it can be edited after its food was deleted",
@@ -1856,7 +1996,10 @@
             "default": "en",
             "description": "The language the name of a catalog food is stored in. Used only for a new entry of a catalog food",
             "type": "string",
-            "enum": ["uk", "en"]
+            "enum": [
+              "uk",
+              "en"
+            ]
           },
           "amount": {
             "description": "How much was eaten, in the unit of the food. The service computes calories and macros",
@@ -1865,7 +2008,11 @@
             "maximum": 99999
           }
         },
-        "required": ["localDate", "meal", "amount"],
+        "required": [
+          "localDate",
+          "meal",
+          "amount"
+        ],
         "additionalProperties": false
       },
       "FoodEntry_Output": {
@@ -1882,7 +2029,12 @@
           },
           "meal": {
             "type": "string",
-            "enum": ["breakfast", "lunch", "dinner", "snack"]
+            "enum": [
+              "breakfast",
+              "lunch",
+              "dinner",
+              "snack"
+            ]
           },
           "name": {
             "type": "string"
@@ -1904,7 +2056,12 @@
           },
           "unit": {
             "type": "string",
-            "enum": ["g", "ml", "pcs", "serving"]
+            "enum": [
+              "g",
+              "ml",
+              "pcs",
+              "serving"
+            ]
           },
           "caloriesKcal": {
             "type": "integer",
@@ -1959,7 +2116,12 @@
           },
           "meal": {
             "type": "string",
-            "enum": ["breakfast", "lunch", "dinner", "snack"]
+            "enum": [
+              "breakfast",
+              "lunch",
+              "dinner",
+              "snack"
+            ]
           },
           "name": {
             "type": "string"
@@ -1981,7 +2143,12 @@
           },
           "unit": {
             "type": "string",
-            "enum": ["g", "ml", "pcs", "serving"]
+            "enum": [
+              "g",
+              "ml",
+              "pcs",
+              "serving"
+            ]
           },
           "caloriesKcal": {
             "type": "integer",
@@ -2039,7 +2206,12 @@
             "type": "number"
           }
         },
-        "required": ["caloriesKcal", "proteinG", "fatG", "carbsG"],
+        "required": [
+          "caloriesKcal",
+          "proteinG",
+          "fatG",
+          "carbsG"
+        ],
         "additionalProperties": false
       },
       "DailyTarget_Output": {
@@ -2066,7 +2238,12 @@
             "maximum": 9007199254740991
           }
         },
-        "required": ["caloriesKcal", "proteinG", "fatG", "carbsG"],
+        "required": [
+          "caloriesKcal",
+          "proteinG",
+          "fatG",
+          "carbsG"
+        ],
         "additionalProperties": false
       },
       "DayResponse_Output": {
@@ -2103,7 +2280,13 @@
             "description": "Target minus eaten, negative when the day is overeaten; null when there is no target yet"
           }
         },
-        "required": ["date", "entries", "totals", "target", "remaining"],
+        "required": [
+          "date",
+          "entries",
+          "totals",
+          "target",
+          "remaining"
+        ],
         "additionalProperties": false
       },
       "DaySummary_Output": {
@@ -2130,7 +2313,12 @@
             "nullable": true
           }
         },
-        "required": ["date", "entryCount", "totals", "target"],
+        "required": [
+          "date",
+          "entryCount",
+          "totals",
+          "target"
+        ],
         "additionalProperties": false
       },
       "DaysResponse_Output": {
@@ -2143,7 +2331,9 @@
             }
           }
         },
-        "required": ["items"],
+        "required": [
+          "items"
+        ],
         "additionalProperties": false
       },
       "Food_Output": {
@@ -2156,7 +2346,10 @@
           },
           "kind": {
             "type": "string",
-            "enum": ["user", "catalog"],
+            "enum": [
+              "user",
+              "catalog"
+            ],
             "description": "user: the food of the caller. catalog: a standard food shared by everyone, read-only"
           },
           "catalogFoodId": {
@@ -2171,7 +2364,12 @@
           },
           "unit": {
             "type": "string",
-            "enum": ["g", "ml", "pcs", "serving"]
+            "enum": [
+              "g",
+              "ml",
+              "pcs",
+              "serving"
+            ]
           },
           "base": {
             "$ref": "#/components/schemas/FoodBase_Output"
@@ -2237,7 +2435,12 @@
             "nullable": true
           }
         },
-        "required": ["caloriesKcal", "proteinG", "fatG", "carbsG"],
+        "required": [
+          "caloriesKcal",
+          "proteinG",
+          "fatG",
+          "carbsG"
+        ],
         "additionalProperties": false,
         "description": "Values per 100 g, 100 ml, 1 pcs or 1 serving, by the unit of the food"
       },
@@ -2251,7 +2454,9 @@
             }
           }
         },
-        "required": ["items"],
+        "required": [
+          "items"
+        ],
         "additionalProperties": false
       },
       "FoodInput": {
@@ -2264,7 +2469,12 @@
           },
           "unit": {
             "type": "string",
-            "enum": ["g", "ml", "pcs", "serving"]
+            "enum": [
+              "g",
+              "ml",
+              "pcs",
+              "serving"
+            ]
           },
           "perAmount": {
             "type": "number",
@@ -2310,7 +2520,11 @@
             "nullable": true
           }
         },
-        "required": ["name", "unit", "caloriesKcal"],
+        "required": [
+          "name",
+          "unit",
+          "caloriesKcal"
+        ],
         "additionalProperties": false
       },
       "FoodBase": {
@@ -2332,7 +2546,12 @@
             "nullable": true
           }
         },
-        "required": ["caloriesKcal", "proteinG", "fatG", "carbsG"],
+        "required": [
+          "caloriesKcal",
+          "proteinG",
+          "fatG",
+          "carbsG"
+        ],
         "description": "Values per 100 g, 100 ml, 1 pcs or 1 serving, by the unit of the food"
       },
       "Food": {
@@ -2345,7 +2564,10 @@
           },
           "kind": {
             "type": "string",
-            "enum": ["user", "catalog"],
+            "enum": [
+              "user",
+              "catalog"
+            ],
             "description": "user: the food of the caller. catalog: a standard food shared by everyone, read-only"
           },
           "catalogFoodId": {
@@ -2360,7 +2582,12 @@
           },
           "unit": {
             "type": "string",
-            "enum": ["g", "ml", "pcs", "serving"]
+            "enum": [
+              "g",
+              "ml",
+              "pcs",
+              "serving"
+            ]
           },
           "base": {
             "$ref": "#/components/schemas/FoodBase"
@@ -2421,7 +2648,10 @@
             "maximum": 9007199254740991
           }
         },
-        "required": ["items", "total"],
+        "required": [
+          "items",
+          "total"
+        ],
         "additionalProperties": false
       }
     }
